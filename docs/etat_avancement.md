@@ -1365,6 +1365,21 @@ Décision du porteur : second facteur obligatoire pour admin et super_admin
 - Suite envisagée : console `admin.keyli.com` + Cloudflare Access après achat
   du domaine ; rôles intermédiaires (modération, support) à décider.
 
+### Session du 2026-11-26 (suite) — console d'administration séparée
+
+- Double authentification mise en ligne par le porteur (migration appliquée,
+  1 facteur vérifié, contrôlé en base).
+- Console séparée (choix du porteur : adresse provisoire
+  `keyli-admin.pages.dev`, `admin.keyli.com` après achat du domaine) :
+  `console-admin.html`, `src/admin/`, `public-admin/`, scripts
+  `dev:admin` / `build:admin` / `deploy:admin`. Détail et mise en service :
+  `docs/MODULES/admin.md`, « Console séparée ».
+- Vérifié : tsc, eslint, 81 tests Vitest, build public et console ; console
+  sans pixel ni bandeau, `noindex`, renvoi des pages publiques ; build public
+  avec `VITE_URL_ADMIN` sans aucun fichier d'administration.
+- Reste au porteur : `npm run deploy:admin`, Cloudflare Access, puis
+  `VITE_URL_ADMIN` dans `.env` et `npm run deploy`.
+
 ## Modèle à copier pour chaque nouvelle entrée de session
 
 ```

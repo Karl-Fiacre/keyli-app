@@ -18,6 +18,9 @@ emails ; Paystack (5) peut se faire indépendamment.
       `keyli.com` et `www.keyli.com` (Cloudflare crée les enregistrements).
 - [ ] Rediriger `www.keyli.com` vers `keyli.com` (Rules > Redirect Rules),
       pour une seule adresse dans Google.
+- [ ] Console d'administration : projet `keyli-admin` > Custom domains >
+      `admin.keyli.com`, puis étape 5 de « Mise en service » dans
+      `docs/MODULES/admin.md` (Access, VITE_URL_ADMIN, VITE_URL_SITE).
 
 ## 2. Emails (Resend)
 Détail : `docs/MODULES/emails.md`, « Mise en service ».

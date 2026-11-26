@@ -13,6 +13,9 @@ interface ImportMetaEnv {
   // après consentement : src/lib/suivi.ts)
   readonly VITE_META_PIXEL_ID?: string
   readonly VITE_TIKTOK_PIXEL_ID?: string
+  // Console d'administration séparée (src/admin/adresses.ts)
+  readonly VITE_URL_ADMIN?: string
+  readonly VITE_URL_SITE?: string
 }
 
 interface ImportMeta {

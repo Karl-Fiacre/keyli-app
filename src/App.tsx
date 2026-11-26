@@ -1,8 +1,10 @@
 import { lazy, Suspense } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
-import { MutationCache, QueryCache, QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { QueryClientProvider } from '@tanstack/react-query'
 import { MotionConfig } from 'motion/react'
-import { journaliserErreur } from '@/lib/journal'
+import { creerClientRequetes } from '@/lib/clientRequetes'
+import { URL_CONSOLE_ADMIN } from '@/admin/adresses'
+import { Redirection } from '@/admin/Redirection'
 import { FournisseurSession } from '@/partage/hooks/useSession'
 import { MiseEnPage } from '@/components/layout/MiseEnPage'
 import { CadreConnecte } from '@/components/layout/CadreConnecte'
@@ -27,12 +29,6 @@ const Messages = lazy(() => import('@/pages/Messages'))
 const MesFavoris = lazy(() => import('@/pages/MesFavoris'))
 const Reservations = lazy(() => import('@/pages/Reservations'))
 const Desinscription = lazy(() => import('@/pages/Desinscription'))
-const Admin = lazy(() => import('@/pages/admin/Admin'))
-const AdminIndicateurs = lazy(() => import('@/pages/admin/AdminIndicateurs'))
-const AdminVerifications = lazy(() => import('@/pages/admin/AdminVerifications'))
-const AdminSignalements = lazy(() => import('@/pages/admin/AdminSignalements'))
-const AdminRetours = lazy(() => import('@/pages/admin/AdminRetours'))
-const AdminSupport = lazy(() => import('@/pages/admin/AdminSupport'))
 const Retours = lazy(() => import('@/pages/Retours'))
 const TableauDeBord = lazy(() => import('@/pages/dashboard/TableauDeBord'))
 const Conditions = lazy(() => import('@/pages/juridique/Conditions'))
@@ -42,10 +38,6 @@ const SuppressionCompte = lazy(() => import('@/pages/juridique/SuppressionCompte
 const Aide = lazy(() => import('@/pages/juridique/Aide'))
 const APropos = lazy(() => import('@/pages/APropos'))
 const Partenaires = lazy(() => import('@/pages/Partenaires'))
-const AdminPilote = lazy(() => import('@/pages/admin/AdminPilote'))
-const AdminConversion = lazy(() => import('@/pages/admin/AdminConversion'))
-const AdminPaiements = lazy(() => import('@/pages/admin/AdminPaiements'))
-const AdminErreurs = lazy(() => import('@/pages/admin/AdminErreurs'))
 
 // Pages chargées à la demande (Sprint 5, connexions mobiles lentes) : seul
 // l'accueil est dans le fichier principal. Les cadres affichent un
@@ -55,12 +47,14 @@ const AdminErreurs = lazy(() => import('@/pages/admin/AdminErreurs'))
 // n'est pas inclus dans le build de production)
 const Composants = import.meta.env.DEV ? lazy(() => import('@/pages/dev/Composants')) : null
 
-// Les erreurs de lecture et d'écriture inattendues vont au journal (Sprint 6)
-const clientRequetes = new QueryClient({
-  queryCache: new QueryCache({ onError: (e) => journaliserErreur(e, 'lecture') }),
-  mutationCache: new MutationCache({ onError: (e) => journaliserErreur(e, 'action') }),
-  defaultOptions: { queries: { staleTime: 30_000, retry: 1, refetchOnWindowFocus: false } },
-})
+// Back-office : console séparée dès que son adresse est connue
+// (VITE_URL_ADMIN, docs/MODULES/admin.md) — son code n'est alors plus livré
+// avec le site public. Sinon, /admin reste servi ici.
+// (variable lue ici directement : remplacée à la construction, la branche
+// inutile et ses fichiers disparaissent du site publié)
+const EspaceAdmin = import.meta.env.VITE_URL_ADMIN ? null : lazy(() => import('@/admin/EspaceAdmin'))
+
+const clientRequetes = creerClientRequetes()
 
 function App() {
   return (
@@ -122,23 +116,9 @@ function App() {
                 <Route path="mot-de-passe-oublie" element={<MotDePasseOublie />} />
                 <Route path="nouveau-mot-de-passe" element={<NouveauMotDePasse />} />
                 <Route
-                  path="admin"
-                  element={
-                    <RouteProtegee>
-                      <Admin />
-                    </RouteProtegee>
-                  }
-                >
-                  <Route index element={<AdminIndicateurs />} />
-                  <Route path="verifications" element={<AdminVerifications />} />
-                  <Route path="signalements" element={<AdminSignalements />} />
-                  <Route path="retours" element={<AdminRetours />} />
-                  <Route path="support" element={<AdminSupport />} />
-                  <Route path="pilote" element={<AdminPilote />} />
-                  <Route path="conversion" element={<AdminConversion />} />
-                  <Route path="paiements" element={<AdminPaiements />} />
-                  <Route path="erreurs" element={<AdminErreurs />} />
-                </Route>
+                  path="admin/*"
+                  element={EspaceAdmin ? <EspaceAdmin /> : <Redirection vers={URL_CONSOLE_ADMIN} />}
+                />
                 <Route path="*" element={<PageIntrouvable />} />
               </Route>
             </Routes>
