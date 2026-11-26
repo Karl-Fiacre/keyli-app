@@ -6,7 +6,7 @@ import tseslint from 'typescript-eslint'
 
 export default tseslint.config(
   // apps/mobile : contrôlé par son propre TypeScript (CI, job Mobile)
-  { ignores: ['dist', 'video', 'apps'] },
+  { ignores: ['dist', 'dist-admin', 'video', 'apps'] },
   {
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
     files: ['**/*.{ts,tsx}'],

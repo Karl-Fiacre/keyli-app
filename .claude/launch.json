@@ -32,6 +32,19 @@
       "port": 5173
     },
     {
+      "name": "keyli-admin",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev:admin",
+        "--",
+        "--host",
+        "127.0.0.1",
+        "--strictPort"
+      ],
+      "port": 5176
+    },
+    {
       "name": "keyli-build",
       "runtimeExecutable": "npx",
       "runtimeArgs": [
