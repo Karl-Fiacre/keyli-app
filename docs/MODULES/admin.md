@@ -26,8 +26,48 @@ pouvoirs qu'avec un second facteur (application d'authentification, TOTP).
 - **Ordre de mise en ligne** : d'abord `npm run deploy` (l'écran guide déjà
   l'admin), puis `npx supabase db push --linked`. Dans l'autre ordre, les
   admins perdraient l'accès jusqu'au déploiement du site.
-- Suite prévue : console séparée sur `admin.keyli.com` derrière Cloudflare
-  Access, une fois le domaine acheté (`docs/MISE_EN_PRODUCTION.md`).
+- Suite : console séparée, ci-dessous.
+
+## Console séparée (2026-11-26)
+
+Décision du porteur : l'administration vit sur sa propre adresse —
+provisoirement `keyli-admin.pages.dev` (projet Cloudflare Pages
+`keyli-admin`), puis `admin.keyli.com` une fois le domaine acheté.
+- **Même dépôt, même code** : les pages restent dans `src/pages/admin/` ;
+  leurs routes sont dans `src/admin/EspaceAdmin.tsx`, monté sur `admin/*`
+  par les deux applications.
+- **Console** : point d'entrée `console-admin.html` → `src/admin/main.tsx` →
+  `AppAdmin.tsx` (cadre `CadreAdmin`, connexion `ConnexionAdmin` par email et
+  mot de passe uniquement, puis second facteur). Aucun bandeau cookies, aucun
+  pixel, aucune page publique : toute autre adresse renvoie vers le site
+  public (`Redirection`), par ex. un lien vers une fiche d'annonce.
+- **Build** : `npm run build:admin` (`vite build --mode admin`) → `dist-admin/`,
+  fichiers statiques de `public-admin/` (icônes + `_headers` : CSP limitée à
+  Supabase et Cloudinary, `noindex`, aucun référent, pas d'intégration).
+  Développement : `npm run dev:admin` (port 5176, base distante).
+- **Publication** : `npm run deploy:admin` (projet Cloudflare `keyli-admin`,
+  lancé depuis `dist-admin/` pour ne pas embarquer les fonctions du site
+  public).
+- **Site public** : `/admin` reste servi tant que `VITE_URL_ADMIN` est vide.
+  Renseignée (dans `.env`, après le premier déploiement de la console), `/admin`
+  redirige vers la console et le code d'administration n'est plus du tout
+  livré avec le site public (vérifié sur le build).
+- **Sessions séparées** : une connexion par adresse ; être admin sur la
+  console ne donne rien sur le site public, et inversement.
+
+### Mise en service (porteur)
+1. `npm run deploy:admin` — au premier lancement, Wrangler propose de créer
+   le projet `keyli-admin` (branche de production `main`).
+2. Ouvrir `https://keyli-admin.pages.dev`, se connecter, saisir le code.
+3. Cloudflare → Zero Trust → Access → Applications → *Self-hosted* :
+   domaine `keyli-admin.pages.dev`, politique « Allow » limitée aux emails
+   de l'équipe (code à usage unique par email). Gratuit jusqu'à 50
+   utilisateurs.
+4. Ajouter `VITE_URL_ADMIN=https://keyli-admin.pages.dev` dans `.env`, puis
+   `npm run deploy` (le site public renvoie alors /admin vers la console).
+5. Domaine acheté : projet `keyli-admin` → Custom domains → `admin.keyli.com` ;
+   mettre l'application Access sur `admin.keyli.com` ; remplacer
+   `VITE_URL_ADMIN` ; `VITE_URL_SITE=https://keyli.com` ; redéployer les deux.
 
 Réalisé le 2026-11-01 (Sprint 3) : `src/pages/admin/` — `Admin.tsx` (onglets,
 accès admin/super_admin ; lien « Admin » dans l'en-tête), `AdminIndicateurs.tsx`,
