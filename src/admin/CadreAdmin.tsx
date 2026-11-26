@@ -1,0 +1,60 @@
+import { Suspense } from 'react'
+import { Link, Outlet, useNavigate } from 'react-router-dom'
+import { Button } from '@/components/ui/button'
+import { ChargementPage } from '@/components/ChargementPage'
+import { useSession } from '@/partage/hooks/useSession'
+import { useDeconnexion } from '@/partage/hooks/useCompte'
+import { URL_SITE_PUBLIC } from '@/admin/adresses'
+
+// Cadre de la console d'administration séparée : en-tête sobre (logo,
+// compte connecté, déconnexion), sans menu public, bandeau cookies ni
+// outils de suivi publicitaire.
+export function CadreAdmin() {
+  const { session } = useSession()
+  const deconnexion = useDeconnexion()
+  const naviguer = useNavigate()
+
+  const seDeconnecter = () => {
+    deconnexion.mutate(undefined, { onSettled: () => naviguer('/connexion', { replace: true }) })
+  }
+
+  return (
+    <div className="flex min-h-screen flex-col bg-background">
+      <header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
+        <div className="container flex h-14 items-center justify-between gap-3">
+          <Link to="/admin" className="flex shrink-0 items-center gap-3" aria-label="Console d'administration Keyli">
+            <img src="/keyli-logo-120.png" srcSet="/keyli-logo-120.png 1x, /keyli-logo-240.png 2x" alt="Keyli" className="h-9 w-auto" />
+            <span className="rounded-pill bg-primary px-2.5 py-0.5 text-xs font-semibold text-primary-foreground">
+              Administration
+            </span>
+          </Link>
+          <div className="flex items-center gap-2">
+            <a
+              href={URL_SITE_PUBLIC}
+              target="_blank"
+              rel="noreferrer"
+              className="hidden text-sm text-muted-foreground hover:text-foreground sm:inline"
+            >
+              Voir le site
+            </a>
+            {session && (
+              <>
+                <span className="hidden max-w-[16rem] truncate text-sm text-muted-foreground md:inline">
+                  {session.user.email}
+                </span>
+                <Button variant="outline" size="sm" onClick={seDeconnecter} disabled={deconnexion.isPending}>
+                  Se déconnecter
+                </Button>
+              </>
+            )}
+          </div>
+        </div>
+      </header>
+      <main id="contenu" className="flex-1">
+        <Suspense fallback={<ChargementPage />}>
+          <Outlet />
+        </Suspense>
+      </main>
+    </div>
+  )
+}
