@@ -46,6 +46,49 @@
     --shadow-lift: 0 24px 48px -12px hsl(218 47% 12% / 0.28);
   }
 
+  /* Console d'administration — thème sombre néon (choix du porteur du
+     2026-12-11). Redéfinit les mêmes tokens sous .theme-console : tous les
+     composants (cartes, boutons, alertes) suivent sans variante locale. */
+  .theme-console {
+    color-scheme: dark;
+    --background: 224 50% 5%; /* nuit profonde */
+    --foreground: 210 40% 96%;
+    --card: 222 45% 9%;
+    --card-foreground: 210 40% 96%;
+    --popover: 222 45% 9%;
+    --popover-foreground: 210 40% 96%;
+    --primary: 172 100% 42%; /* turquoise néon — action principale */
+    --primary-foreground: 224 50% 6%;
+    --primary-glow: 205 100% 62%; /* bleu électrique */
+    --secondary: 222 38% 14%;
+    --secondary-foreground: 210 40% 96%;
+    --muted: 222 38% 14%;
+    --muted-foreground: 215 25% 70%;
+    --accent: 222 38% 16%;
+    --accent-foreground: 210 40% 96%;
+    --destructive: 352 90% 62%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 152 76% 50%;
+    --pending: 32 100% 60%;
+    /* Textes colorés lisibles sur fond sombre (contraste ≥ 4,5) */
+    --success-texte: 152 70% 62%;
+    --pending-texte: 34 100% 66%;
+    --destructive-texte: 352 95% 74%;
+    --purple: 265 90% 70%;
+    --turquoise: 172 100% 45%;
+    --border: 220 35% 20%;
+    --input: 220 35% 22%;
+    --ring: 172 100% 45%;
+    --shadow-card: 0 10px 40px -12px hsl(224 80% 2% / 0.8);
+    --shadow-lift: 0 30px 60px -15px hsl(224 80% 2% / 0.9);
+    /* Lueurs propres à la console */
+    --neon: 172 100% 50%;
+    --neon-2: 205 100% 62%;
+    --neon-3: 265 90% 70%;
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+  }
+
   * {
     @apply border-border;
   }
@@ -60,5 +103,46 @@
     body.avec-bandeau-contact {
       padding-bottom: 4.5rem;
     }
+  }
+}
+
+/* Console d'administration : fond quadrillé à lueurs, panneaux en verre
+   dépoli (src/components/dashboard/PanneauConsole.tsx) */
+@layer components {
+  .console-fond {
+    background-color: hsl(var(--background));
+    background-image:
+      radial-gradient(60rem 30rem at 10% -10%, hsl(var(--neon) / 0.12), transparent 60%),
+      radial-gradient(50rem 30rem at 100% 0%, hsl(var(--neon-2) / 0.12), transparent 60%),
+      radial-gradient(40rem 30rem at 50% 120%, hsl(var(--neon-3) / 0.08), transparent 60%),
+      linear-gradient(hsl(var(--foreground) / 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--foreground) / 0.035) 1px, transparent 1px);
+    background-size: auto, auto, auto, 44px 44px, 44px 44px;
+    background-attachment: fixed;
+  }
+  .console-verre {
+    position: relative;
+    border: 1px solid hsl(var(--foreground) / 0.08);
+    background: linear-gradient(160deg, hsl(var(--card) / 0.85), hsl(var(--card) / 0.55));
+    box-shadow: var(--shadow-card), inset 0 1px 0 hsl(var(--foreground) / 0.06);
+    backdrop-filter: blur(14px);
+  }
+  /* Liseré lumineux en haut du panneau */
+  .console-verre::before {
+    content: '';
+    position: absolute;
+    inset: 0 12% auto;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, hsl(var(--neon) / 0.7), transparent);
+    pointer-events: none;
+  }
+  .console-texte-neon {
+    background: linear-gradient(90deg, hsl(var(--neon)), hsl(var(--neon-2)));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .console-halo {
+    filter: drop-shadow(0 0 6px hsl(var(--neon) / 0.55));
   }
 }

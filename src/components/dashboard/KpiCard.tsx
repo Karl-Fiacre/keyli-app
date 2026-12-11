@@ -21,6 +21,7 @@ export function KpiCard({
   rang = 0,
   serie,
   variation,
+  className,
 }: {
   libelle: string
   valeur?: ReactNode // valeur déjà mise en forme (texte), sans compteur
@@ -34,13 +35,14 @@ export function KpiCard({
   // Variation sur la période : ▲ vert si hausse, ▼ rouge si baisse
   // (DESIGN_SYSTEM.md) — ex. { valeur: 14, unite: '%' } ou { valeur: 0.2 }
   variation?: { valeur: number; unite?: string } | null
+  className?: string // ex. 'console-verre' (console d'administration)
 }) {
   const anime = useCountUp(nombre)
   const affichage = nombre === undefined ? valeur : anime === null ? '—' : formater(anime)
 
   return (
     <div
-      className="kf-cascade rounded-lg border bg-card p-5 shadow-sm"
+      className={cn('kf-cascade rounded-lg border bg-card p-5 shadow-sm', className)}
       style={{ '--kf-delai': `${rang * 60}ms` } as CSSProperties}
     >
       <p className="text-sm text-muted-foreground">{libelle}</p>
