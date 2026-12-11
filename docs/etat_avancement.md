@@ -1380,6 +1380,22 @@ Décision du porteur : second facteur obligatoire pour admin et super_admin
 - Reste au porteur : `npm run deploy:admin`, Cloudflare Access, puis
   `VITE_URL_ADMIN` dans `.env` et `npm run deploy`.
 
+### Session du 2026-12-11 — console mise en ligne et protégée
+
+- Site public redéployé : `/admin` renvoie vers `keyli-admin.pages.dev`
+  (vérifié en ligne, plus de code d'administration dans le site public).
+- Cloudflare Access en place (offre Zero Trust gratuite, équipe
+  `nguessan-it`) : application « Keyli Admin » sur `keyli-admin.pages.dev`
+  et `*.keyli-admin.pages.dev`, seul l'email du porteur autorisé, code à
+  usage unique par email. Vérifié : 302 vers
+  `nguessan-it.cloudflareaccess.com` sur l'adresse principale et sur une
+  adresse de déploiement ; site public non touché.
+- Trois barrières successives pour l'administration : Access (email) → mot de
+  passe Supabase → code TOTP (aal2 exigé par la base).
+- Prochaine étape : ajouter les emails de l'équipe dans la politique au fur
+  et à mesure ; `admin.keyli.com` après achat du domaine ; rôles
+  intermédiaires (modération, support) à décider.
+
 ## Modèle à copier pour chaque nouvelle entrée de session
 
 ```

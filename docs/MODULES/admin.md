@@ -60,13 +60,19 @@ provisoirement `keyli-admin.pages.dev` (projet Cloudflare Pages
    le projet `keyli-admin` (branche de production `main`).
 2. Ouvrir `https://keyli-admin.pages.dev`, se connecter, saisir le code.
 3. Cloudflare → Zero Trust → Access → Applications → *Self-hosted* :
-   domaine `keyli-admin.pages.dev`, politique « Allow » limitée aux emails
-   de l'équipe (code à usage unique par email). Gratuit jusqu'à 50
-   utilisateurs.
+   domaines `keyli-admin.pages.dev` **et** `*.keyli-admin.pages.dev` (sinon
+   l'adresse unique de chaque déploiement, `<hash>.keyli-admin.pages.dev`,
+   reste ouverte), politique « Allow » limitée aux emails de l'équipe (code
+   à usage unique par email). Offre Zero Trust gratuite (50 utilisateurs ;
+   Cloudflare exige une carte enregistrée, non débitée sous ce seuil).
+   **Fait le 2026-12-11** : équipe `nguessan-it`, application « Keyli Admin »,
+   politique « Equipe admin Keyli » (1 email autorisé). Ajouter un membre :
+   Zero Trust → Access → Applications → Keyli Admin → Stratégies → ajouter
+   son email.
 4. Ajouter `VITE_URL_ADMIN=https://keyli-admin.pages.dev` dans `.env`, puis
    `npm run deploy` (le site public renvoie alors /admin vers la console).
 5. Domaine acheté : projet `keyli-admin` → Custom domains → `admin.keyli.com` ;
-   mettre l'application Access sur `admin.keyli.com` ; remplacer
+   ajouter `admin.keyli.com` aux destinations de l'application Access ; remplacer
    `VITE_URL_ADMIN` ; `VITE_URL_SITE=https://keyli.com` ; redéployer les deux.
 
 Réalisé le 2026-11-01 (Sprint 3) : `src/pages/admin/` — `Admin.tsx` (onglets,
