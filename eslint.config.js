@@ -5,11 +5,13 @@ import reactRefresh from 'eslint-plugin-react-refresh'
 import tseslint from 'typescript-eslint'
 
 export default tseslint.config(
-  // apps/mobile : contrôlé par son propre TypeScript (CI, job Mobile)
-  { ignores: ['dist', 'dist-admin', 'video', 'apps'] },
+  // apps/mobile : types contrôlés par son propre TypeScript (CI, job Mobile) ;
+  // seule la règle des hooks y est appliquée (bloc en fin de fichier)
+  { ignores: ['dist', 'dist-admin', 'video', 'apps/mobile/node_modules', 'apps/mobile/dist'] },
   {
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
     files: ['**/*.{ts,tsx}'],
+    ignores: ['apps/**'],
     languageOptions: {
       ecmaVersion: 2020,
       globals: globals.browser,
@@ -64,5 +66,13 @@ export default tseslint.config(
         },
       ],
     },
+  },
+  // Mobile : un hook appelé après un retour anticipé ferme l'app en version
+  // publiée (plantage de la publication d'annonce, 2026-12-11)
+  {
+    files: ['apps/mobile/**/*.{ts,tsx}'],
+    languageOptions: { parser: tseslint.parser },
+    plugins: { 'react-hooks': reactHooks },
+    rules: { 'react-hooks/rules-of-hooks': 'error' },
   },
 )
