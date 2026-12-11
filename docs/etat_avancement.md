@@ -1396,6 +1396,33 @@ Décision du porteur : second facteur obligatoire pour admin et super_admin
   et à mesure ; `admin.keyli.com` après achat du domaine ; rôles
   intermédiaires (modération, support) à décider.
 
+### Session du 2026-12-11 (suite) — plantage mobile, console néon, CRM
+
+- **Plantage à l'ouverture de « Publier une annonce » (iPhone et Android)** :
+  un `useEffect` de `apps/mobile/src/screens/PublierAnnonce.tsx` était appelé
+  après les retours anticipés (chargement du profil / du forfait) ; le nombre
+  de hooks changeait entre deux rendus et l'exception fermait l'app en
+  version publiée. Hook remonté ; règle `react-hooks/rules-of-hooks`
+  désormais appliquée au code mobile par `eslint.config.js` (aucune autre
+  violation). **Effectif à la prochaine compilation iOS et Android.**
+- **Console d'administration sombre néon** (choix du porteur) : thème
+  `.theme-console` dans `src/index.css` (mêmes tokens redéfinis, fond
+  quadrillé à lueurs, panneaux `console-verre`), animations `kf-pulsation`,
+  `kf-jauge`, `kf-balayage` ; navigation latérale par rubriques avec
+  compteurs (documents, signalements), barre d'état (voyant, heure
+  d'Abidjan) ; centre de contrôle : jauges des objectifs, graphique
+  d'activité interactif 30 jours, files à traiter. Composants
+  `PanneauConsole`, `JaugeRadiale`, `GraphiqueActivite`
+  (`src/components/dashboard/`). Aucune table ni migration.
+- **CRM Nguessan-IT** (autre dépôt, `Nguessan-IT/nguessanit-main`, branche
+  `feature/connexion-keyli`) : bouton « Équipe Keyli » sur la connexion du
+  CRM, fonction edge `connexion-keyli` (identifiants + code TOTP + rôle admin
+  vérifiés par la base Keyli, session CRM pour le même email, sans rôle CRM).
+  Mise en service dans le README de ce dépôt. Aucune modification de la base
+  Keyli (utilise `est_admin_keyli`, déjà accordée aux comptes connectés).
+- Prochaine étape : redéployer la console (`npm run deploy:admin`),
+  compilations mobiles, mise en service de `connexion-keyli` côté CRM.
+
 ## Modèle à copier pour chaque nouvelle entrée de session
 
 ```

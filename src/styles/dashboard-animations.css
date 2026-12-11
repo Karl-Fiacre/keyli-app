@@ -302,6 +302,38 @@ select[aria-invalid='true'] {
   overflow: clip;
 }
 
+/* Console d'administration (2026-12-11) — voyant d'état : un anneau part
+   du point et s'efface, en boucle lente */
+@keyframes kf-pulsation {
+  0% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+.kf-pulsation {
+  animation: kf-pulsation 2s var(--kf-ease-out) infinite;
+}
+
+/* Jauge circulaire : l'arc se remplit jusqu'à sa valeur (le cercle porte
+   pathLength="100" et --kf-arc = longueur à masquer en fin d'animation) */
+@keyframes kf-jauge {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: var(--kf-arc, 0); }
+}
+.kf-jauge {
+  stroke-dasharray: 100;
+  stroke-dashoffset: var(--kf-arc, 0);
+  animation: kf-jauge 1400ms var(--kf-ease-cinema) both;
+  animation-delay: var(--kf-delai, 0ms);
+}
+
+/* Balayage lumineux : une ligne traverse le panneau de haut en bas, lentement */
+@keyframes kf-balayage {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(100vh); }
+}
+.kf-balayage {
+  animation: kf-balayage 7s linear infinite;
+}
+
 /* Règle OBLIGATOIRE (docs/ANIMATIONS.md) : mouvements réduits → aucune
    animation ni transition décorative (le contenu reste affiché tel quel) */
 @media (prefers-reduced-motion: reduce) {
@@ -320,6 +352,9 @@ select[aria-invalid='true'] {
   .kf-flotte,
   .kf-squelette::after,
   .kf-onde,
+  .kf-pulsation,
+  .kf-jauge,
+  .kf-balayage,
   input[aria-invalid='true'],
   textarea[aria-invalid='true'],
   select[aria-invalid='true'] {

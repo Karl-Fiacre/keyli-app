@@ -27,12 +27,17 @@ export function DashboardSidebar({
   sections,
   variante = 'claire',
   affichage = 'colonne',
+  logoBlanc,
+  accueil = '/',
 }: {
   sections: SectionNav[]
   variante?: 'claire' | 'sombre'
   affichage?: 'colonne' | 'barre' // colonne : grand écran ; barre : petit écran
+  logoBlanc?: boolean // logo blanc sur fond sombre (par défaut : selon la variante)
+  accueil?: string // destination du logo
 }) {
   const sombre = variante === 'sombre'
+  const blanc = logoBlanc ?? sombre
   const { pathname } = useLocation()
   const liste = useRef<HTMLDivElement>(null)
   const barre = useRef<HTMLElement>(null)
@@ -109,11 +114,11 @@ export function DashboardSidebar({
           sombre ? 'bg-primary text-primary-foreground' : 'border-r bg-background',
         )}
       >
-        <Link to="/" aria-label="Keyli — accueil" className="px-3">
+        <Link to={accueil} aria-label="Keyli — accueil" className="px-3">
           <img
-            src={sombre ? '/keyli-logo-blanc-120.png' : '/keyli-logo-120.png'}
+            src={blanc ? '/keyli-logo-blanc-120.png' : '/keyli-logo-120.png'}
             srcSet={
-              sombre
+              blanc
                 ? '/keyli-logo-blanc-120.png 1x, /keyli-logo-blanc-240.png 2x'
                 : '/keyli-logo-120.png 1x, /keyli-logo-240.png 2x'
             }
