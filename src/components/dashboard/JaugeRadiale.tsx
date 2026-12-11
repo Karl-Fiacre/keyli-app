@@ -74,8 +74,8 @@ export function JaugeRadiale({
           <span className="text-xl font-bold tabular-nums tracking-tight">
             {anime === null ? '—' : formater(anime)}
           </span>
-          <span className="text-[10px] uppercase tracking-wider text-muted-foreground">
-            {Math.round(progression)} % de la cible
+          <span className="text-[10px] font-semibold tabular-nums text-muted-foreground" title="Part de la cible atteinte">
+            {Math.round(progression)} %
           </span>
         </div>
       </div>

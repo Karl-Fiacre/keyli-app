@@ -121,7 +121,7 @@ function Console() {
 
   return (
     <div className="flex">
-      <div className="hidden lg:sticky lg:top-14 lg:block lg:h-[calc(100vh-3.5rem)] lg:self-start lg:overflow-y-auto">
+      <div className="hidden lg:sticky lg:top-14 lg:block lg:h-[calc(100vh-3.5rem)] lg:self-start lg:overflow-y-auto [&>aside]:h-full">
         <DashboardSidebar sections={sections} affichage="colonne" logoBlanc accueil="/admin" />
       </div>
       <div className="flex min-w-0 flex-1 flex-col">
