@@ -97,6 +97,14 @@ export default function PublierAnnonce({ navigation }: Props) {
   })
   const e = formState.errors
 
+  // La ville suit le quartier choisi (la base l'impose de toute façon).
+  // Hook placé avant tout retour anticipé : appelé après, il changeait le
+  // nombre de hooks entre deux rendus et fermait l'app à l'ouverture.
+  const quartierChoisi = (quartiers.data ?? []).find((q) => q.id === watch('quartierId'))
+  useEffect(() => {
+    if (quartierChoisi?.ville) setValue('ville', quartierChoisi.ville, { shouldValidate: true })
+  }, [quartierChoisi?.ville, setValue])
+
   const role = profil.data?.role_keyli
   // Sans session, les requêtes restent en attente : on l'écarte d'abord
   if (!session) {
@@ -159,11 +167,6 @@ export default function PublierAnnonce({ navigation }: Props) {
   // Hôtel ou auberge à louer : toujours à la nuit (la base l'impose aussi)
   const sejour = statut === 'a_louer' && !terrain && (hotelier || !!watch('sejourCourt'))
   const latitude = watch('latitude')
-  // La ville suit le quartier choisi (la base l'impose de toute façon)
-  const quartierChoisi = (quartiers.data ?? []).find((q) => q.id === watch('quartierId'))
-  useEffect(() => {
-    if (quartierChoisi?.ville) setValue('ville', quartierChoisi.ville, { shouldValidate: true })
-  }, [quartierChoisi?.ville, setValue])
   const longitude = watch('longitude')
 
   const photosManquantes = () => {
