@@ -1434,3 +1434,20 @@ Décision du porteur : second facteur obligatoire pour admin et super_admin
 - Blocages rencontrés : [le cas échéant]
 - Prochaine étape recommandée : [phrase claire pour la session suivante]
 ```
+
+## Session du 2026-12-12 — mises en service et version mobile 1.1.0
+
+- CRM Nguessan-IT : secrets posés par le porteur, fonction `connexion-keyli`
+  déployée (projet `iypsuqagahamspextysa`, testée : refus des faux
+  identifiants), branche fusionnée dans `main` et site redéployé
+  automatiquement par Cloudflare Pages (`nguessan-it.pages.dev/crm`).
+  Reste : premier essai réel par le porteur, puis rôle à attribuer dans le CRM.
+- Console admin néon en ligne (`npm run deploy:admin` par le porteur),
+  protégée par Access ; courbe d'activité bornée à zéro (`7a4b106`, à
+  redéployer au prochain `deploy:admin`).
+- Mobile : version **1.1.0** (`fe7cea3`, demandée par le porteur ; 0.1.0
+  déjà publiée sur l'App Store). Compilations Codemagic lancées le
+  2026-12-12 : iOS → TestFlight #18 et Android → Google Play #13.
+  Suite : App Store Connect → nouvelle version 1.1.0 avec la compilation
+  #18, puis soumission à Apple (avec l'accord du porteur) ; Android : version
+  en brouillon sur la piste interne de la Play Console.
