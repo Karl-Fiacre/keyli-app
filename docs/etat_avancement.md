@@ -1456,3 +1456,23 @@ Décision du porteur : second facteur obligatoire pour admin et super_admin
   les nouveautés (« Correction d'un plantage à l'ouverture de la publication
   d'une annonce. Améliorations de stabilité. ») — **pas encore soumise** à
   Apple (bouton « Ajouter pour vérification », avec l'accord du porteur).
+
+## Session du 2026-12-12 (suite) — inscription par numéro mobile
+Branche `feature/inscription-telephone`. Décisions du porteur : SMS par Orange
+Developer, expéditeur « Keyli » ; un numéro vérifié suffit pour publier.
+- Fait, web et mobile : inscription par numéro (code SMS), connexion par email
+  ou numéro, mot de passe oublié par SMS, ajout d'une adresse email depuis Mon
+  profil. Détail : `docs/MODULES/auth.md`.
+- Vérifié sur la pile locale : tous les tests pgTAP verts (fichiers rejoués
+  un à un par psql), 91 tests unitaires, parcours web complets au navigateur
+  (numéro de test), numéro libéré après suppression de compte.
+- **Pas encore vérifié** : envoi d'un vrai SMS par Orange (identifiants chez
+  le porteur) ; écrans mobiles sur un téléphone.
+- **Reste à faire pour la mise en service** : migration
+  `20261212120000_inscription_telephone_keyli.sql` sur le projet distant ;
+  déployer `envoyer-sms-auth` (`--no-verify-jwt`) ; secrets Orange et
+  `SEND_SMS_HOOK_SECRET` ; tableau de bord Supabase (Phone, Send SMS Hook) ;
+  un essai réel ; `npm run deploy` ; nouvelle version mobile (la compilation
+  #18 / #13 ne contient pas cette fonctionnalité).
+- Pile locale : Docker n'a que 2,8 Go ; si `supabase start` échoue, lancer
+  `npx supabase start -x realtime,storage-api,imgproxy,postgres-meta,studio,logflare,vector,supavisor --ignore-health-check`.

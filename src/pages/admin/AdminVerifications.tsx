@@ -64,7 +64,7 @@ export default function AdminVerifications() {
                 <p className="text-sm">
                   {d.nom}{' '}
                   <span className="text-muted-foreground">
-                    · {ROLES[d.role ?? ''] ?? d.role} · {d.email}
+                    · {ROLES[d.role ?? ''] ?? d.role} · {d.email ?? 'compte sans email'}
                   </span>
                 </p>
                 {d.titre_bien && d.property_id && (

@@ -60,7 +60,7 @@ export default function Profil({ navigation }: Props) {
           <Texte>
             {p.first_name} {p.last_name}
           </Texte>
-          <Texte attenue>{p.email}</Texte>
+          <Texte attenue>{p.email ?? p.phone}</Texte>
           <Texte attenue>{LIBELLES_ROLE[p.role_keyli] ?? p.role_keyli}</Texte>
         </Carte>
       ) : null}

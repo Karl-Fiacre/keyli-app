@@ -7,10 +7,17 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { Linking, Text } from 'react-native'
 import type { NativeStackScreenProps } from '@react-navigation/native-stack'
 import { useInscription } from '@/partage/hooks/useCompte'
-import { schemaInscription, type DonneesInscription, type RoleInscription } from '@/partage/lib/validation'
+import { normaliserMobileCI } from '@/partage/lib/telephone'
+import {
+  schemaInscription,
+  type DonneesInscription,
+  type MoyenInscription,
+  type RoleInscription,
+} from '@/partage/lib/validation'
 import { messageErreur } from '@/partage/lib/erreurs'
 import { plateforme } from '@/plateforme'
 import { Bouton, CaseACocher, Champ, Choix, Ecran, Message, Texte, Titre } from '@mobile/composants/base'
+import { EtapeCodeSms } from '@mobile/composants/EtapeCodeSms'
 import { couleurs } from '@mobile/theme/tokens'
 import type { ParamsCompte } from '@mobile/navigation/types'
 
@@ -20,12 +27,20 @@ const ROLES: readonly { valeur: RoleInscription; libelle: string }[] = [
   { valeur: 'agency', libelle: 'Agence' },
 ]
 
+const MOYENS: readonly { valeur: MoyenInscription; libelle: string }[] = [
+  { valeur: 'telephone', libelle: 'Numéro mobile' },
+  { valeur: 'email', libelle: 'Adresse email' },
+]
+
 export default function Inscription({ navigation }: NativeStackScreenProps<ParamsCompte, 'Inscription'>) {
   const inscription = useInscription()
   const [emailEnvoye, setEmailEnvoye] = useState<string | null>(null)
+  // Numéro en attente du code SMS (dernière étape)
+  const [aVerifier, setAVerifier] = useState<{ telephone: string; motDePasse: string } | null>(null)
   const { control, handleSubmit, watch, formState } = useForm<DonneesInscription>({
     resolver: zodResolver(schemaInscription),
     defaultValues: {
+      moyen: 'telephone',
       role: 'user',
       nomAgence: '',
       prenom: '',
@@ -38,11 +53,20 @@ export default function Inscription({ navigation }: NativeStackScreenProps<Param
     },
   })
   const role = watch('role')
+  const parNumero = watch('moyen') === 'telephone'
   const e = formState.errors
 
   const envoyer = handleSubmit((d) =>
-    inscription.mutate(d, { onSuccess: () => setEmailEnvoye(d.email.trim()) }),
+    inscription.mutate(d, {
+      onSuccess: () => {
+        const telephone = d.moyen === 'telephone' ? normaliserMobileCI(d.telephone ?? '') : null
+        if (telephone) setAVerifier({ telephone, motDePasse: d.motDePasse })
+        else setEmailEnvoye(d.email.trim())
+      },
+    }),
   )
+
+  if (aVerifier) return <EtapeCodeSms {...aVerifier} onRetour={() => setAVerifier(null)} />
 
   if (emailEnvoye) {
     return (
@@ -95,17 +119,27 @@ export default function Inscription({ navigation }: NativeStackScreenProps<Param
       {role === 'agency' ? champ('nomAgence', "Nom de l'agence") : null}
       {champ('prenom', 'Prénom', { autoComplete: 'given-name', textContentType: 'givenName' })}
       {champ('nom', 'Nom', { autoComplete: 'family-name', textContentType: 'familyName' })}
-      {champ('telephone', 'Téléphone (facultatif)', {
+      <Controller
+        control={control}
+        name="moyen"
+        render={({ field }) => (
+          <Choix libelle="S'inscrire avec" options={MOYENS} valeur={field.value} onChange={field.onChange} />
+        )}
+      />
+      {parNumero ? <Texte attenue>Orange, MTN ou Moov : vous recevrez un code par SMS.</Texte> : null}
+      {champ('telephone', parNumero ? "Numéro mobile (Côte d'Ivoire)" : 'Téléphone (facultatif)', {
         keyboardType: 'phone-pad',
         placeholder: '+225 07 00 00 00 00',
         autoComplete: 'tel',
       })}
-      {champ('email', 'Adresse email', {
-        autoCapitalize: 'none',
-        keyboardType: 'email-address',
-        autoComplete: 'email',
-        textContentType: 'emailAddress',
-      })}
+      {parNumero
+        ? null
+        : champ('email', 'Adresse email', {
+            autoCapitalize: 'none',
+            keyboardType: 'email-address',
+            autoComplete: 'email',
+            textContentType: 'emailAddress',
+          })}
       {champ('motDePasse', 'Mot de passe (8 caractères minimum)', {
         secureTextEntry: true,
         autoComplete: 'new-password',

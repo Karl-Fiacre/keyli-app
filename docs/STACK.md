@@ -64,6 +64,9 @@ Hébergement   : Cloudflare Pages (décision du porteur, 2026-11-01), projet
 Emails        : Resend comme SMTP de Supabase Auth (choix du porteur,
                 2026-11-01), domaine d'envoi keyli.com à venir — voir
                 docs/MODULES/emails.md
+SMS           : API Orange Developer Côte d'Ivoire, expéditeur « Keyli »
+                (choix du porteur, 2026-12-12) : codes de vérification
+                uniquement — voir docs/MODULES/auth.md
 IA            : recherche en langage naturel (Edge Function intelligent-search)
 ```
 

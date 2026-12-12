@@ -204,7 +204,7 @@ describe('paiements', () => {
 
 describe('messages d’erreur', () => {
   it('traduit les erreurs de connexion', () => {
-    expect(messageErreur({ message: 'Invalid login credentials' })).toBe('Email ou mot de passe incorrect.')
+    expect(messageErreur({ message: 'Invalid login credentials' })).toBe('Identifiant ou mot de passe incorrect.')
   })
   it('garde le message français d’une règle métier, traduit sinon', () => {
     expect(messageErreur({ code: 'KY001', message: 'missing subscription' })).toMatch(/abonnement actif/)

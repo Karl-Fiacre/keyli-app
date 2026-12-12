@@ -35,7 +35,9 @@ const SECTIONS: SectionJuridique[] = [
     titre: 'Données collectées',
     contenu: (
       <ul>
-        <li>Compte : prénom, nom, adresse email, téléphone (facultatif), type de compte, nom d’agence.</li>
+        <li>
+          Compte : prénom, nom, adresse email ou numéro mobile (l’un des deux suffit), type de compte, nom d’agence.
+        </li>
         <li>
           Vérification (propriétaires et agences) : pièce d’identité, numéro et date de validité, registre de commerce
           pour une agence.
@@ -134,6 +136,7 @@ const SECTIONS: SectionJuridique[] = [
           <li>Paystack : paiement des forfaits.</li>
           <li>Google Maps : affichage des cartes et choix de la position d’un bien.</li>
           <li>Resend : envoi des emails.</li>
+          <li>Orange Côte d’Ivoire : envoi par SMS des codes de vérification aux comptes ouverts avec un numéro.</li>
           <li>
             Google (Firebase Cloud Messaging) et Apple (Apple Push Notification service) : acheminement des
             notifications vers votre téléphone Android ou iPhone.

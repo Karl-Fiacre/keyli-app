@@ -70,7 +70,7 @@ export function useFileRetours(statut: StatutRetour) {
       if (error) throw error
       // Auteurs (l'admin lit tous les profils)
       const ids = [...new Set(data.map((r) => r.user_id))]
-      const auteurs = new Map<string, { nom: string; email: string; role: string }>()
+      const auteurs = new Map<string, { nom: string; email: string | null; role: string }>()
       if (ids.length > 0) {
         const { data: profils, error: e2 } = await supabase
           .from('profiles_keyli')
@@ -81,7 +81,7 @@ export function useFileRetours(statut: StatutRetour) {
           const nom =
             p.role_keyli === 'agency' && p.nom_agence
               ? p.nom_agence
-              : [p.first_name, p.last_name].filter(Boolean).join(' ') || p.email
+              : [p.first_name, p.last_name].filter(Boolean).join(' ') || p.email || 'Compte Keyli'
           auteurs.set(p.user_id, { nom, email: p.email, role: p.role_keyli })
         }
       }

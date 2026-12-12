@@ -8,9 +8,21 @@ interface ErreurSupabase {
 }
 
 const MESSAGES_AUTH: Array<[RegExp, string]> = [
-  [/invalid login credentials/i, 'Email ou mot de passe incorrect.'],
+  [/invalid login credentials/i, 'Identifiant ou mot de passe incorrect.'],
   [/email not confirmed/i, "Votre adresse email n'est pas encore confirmée. Ouvrez le lien reçu par email."],
-  [/user already registered/i, 'Un compte existe déjà avec cette adresse email.'],
+  [
+    /phone not confirmed/i,
+    "Votre numéro n'est pas encore vérifié. Touchez « Mot de passe oublié ? » pour recevoir un nouveau code.",
+  ],
+  [/token has expired or is invalid/i, 'Code incorrect ou expiré. Vérifiez le SMS ou demandez un nouveau code.'],
+  [/only request this after/i, 'Un code vient d’être envoyé. Patientez une minute avant d’en demander un autre.'],
+  [
+    /phone (provider|signups|logins)|phone.*disabled/i,
+    'Le service par SMS est indisponible pour le moment. Utilisez une adresse email.',
+  ],
+  [/sms|hook/i, "Le SMS n'a pas pu être envoyé. Réessayez dans un instant ou utilisez une adresse email."],
+  [/user already registered/i, 'Un compte existe déjà avec cette adresse email ou ce numéro.'],
+  [/already been registered/i, 'Cette adresse email est déjà utilisée par un autre compte.'],
   [/password should be at least/i, 'Le mot de passe est trop court.'],
   [/rate limit|too many requests/i, 'Trop de tentatives. Patientez quelques minutes avant de réessayer.'],
   [/user is banned|banned/i, 'Ce compte est suspendu. Contactez le support Keyli.'],

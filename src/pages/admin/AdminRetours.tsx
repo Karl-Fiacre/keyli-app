@@ -70,7 +70,7 @@ export default function AdminRetours() {
                     {LIBELLES_TYPE_RETOUR[(r.type ?? 'suggestion') as TypeRetour]}
                     {r.created_at ? ` · ${formatDate(r.created_at)}` : ''}
                     {r.auteur
-                      ? ` · ${r.auteur.nom} (${LIBELLES_ROLE[r.auteur.role] ?? r.auteur.role}, ${r.auteur.email})`
+                      ? ` · ${r.auteur.nom} (${LIBELLES_ROLE[r.auteur.role] ?? r.auteur.role}, ${r.auteur.email ?? 'sans email'})`
                       : ''}
                   </p>
                 </div>

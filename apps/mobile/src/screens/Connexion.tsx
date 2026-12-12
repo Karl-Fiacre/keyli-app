@@ -5,7 +5,8 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { View } from 'react-native'
 import type { NativeStackScreenProps } from '@react-navigation/native-stack'
 import { useConnexion } from '@/partage/hooks/useCompte'
-import { schemaConnexion, type DonneesConnexion } from '@/partage/lib/validation'
+import { lireIdentifiant } from '@/partage/lib/telephone'
+import { schemaIdentification, type DonneesIdentification } from '@/partage/lib/validation'
 import { messageErreur } from '@/partage/lib/erreurs'
 import { Bouton, Champ, Ecran, Logo, Message, Texte, Titre } from '@mobile/composants/base'
 import { BoutonsSociaux } from '@mobile/composants/BoutonsSociaux'
@@ -13,12 +14,15 @@ import type { ParamsCompte } from '@mobile/navigation/types'
 
 export default function Connexion({ navigation }: NativeStackScreenProps<ParamsCompte, 'Connexion'>) {
   const connexion = useConnexion()
-  const { control, handleSubmit, formState } = useForm<DonneesConnexion>({
-    resolver: zodResolver(schemaConnexion),
-    defaultValues: { email: '', motDePasse: '' },
+  const { control, handleSubmit, formState } = useForm<DonneesIdentification>({
+    resolver: zodResolver(schemaIdentification),
+    defaultValues: { identifiant: '', motDePasse: '' },
   })
 
-  const envoyer = handleSubmit((d) => connexion.mutate({ email: d.email.trim(), motDePasse: d.motDePasse }))
+  const envoyer = handleSubmit((d) => {
+    const qui = lireIdentifiant(d.identifiant)
+    if (qui) connexion.mutate({ ...qui, motDePasse: d.motDePasse })
+  })
 
   return (
     <Ecran centre>
@@ -32,18 +36,18 @@ export default function Connexion({ navigation }: NativeStackScreenProps<ParamsC
 
       <Controller
         control={control}
-        name="email"
+        name="identifiant"
         render={({ field }) => (
           <Champ
-            libelle="Adresse email"
+            libelle="Email ou numéro mobile"
             value={field.value}
             onChangeText={field.onChange}
             onBlur={field.onBlur}
             autoCapitalize="none"
-            autoComplete="email"
-            keyboardType="email-address"
-            textContentType="emailAddress"
-            erreur={formState.errors.email?.message}
+            autoCorrect={false}
+            autoComplete="username"
+            textContentType="username"
+            erreur={formState.errors.identifiant?.message}
           />
         )}
       />

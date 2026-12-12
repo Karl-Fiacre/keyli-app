@@ -9,6 +9,7 @@ import { ChampFormulaire } from '@/components/ChampFormulaire'
 import { VerifiedBadge } from '@/components/VerifiedBadge'
 import { SectionVerification } from '@/components/verification/SectionVerification'
 import { useModificationProfil, useProfil } from '@/partage/hooks/useProfil'
+import { AjouterEmail } from '@/components/profil/AjouterEmail'
 import { PreferenceEmails } from '@/components/profil/PreferenceEmails'
 import { UtilisateursBloques } from '@/components/profil/UtilisateursBloques'
 import { SupprimerCompte } from '@/components/profil/SupprimerCompte'
@@ -75,7 +76,7 @@ export default function Profil() {
             )}
           </div>
           <CardDescription>
-            {LIBELLES_ROLE[p.role_keyli] ?? p.role_keyli} · {p.email}
+            {LIBELLES_ROLE[p.role_keyli] ?? p.role_keyli} · {p.email ?? p.phone}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -119,7 +120,7 @@ export default function Profil() {
               {modification.isPending ? 'Enregistrement…' : 'Enregistrer'}
             </Button>
           </form>
-          <PreferenceEmails actif={p.emails_notifications} />
+          {p.email ? <PreferenceEmails actif={p.emails_notifications} /> : <AjouterEmail />}
           {(p.role_keyli === 'owner' || p.role_keyli === 'agency') && (
             <div className="mt-8 border-t pt-6">
               <SectionVerification role={p.role_keyli} verifie={!!p.verified} />

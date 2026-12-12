@@ -6,7 +6,8 @@ Fichiers concernés : `src/pages/Auth.tsx`, `VerifyEmail.tsx`,
 production).
 
 ## Mécanisme
-Supabase Auth (email + mot de passe). Pas de connexion sociale (Google)
+Supabase Auth (email **ou numéro mobile ivoirien** + mot de passe, voir
+« Inscription par numéro » plus bas). Pas de connexion sociale (Google)
 implémentée actuellement — marquée "Should" dans le PRD (7.1), pas construite.
 
 ## Flux d'inscription
@@ -27,8 +28,8 @@ implémentée actuellement — marquée "Should" dans le PRD (7.1), pas construi
       version durcie par rapport au schéma de référence : lecture de son
       propre profil, modification limitée à prénom/nom/téléphone/photo,
       création par trigger uniquement (voir DATABASE.md)
-- [ ] Email vérifié obligatoire avant toute publication d'annonce — vérifier
-      côté serveur (RLS ou check applicatif), pas seulement côté UI
+- [x] Email ou numéro vérifié obligatoire avant toute publication d'annonce :
+      Supabase Auth n'ouvre aucune session avant la vérification
 - [x] Le rôle choisi à l'inscription détermine `profiles_keyli.role_keyli`
       (enum `user_role_keyli`, fixé par le trigger, jamais modifiable par le
       client)
@@ -38,6 +39,27 @@ implémentée actuellement — marquée "Should" dans le PRD (7.1), pas construi
       par le trigger d'inscription (testé). Création d'un admin : SQL direct
       uniquement pour l'instant ; un back-office dédié reste à confirmer
       avant de coder un quelconque chemin d'élévation de rôle
+
+## Inscription par numéro mobile (2026-12-12)
+Web et mobile, mêmes hooks (`src/partage/hooks/useCompte.ts`).
+- **Inscription** : numéro + mot de passe, puis code à 6 chiffres par SMS
+  (une seule fois). **Connexion** : email ou numéro + mot de passe, sans SMS.
+  **Mot de passe oublié** : code par SMS et nouveau mot de passe ensemble.
+- **Après le code, le mot de passe saisi est toujours réécrit**
+  (`useVerifierCodeSms`) : Supabase garde celui de la première inscription
+  non confirmée ; sans cela, un tiers pourrait réserver un numéro puis entrer
+  dans le compte avec son propre mot de passe. Ne pas retirer.
+- **Envoi** : Supabase Auth → Send SMS Hook → fonction `envoyer-sms-auth`
+  (signature vérifiée, déployée avec `--no-verify-jwt`) → API Orange SMS CI,
+  expéditeur « Keyli ». Le code n'est jamais écrit dans les journaux.
+- **Secrets** (Supabase, jamais dans le dépôt) : `ORANGE_CLIENT_ID`,
+  `ORANGE_CLIENT_SECRET`, `SEND_SMS_HOOK_SECRET` ; `ORANGE_SENDER_NAME`
+  facultatif (« Keyli » par défaut).
+- **Compte sans email** : adresse à ajouter depuis Mon profil, exigée pour
+  payer un forfait, active après le lien de confirmation.
+- **Essais locaux** : numéros 07 00 00 00 01 à 03, code 123456
+  (`supabase/config.toml`, `auth.sms.test_otp`) — aucun SMS envoyé.
+- À prévoir si des envois abusifs apparaissent : CAPTCHA de Supabase Auth.
 
 ## Écrans livrés (Sprint 1, 2026-10-23)
 Inscription (choix du rôle, nom d'agence, indicateur de robustesse,

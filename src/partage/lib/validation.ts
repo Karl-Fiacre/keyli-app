@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { lireIdentifiant, normaliserMobileCI } from '@/partage/lib/telephone'
 
 // Schémas de validation des formulaires de compte (zod + react-hook-form,
 // docs/CONVENTIONS.md). La base revalide tout ce qui compte (rôle, nom
@@ -21,18 +22,41 @@ const telephone = z
   .optional()
   .refine((v) => !v || /^\+?225\s?(\d\s?){10}$/.test(v), 'Format attendu : +225 suivi de 10 chiffres.')
 
+// Compte ouvert avec un numéro mobile (code par SMS) ou une adresse email
+export const MOYENS_INSCRIPTION = ['telephone', 'email'] as const
+export type MoyenInscription = (typeof MOYENS_INSCRIPTION)[number]
+
 export const schemaInscription = z
   .object({
+    moyen: z.enum(MOYENS_INSCRIPTION),
     role: z.enum(ROLES_INSCRIPTION, { error: 'Choisissez un type de compte.' }),
     nomAgence: z.string().trim().optional(),
     prenom: z.string().trim().min(1, 'Votre prénom est requis.').max(80),
     nom: z.string().trim().min(1, 'Votre nom est requis.').max(80),
-    telephone,
-    email: z.string().trim().email('Adresse email invalide.'),
+    // Contrôlés plus bas selon le moyen choisi
+    telephone: z.string().trim().optional(),
+    email: z.string().trim(),
     motDePasse,
     confirmation: z.string(),
     // Acceptation des CGU obligatoire (version enregistrée par la base)
     cgu: z.boolean().refine((v) => v, 'Vous devez accepter les conditions générales pour créer un compte.'),
+  })
+  .superRefine((d, ctx) => {
+    if (d.moyen === 'email') {
+      if (!z.string().email().safeParse(d.email).success) {
+        ctx.addIssue({ code: 'custom', path: ['email'], message: 'Adresse email invalide.' })
+      }
+      const contact = telephone.safeParse(d.telephone)
+      if (!contact.success) {
+        ctx.addIssue({ code: 'custom', path: ['telephone'], message: 'Format attendu : +225 suivi de 10 chiffres.' })
+      }
+    } else if (!normaliserMobileCI(d.telephone ?? '')) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['telephone'],
+        message: 'Numéro mobile ivoirien attendu : 10 chiffres commençant par 01, 05 ou 07.',
+      })
+    }
   })
   .refine((d) => d.motDePasse === d.confirmation, {
     path: ['confirmation'],
@@ -44,12 +68,34 @@ export const schemaInscription = z
   })
 export type DonneesInscription = z.infer<typeof schemaInscription>
 
+// Connexion au site et à l'application : un seul champ, email ou numéro
+const identifiant = z
+  .string()
+  .trim()
+  .refine((v) => !!lireIdentifiant(v), 'Saisissez une adresse email ou un numéro mobile ivoirien.')
+
+export const schemaIdentification = z.object({
+  identifiant,
+  motDePasse: z.string().min(1, 'Saisissez votre mot de passe.'),
+})
+export type DonneesIdentification = z.infer<typeof schemaIdentification>
+
+export const schemaIdentifiant = z.object({ identifiant })
+export type DonneesIdentifiant = z.infer<typeof schemaIdentifiant>
+
+// Code à 6 chiffres reçu par SMS
+const codeSms = z.string().trim().regex(/^\d{6}$/, 'Le code comporte 6 chiffres.')
+export const schemaCodeSms = z.object({ code: codeSms })
+export type DonneesCodeSms = z.infer<typeof schemaCodeSms>
+
+// Console d'administration : email uniquement
 export const schemaConnexion = z.object({
   email: z.string().trim().email('Adresse email invalide.'),
   motDePasse: z.string().min(1, 'Saisissez votre mot de passe.'),
 })
 export type DonneesConnexion = z.infer<typeof schemaConnexion>
 
+// Ajout d'une adresse à un compte ouvert avec un numéro
 export const schemaEmail = z.object({ email: z.string().trim().email('Adresse email invalide.') })
 export type DonneesEmail = z.infer<typeof schemaEmail>
 
@@ -60,6 +106,15 @@ export const schemaNouveauMotDePasse = z
     message: 'Les deux mots de passe ne correspondent pas.',
   })
 export type DonneesNouveauMotDePasse = z.infer<typeof schemaNouveauMotDePasse>
+
+// Mot de passe oublié par SMS : code et nouveau mot de passe ensemble
+export const schemaReinitialisationSms = z
+  .object({ code: codeSms, motDePasse, confirmation: z.string() })
+  .refine((d) => d.motDePasse === d.confirmation, {
+    path: ['confirmation'],
+    message: 'Les deux mots de passe ne correspondent pas.',
+  })
+export type DonneesReinitialisationSms = z.infer<typeof schemaReinitialisationSms>
 
 export const schemaProfil = z.object({
   prenom: z.string().trim().min(1, 'Votre prénom est requis.').max(80),

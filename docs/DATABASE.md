@@ -81,7 +81,7 @@ Ne pas recréer cet enum sur le nouveau projet.
 ```sql
 id                  UUID PK
 user_id             UUID REFERENCES auth.users(id) UNIQUE NOT NULL
-email               TEXT NOT NULL
+email               TEXT              -- null : compte ouvert avec un numéro (2026-12-12)
 first_name          TEXT
 last_name           TEXT
 phone               TEXT
@@ -1419,3 +1419,16 @@ direct ou future Edge Function admin. Tests :
 `supabase/tests/communes_quartiers_keyli_rls.test.sql`.
 
 
+
+## Inscription par numéro mobile (2026-12-12)
+Migration `20261212120000_inscription_telephone_keyli.sql` (aucune table ni
+policy nouvelle) :
+- `profiles_keyli.email` devient **facultatif** : null pour un compte ouvert
+  avec un numéro, rempli par `on_auth_user_email_keyli` quand une adresse est
+  ajoutée puis confirmée.
+- `handle_new_user_keyli()` refuse tout numéro qui n'est pas un mobile
+  ivoirien (`225` + 01/05/07 + 8 chiffres) et recopie le numéro vérifié dans
+  `profiles_keyli.phone` au format `+225…`.
+- `initier_paiement_keyli` refuse (23514) un compte sans email : Paystack
+  exige une adresse.
+Tests : `supabase/tests/inscription_telephone_keyli.test.sql` (9).

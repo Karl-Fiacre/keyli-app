@@ -1,6 +1,7 @@
 import { useMutation } from '@tanstack/react-query'
 import { supabase } from '@/integrations/supabase/client'
 import type { DonneesInscription } from '@/partage/lib/validation'
+import { normaliserMobileCI, type Identifiant } from '@/partage/lib/telephone'
 import { VERSION_CGU } from '@/partage/lib/juridique'
 import { plateforme } from '@/plateforme'
 import { erreurKeyli } from '@/partage/lib/erreurs'
@@ -17,22 +18,29 @@ const urlApp = plateforme.urlApp
 export function useInscription() {
   return useMutation({
     mutationFn: async (d: DonneesInscription) => {
-      const { data, error } = await supabase.auth.signUp({
-        email: d.email,
-        password: d.motDePasse,
-        options: {
-          emailRedirectTo: urlApp('/verifier-email'),
-          data: {
-            role_keyli: d.role,
-            first_name: d.prenom,
-            last_name: d.nom,
-            phone: d.telephone || null,
-            nom_agence: d.role === 'agency' ? d.nomAgence : null,
-            // Version des CGU acceptée : la base ne l'enregistre que si c'est celle en vigueur
-            cgu_version: d.cgu ? VERSION_CGU : null,
-          },
-        },
-      })
+      const metadonnees = {
+        role_keyli: d.role,
+        first_name: d.prenom,
+        last_name: d.nom,
+        phone: d.telephone || null,
+        nom_agence: d.role === 'agency' ? d.nomAgence : null,
+        // Version des CGU acceptée : la base ne l'enregistre que si c'est celle en vigueur
+        cgu_version: d.cgu ? VERSION_CGU : null,
+      }
+      // Numéro mobile : Supabase envoie un code par SMS (Orange), à saisir
+      // ensuite (useVerifierCodeSms). Email : lien de confirmation.
+      const { data, error } =
+        d.moyen === 'telephone'
+          ? await supabase.auth.signUp({
+              phone: normaliserMobileCI(d.telephone ?? '') ?? '',
+              password: d.motDePasse,
+              options: { data: metadonnees },
+            })
+          : await supabase.auth.signUp({
+              email: d.email,
+              password: d.motDePasse,
+              options: { emailRedirectTo: urlApp('/verifier-email'), data: metadonnees },
+            })
       if (error) throw error
       return data
     },
@@ -41,10 +49,58 @@ export function useInscription() {
 
 export function useConnexion() {
   return useMutation({
-    mutationFn: async ({ email, motDePasse }: { email: string; motDePasse: string }) => {
-      const { data, error } = await supabase.auth.signInWithPassword({ email, password: motDePasse })
+    mutationFn: async ({ motDePasse, ...qui }: Identifiant & { motDePasse: string }) => {
+      const { data, error } = await supabase.auth.signInWithPassword(
+        'email' in qui ? { email: qui.email, password: motDePasse } : { phone: qui.telephone, password: motDePasse },
+      )
       if (error) throw error
       return data
+    },
+  })
+}
+
+// Code reçu par SMS : ouvre la session, puis enregistre le mot de passe saisi.
+// À l'inscription aussi : si le numéro avait déjà servi à une inscription
+// jamais confirmée (par soi ou par un tiers), Supabase garde l'ancien mot de
+// passe — celui de la personne qui détient le téléphone doit l'emporter.
+export function useVerifierCodeSms() {
+  return useMutation({
+    mutationFn: async ({ telephone, code, motDePasse }: { telephone: string; code: string; motDePasse: string }) => {
+      const { error } = await supabase.auth.verifyOtp({ phone: telephone, token: code, type: 'sms' })
+      if (error) throw error
+      const { error: erreurMotDePasse } = await supabase.auth.updateUser({ password: motDePasse })
+      if (erreurMotDePasse && erreurMotDePasse.code !== 'same_password') throw erreurMotDePasse
+    },
+  })
+}
+
+// Nouveau code d'inscription (une fois par minute au plus, limite de Supabase)
+export function useRenvoiCodeSms() {
+  return useMutation({
+    mutationFn: async (telephone: string) => {
+      const { error } = await supabase.auth.resend({ type: 'sms', phone: telephone })
+      if (error) throw error
+    },
+  })
+}
+
+// Mot de passe oublié d'un compte ouvert avec un numéro : code par SMS.
+// Numéro inconnu : même réponse, pour ne pas révéler qui a un compte.
+export function useDemandeCodeSms() {
+  return useMutation({
+    mutationFn: async (telephone: string) => {
+      const { error } = await supabase.auth.signInWithOtp({ phone: telephone, options: { shouldCreateUser: false } })
+      if (error && error.code !== 'otp_disabled') throw error
+    },
+  })
+}
+
+// Adresse ajoutée à un compte sans email : active après le lien reçu
+export function useAjoutEmail() {
+  return useMutation({
+    mutationFn: async (email: string) => {
+      const { error } = await supabase.auth.updateUser({ email }, { emailRedirectTo: urlApp('/profil') })
+      if (error) throw error
     },
   })
 }

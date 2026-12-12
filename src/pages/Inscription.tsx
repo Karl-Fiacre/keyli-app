@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Link, useNavigate } from 'react-router-dom'
@@ -6,10 +7,17 @@ import { Input } from '@/components/ui/input'
 import { Alert } from '@/components/ui/alert'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { ChampFormulaire } from '@/components/ChampFormulaire'
+import { EtapeCodeSms } from '@/components/compte/EtapeCodeSms'
 import { IndicateurRobustesse } from '@/components/IndicateurRobustesse'
 import { useInscription } from '@/partage/hooks/useCompte'
 import { messageErreur } from '@/partage/lib/erreurs'
-import { schemaInscription, type DonneesInscription, type RoleInscription } from '@/partage/lib/validation'
+import { normaliserMobileCI } from '@/partage/lib/telephone'
+import {
+  schemaInscription,
+  type DonneesInscription,
+  type MoyenInscription,
+  type RoleInscription,
+} from '@/partage/lib/validation'
 import { cn } from '@/lib/utils'
 import { Revele } from '@/components/animation/Revele'
 import { PanneauPhotos } from '@/components/animation/PanneauPhotos'
@@ -17,8 +25,9 @@ import { useTitrePage } from '@/hooks/useTitrePage'
 import { suivre } from '@/lib/suivi'
 
 // Inscription (docs/MODULES/auth.md) : choix du rôle (jamais admin), nom
-// d'agence obligatoire pour une agence, indicateur de robustesse, email de
-// confirmation obligatoire avant toute connexion.
+// d'agence obligatoire pour une agence, indicateur de robustesse. Compte ouvert
+// avec un numéro mobile ivoirien (code par SMS) ou un email (lien reçu) : la
+// vérification est obligatoire avant toute connexion.
 const ROLES: Array<{
   valeur: RoleInscription
   titre: string
@@ -41,6 +50,11 @@ const ROLES: Array<{
   },
 ]
 
+const MOYENS: Array<{ valeur: MoyenInscription; titre: string }> = [
+  { valeur: 'telephone', titre: 'Numéro mobile' },
+  { valeur: 'email', titre: 'Adresse email' },
+]
+
 export default function Inscription() {
   useTitrePage(
     'Créer un compte',
@@ -48,6 +62,8 @@ export default function Inscription() {
   )
   const inscription = useInscription()
   const naviguer = useNavigate()
+  // Numéro en attente du code SMS (dernière étape)
+  const [aVerifier, setAVerifier] = useState<{ telephone: string; motDePasse: string } | null>(null)
   const {
     register,
     handleSubmit,
@@ -57,6 +73,7 @@ export default function Inscription() {
   } = useForm<DonneesInscription>({
     resolver: zodResolver(schemaInscription),
     defaultValues: {
+      moyen: 'telephone',
       role: 'user',
       nomAgence: '',
       prenom: '',
@@ -69,13 +86,17 @@ export default function Inscription() {
     },
   })
   const role = watch('role')
+  const moyen = watch('moyen')
+  const parNumero = moyen === 'telephone'
   const motDePasse = watch('motDePasse')
 
   const envoyer = handleSubmit((d) =>
     inscription.mutate(d, {
       onSuccess: () => {
         suivre('inscription')
-        naviguer(`/verifier-email?email=${encodeURIComponent(d.email)}`)
+        const telephone = d.moyen === 'telephone' ? normaliserMobileCI(d.telephone ?? '') : null
+        if (telephone) setAVerifier({ telephone, motDePasse: d.motDePasse })
+        else naviguer(`/verifier-email?email=${encodeURIComponent(d.email)}`)
       },
     }),
   )
@@ -91,13 +112,23 @@ export default function Inscription() {
           <Revele effet="profondeur" className="w-full max-w-lg">
             <Card className="w-full">
               <CardHeader>
-                <CardTitle>Créer un compte Keyli</CardTitle>
-                <CardDescription>
-                  Gratuit pour chercher un logement. Les propriétaires et agences choisissent ensuite un forfait.
-                </CardDescription>
+                <CardTitle>{aVerifier ? 'Vérifiez votre numéro' : 'Créer un compte Keyli'}</CardTitle>
+                {!aVerifier && (
+                  <CardDescription>
+                    Gratuit pour chercher un logement. Les propriétaires et agences choisissent ensuite un forfait.
+                  </CardDescription>
+                )}
               </CardHeader>
               <CardContent>
-                <form onSubmit={envoyer} noValidate className="space-y-5">
+                {aVerifier && (
+                  <EtapeCodeSms
+                    {...aVerifier}
+                    onVerifie={() => naviguer('/tableau-de-bord', { replace: true })}
+                    onRetour={() => setAVerifier(null)}
+                  />
+                )}
+                {/* Masqué, pas démonté : « Modifier mon numéro » retrouve la saisie */}
+                <form hidden={!!aVerifier} onSubmit={envoyer} noValidate className="space-y-5">
                   <fieldset className="space-y-2">
                     <legend className="text-sm font-semibold">Vous êtes</legend>
                     <div role="radiogroup" aria-label="Type de compte" className="grid gap-2 sm:grid-cols-3">
@@ -145,7 +176,41 @@ export default function Inscription() {
                     </ChampFormulaire>
                   </div>
 
-                  <ChampFormulaire libelle="Téléphone (facultatif)" erreur={errors.telephone?.message}>
+                  <div
+                    role="radiogroup"
+                    aria-label="S’inscrire avec"
+                    className="grid grid-cols-2 gap-1 rounded-lg bg-secondary p-1"
+                  >
+                    {MOYENS.map((m) => (
+                      <button
+                        key={m.valeur}
+                        type="button"
+                        role="radio"
+                        aria-checked={moyen === m.valeur}
+                        onClick={() => setValue('moyen', m.valeur)}
+                        className={cn(
+                          'rounded-md px-3 py-2 text-sm font-semibold transition-colors duration-150',
+                          moyen === m.valeur
+                            ? 'bg-background text-foreground shadow-sm'
+                            : 'text-muted-foreground hover:text-foreground',
+                        )}
+                      >
+                        {m.titre}
+                      </button>
+                    ))}
+                  </div>
+
+                  <ChampFormulaire
+                    libelle={parNumero ? 'Numéro mobile (Côte d’Ivoire)' : 'Téléphone (facultatif)'}
+                    erreur={errors.telephone?.message}
+                    aide={
+                      parNumero && (
+                        <p className="text-xs text-muted-foreground">
+                          Orange, MTN ou Moov. Vous recevrez un code par SMS pour le vérifier.
+                        </p>
+                      )
+                    }
+                  >
                     {(a) => (
                       <Input
                         {...a}
@@ -157,9 +222,11 @@ export default function Inscription() {
                     )}
                   </ChampFormulaire>
 
-                  <ChampFormulaire libelle="Adresse email" erreur={errors.email?.message}>
-                    {(a) => <Input {...a} type="email" autoComplete="email" {...register('email')} />}
-                  </ChampFormulaire>
+                  {!parNumero && (
+                    <ChampFormulaire libelle="Adresse email" erreur={errors.email?.message}>
+                      {(a) => <Input {...a} type="email" autoComplete="email" {...register('email')} />}
+                    </ChampFormulaire>
+                  )}
 
                   <ChampFormulaire
                     libelle="Mot de passe"

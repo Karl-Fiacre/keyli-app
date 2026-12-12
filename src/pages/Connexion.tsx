@@ -9,7 +9,8 @@ import { ChampFormulaire } from '@/components/ChampFormulaire'
 import { useConnexion, useConnexionFournisseur } from '@/partage/hooks/useCompte'
 import { FOURNISSEURS_SOCIAUX as FOURNISSEURS } from '@/partage/lib/connexionSociale'
 import { messageErreur } from '@/partage/lib/erreurs'
-import { schemaConnexion, type DonneesConnexion } from '@/partage/lib/validation'
+import { lireIdentifiant } from '@/partage/lib/telephone'
+import { schemaIdentification, type DonneesIdentification } from '@/partage/lib/validation'
 import { Revele } from '@/components/animation/Revele'
 import { PanneauPhotos } from '@/components/animation/PanneauPhotos'
 import { useTitrePage } from '@/hooks/useTitrePage'
@@ -24,16 +25,19 @@ export default function Connexion() {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm<DonneesConnexion>({
-    resolver: zodResolver(schemaConnexion),
-    defaultValues: { email: '', motDePasse: '' },
+  } = useForm<DonneesIdentification>({
+    resolver: zodResolver(schemaIdentification),
+    defaultValues: { identifiant: '', motDePasse: '' },
   })
 
-  const envoyer = handleSubmit((d) =>
-    connexion.mutate(d, {
-      onSuccess: () => naviguer(etat?.depuis ?? '/tableau-de-bord', { replace: true }),
-    }),
-  )
+  const envoyer = handleSubmit((d) => {
+    const qui = lireIdentifiant(d.identifiant)
+    if (!qui) return
+    connexion.mutate(
+      { ...qui, motDePasse: d.motDePasse },
+      { onSuccess: () => naviguer(etat?.depuis ?? '/tableau-de-bord', { replace: true }) },
+    )
+  })
 
   return (
     <section className="container py-8 lg:py-12">
@@ -49,8 +53,10 @@ export default function Connexion() {
               </CardHeader>
               <CardContent>
                 <form onSubmit={envoyer} noValidate className="space-y-5">
-                  <ChampFormulaire libelle="Adresse email" erreur={errors.email?.message}>
-                    {(a) => <Input {...a} type="email" autoComplete="email" {...register('email')} />}
+                  <ChampFormulaire libelle="Email ou numéro mobile" erreur={errors.identifiant?.message}>
+                    {(a) => (
+                      <Input {...a} autoComplete="username" autoCapitalize="none" {...register('identifiant')} />
+                    )}
                   </ChampFormulaire>
                   <ChampFormulaire libelle="Mot de passe" erreur={errors.motDePasse?.message}>
                     {(a) => (

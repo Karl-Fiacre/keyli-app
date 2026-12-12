@@ -5,7 +5,11 @@ référence rapide. En cas de divergence, le PRD fait foi — ce fichier est un
 résumé, pas la source primaire.
 
 ## MODULE AUTH
-- [ ] Email vérifié obligatoire avant publication d'annonce
+- [x] Email **ou numéro mobile** vérifié obligatoire avant publication
+      d'annonce (décision du porteur, 2026-12-12 ; avant : email seul).
+      Garanti par Supabase Auth : aucune session sans vérification
+- [x] Numéros acceptés : mobiles de Côte d'Ivoire uniquement (01, 05, 07)
+- [x] Payer un forfait exige une adresse email (reçu Paystack)
 - [ ] Indicateur de robustesse du mot de passe à l'inscription
 - [ ] Rôle déterminé à l'inscription : user / owner / agency (admin = créé
       manuellement, jamais par inscription publique)

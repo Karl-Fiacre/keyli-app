@@ -12,6 +12,7 @@ import {
 } from '@/partage/lib/recherche'
 
 const inscription = {
+  moyen: 'email',
   role: 'owner',
   prenom: 'Awa',
   nom: 'Koné',
@@ -41,6 +42,15 @@ describe('inscription', () => {
     expect(erreursDe(schemaInscription.safeParse({ ...inscription, telephone: '+33 6 12 34 56 78' }))).toContain(
       'telephone',
     )
+  })
+  it('accepte un numéro mobile à la place de l’email', () => {
+    const parNumero = { ...inscription, moyen: 'telephone', email: '', telephone: '07 07 07 07 07' }
+    expect(schemaInscription.safeParse(parNumero).success).toBe(true)
+    expect(erreursDe(schemaInscription.safeParse({ ...parNumero, telephone: '' }))).toContain('telephone')
+    expect(erreursDe(schemaInscription.safeParse({ ...parNumero, telephone: '+225 27 22 33 44 55' }))).toContain(
+      'telephone',
+    )
+    expect(erreursDe(schemaInscription.safeParse({ ...inscription, email: '' }))).toContain('email')
   })
   it('note la robustesse du mot de passe de 0 à 4', () => {
     expect(robustesseMotDePasse('')).toBe(0)
