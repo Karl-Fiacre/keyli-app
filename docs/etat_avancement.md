@@ -1451,3 +1451,8 @@ Décision du porteur : second facteur obligatoire pour admin et super_admin
   Suite : App Store Connect → nouvelle version 1.1.0 avec la compilation
   #18, puis soumission à Apple (avec l'accord du porteur) ; Android : version
   en brouillon sur la piste interne de la Play Console.
+- 2026-12-12 : compilations iOS #18 et Android #13 terminées. App Store
+  Connect : version **1.1.0** créée et enregistrée avec la compilation 18 et
+  les nouveautés (« Correction d'un plantage à l'ouverture de la publication
+  d'une annonce. Améliorations de stabilité. ») — **pas encore soumise** à
+  Apple (bouton « Ajouter pour vérification », avec l'accord du porteur).
