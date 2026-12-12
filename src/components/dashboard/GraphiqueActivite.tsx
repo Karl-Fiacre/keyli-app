@@ -33,7 +33,10 @@ export function GraphiqueActivite({ jours, series }: { jours: string[]; series: 
   const pic = pts.indexOf(Math.max(...pts))
   const x = (i: number) => (i / (pts.length - 1)) * LARGEUR
   const y = (v: number) => 12 + (1 - v / max) * (HAUTEUR - 24)
-  // Courbe lissée (Catmull-Rom → Bézier), sans dépasser la valeur réelle
+  // Points de contrôle bornés à la zone tracée : le lissage ne passe jamais
+  // sous zéro ni au-dessus du maximum, même autour d'un pic isolé
+  const borne = (v: number) => Math.min(y(0), Math.max(y(max), v))
+  // Courbe lissée (Catmull-Rom → Bézier)
   const ligne = pts
     .map((v, i) => {
       if (i === 0) return `M${x(0)},${y(v)}`
@@ -41,9 +44,9 @@ export function GraphiqueActivite({ jours, series }: { jours: string[]; series: 
       const p1 = pts[i - 1]
       const p3 = pts[Math.min(pts.length - 1, i + 1)]
       const c1x = x(i - 1) + (x(i) - x(Math.max(0, i - 2))) / 6
-      const c1y = y(p1) + (y(v) - y(p0)) / 6
+      const c1y = borne(y(p1) + (y(v) - y(p0)) / 6)
       const c2x = x(i) - (x(Math.min(pts.length - 1, i + 1)) - x(i - 1)) / 6
-      const c2y = y(v) - (y(p3) - y(p1)) / 6
+      const c2y = borne(y(v) - (y(p3) - y(p1)) / 6)
       return `C${c1x.toFixed(1)},${c1y.toFixed(1)} ${c2x.toFixed(1)},${c2y.toFixed(1)} ${x(i).toFixed(1)},${y(v).toFixed(1)}`
     })
     .join(' ')
