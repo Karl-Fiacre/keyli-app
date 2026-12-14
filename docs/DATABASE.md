@@ -1432,3 +1432,26 @@ policy nouvelle) :
 - `initier_paiement_keyli` refuse (23514) un compte sans email : Paystack
   exige une adresse.
 Tests : `supabase/tests/inscription_telephone_keyli.test.sql` (9).
+
+## Appels audio (2026-12-13)
+Migration `20261213120000_appels_keyli.sql` — table **`appels_keyli`** :
+`id`, `appelant_id`, `appele_id` (→ `auth.users`, cascade), `property_id`
+(→ `properties_keyli`, set null), `canal` (unique, `keyli` + id sans tirets,
+nom du canal Agora), `statut` (`sonne`, `en_cours`, `termine`, `refuse`,
+`manque`, `annule`), `created_at`, `decroche_at`, `fin_at`.
+- RLS : lecture par les deux participants seulement ; **aucune écriture
+  directe** (insert/update/delete révoqués). Tout passe par
+  `lancer_appel_keyli(p_interlocuteur, p_property)`,
+  `repondre_appel_keyli(p_appel, p_accepte)` et
+  `terminer_appel_keyli(p_appel)` (security definer).
+- Règles en base : conversation existante entre les deux (même bien),
+  aucun blocage, comptes actifs et non supprimés, 20 appels par heure, un
+  seul appel actif par personne ; sonnerie de 45 s puis `manque`, appel en
+  cours clos après 2 h (`expirer_appels_keyli()`, appelée par les trois
+  fonctions).
+- Index : (`appele_id`, `created_at desc`), (`appelant_id`,
+  `created_at desc`), index partiel des appels actifs.
+- Publication `supabase_realtime` (appel entrant et changements d'état).
+- Compte supprimé : ses appels sont effacés (`on_compte_supprime_appels_keyli`).
+- Le son n'est jamais stocké : la table ne garde que la trace.
+Tests : `supabase/tests/appels_keyli.test.sql` (18).

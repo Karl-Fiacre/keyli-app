@@ -67,6 +67,10 @@ Emails        : Resend comme SMTP de Supabase Auth (choix du porteur,
 SMS           : API Orange Developer Côte d'Ivoire, expéditeur « Keyli »
                 (choix du porteur, 2026-12-12) : codes de vérification
                 uniquement — voir docs/MODULES/auth.md
+Appels audio  : Agora RTC (choix du porteur, 2026-12-13) — web
+                agora-rtc-sdk-ng, mobile react-native-agora ; jetons signés
+                par l'Edge Function appel-agora (secrets AGORA_APP_ID,
+                AGORA_APP_CERTIFICATE) — voir docs/MODULES/appels.md
 IA            : recherche en langage naturel (Edge Function intelligent-search)
 ```
 

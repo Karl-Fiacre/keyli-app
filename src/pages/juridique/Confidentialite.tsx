@@ -44,6 +44,10 @@ const SECTIONS: SectionJuridique[] = [
         </li>
         <li>Annonces : description, prix, photos, quartier et position du bien.</li>
         <li>Échanges : messages, demandes de visite et de réservation, avis, signalements.</li>
+        <li>
+          Appels audio : qui appelle qui, à quelle heure et combien de temps. Le son n’est jamais enregistré, et le micro
+          n’est utilisé que pendant un appel.
+        </li>
         <li>Abonnement : forfait choisi, historique des paiements (sans numéro de carte, traité par Paystack).</li>
         <li>
           Statistiques : consultations et clics sur les annonces, rattachés à un identifiant anonyme conservé dans votre
@@ -137,6 +141,7 @@ const SECTIONS: SectionJuridique[] = [
           <li>Google Maps : affichage des cartes et choix de la position d’un bien.</li>
           <li>Resend : envoi des emails.</li>
           <li>Orange Côte d’Ivoire : envoi par SMS des codes de vérification aux comptes ouverts avec un numéro.</li>
+          <li>Agora : acheminement du son des appels audio entre les deux personnes, sans enregistrement.</li>
           <li>
             Google (Firebase Cloud Messaging) et Apple (Apple Push Notification service) : acheminement des
             notifications vers votre téléphone Android ou iPhone.

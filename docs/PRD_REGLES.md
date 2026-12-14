@@ -155,6 +155,19 @@ résumé, pas la source primaire.
       non lus) — testé
 - [x] Désinscription sans connexion par jeton personnel — testé
 
+## MODULE APPELS AUDIO (Agora — 2026-12-13)
+- Appel audio seulement entre deux personnes qui ont déjà échangé un message
+  (même bien) ; jamais entre comptes bloqués, suspendus ou supprimés. Les
+  numéros de téléphone ne sont jamais révélés.
+- Gratuit pour tous, aucun forfait requis (PRD 11.3 : la messagerie n'est
+  pas payante).
+- 20 appels par heure et par personne, un seul appel actif à la fois,
+  sonnerie de 45 s. Ces règles sont en base (`lancer_appel_keyli`), jamais
+  dans l'interface seule.
+- Le jeton Agora est signé par l'Edge Function `appel-agora` ; le
+  certificat Agora ne quitte jamais le serveur. Aucun enregistrement du son.
+- Détail : `docs/MODULES/appels.md`.
+
 ## MODULE ADMIN
 - [x] Toute action admin sensible écrite dans `audit_logs_keyli` (fonctions
       SQL, même transaction, testé)

@@ -15,7 +15,7 @@ conversation précédente, elle ne persiste pas.
   essayer sur le téléphone ; web terminé jusqu'au Sprint 11-12.
   Le détail par sprint est dans « Blocages / questions en attente » (entrées
   « Sprint N ») et dans `docs/MODULES/`.
-- **Dernière session de travail** : 2026-11-26 (soumissions stores, compte Keyli Démo, animations expressives du web)
+- **Dernière session de travail** : 2026-12-14 (appels audio Agora, branche `feature/appels-agora`)
 - **Dépôt Git** : dépôt privé
   https://github.com/Karl-Fiacre/keyli-app (`Karl-Fiacre/keyli` = ancien
   pilote, conservé comme référence, ne rien y pousser)
@@ -1476,3 +1476,31 @@ Developer, expéditeur « Keyli » ; un numéro vérifié suffit pour publier.
   #18 / #13 ne contient pas cette fonctionnalité).
 - Pile locale : Docker n'a que 2,8 Go ; si `supabase start` échoue, lancer
   `npx supabase start -x realtime,storage-api,imgproxy,postgres-meta,studio,logflare,vector,supavisor --ignore-health-check`.
+
+## Session du 2026-12-13/14 — appels audio Agora
+Branche `feature/appels-agora` (créée depuis `feature/inscription-telephone`).
+Décision du porteur : appels **audio** seulement par Agora, la messagerie
+écrite reste celle de Keyli. Détail : `docs/MODULES/appels.md`.
+- Fait : table `appels_keyli` et ses fonctions (règles en base), Edge Function
+  `appel-agora` (jeton + sonnerie par push immédiat), envoi APNs/FCM extrait
+  dans `_shared/push.ts`, hooks partagés, web (bouton « Appeler », carte
+  d'appel entrant, écran d'appel), mobile (en-tête de conversation, écrans
+  plein écran, canal Android « Appels », micro autorisé, audio en
+  arrière-plan iPhone), politique de confidentialité (Agora, trace des
+  appels).
+- Vérifié en local : 18 tests pgTAP, 96 tests unitaires, `tsc`, lint,
+  `npm run build`, typecheck et export Android du mobile ; fonction
+  `appel-agora` (jeton délivré à l'appelant pendant la sonnerie et à
+  l'appelé après décroché, refus du tiers, 401 sans session) ; au
+  navigateur : carte d'appel entrant, bouton « Appeler », erreur claire et
+  appel clos quand Agora refuse (App ID fictif en local).
+- **Pas encore vérifié** : un vrai appel avec le son (demande les vrais
+  identifiants Agora), la sonnerie push sur téléphone, l'application
+  mobile compilée (react-native-agora 4.6.4 sur React Native 0.88).
+- **Reste pour la mise en service** : certificat activé dans la console
+  Agora ; secrets `AGORA_APP_ID` et `AGORA_APP_CERTIFICATE` (porteur) ;
+  migration distante ; déploiement de `appel-agora` et `envoyer-pushs` ;
+  `npm run deploy` ; nouvelle compilation mobile Codemagic.
+- Règle mobile « uniquement modules Expo Go » : exception pour Agora
+  (indispensable aux appels), chargé à la demande, sans plantage dans Expo
+  Go — à valider par le porteur.
