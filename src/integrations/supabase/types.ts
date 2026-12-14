@@ -31,6 +31,25 @@ export type Database = {
                   Relationships: [
                     
                   ]
+                },"appels_keyli": {
+                  Row: {
+                    "appelant_id": string,"appele_id": string,"canal": string,"created_at": string,"decroche_at": string | null,"fin_at": string | null,"id": string,"property_id": string | null,"statut": string
+                  }
+                  Insert: {
+                    "appelant_id": string,"appele_id": string,"canal": string,"created_at"?: string,"decroche_at"?: string | null,"fin_at"?: string | null,"id"?: string,"property_id"?: string | null,"statut"?: string
+                  }
+                  Update: {
+                    "appelant_id"?: string,"appele_id"?: string,"canal"?: string,"created_at"?: string,"decroche_at"?: string | null,"fin_at"?: string | null,"id"?: string,"property_id"?: string | null,"statut"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "appels_keyli_property_id_fkey"
+      columns: ["property_id"]
+isOneToOne: false
+      referencedRelation: "properties_keyli"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"audit_logs_keyli": {
                   Row: {
                     "action": string,"admin_id": string,"created_at": string | null,"details": Json | null,"entity_id": string | null,"entity_type": string,"id": string
@@ -991,6 +1010,9 @@ isOneToOne: false
               "plan_code": string,"prix_depassement": number,"publications_cycle": number,"seuil_max": number,"statut": string,"subscription_id": string
             }[]
                            },
+"expirer_appels_keyli":
+{ Args: Record<PropertyKey, never>; Returns: undefined
+                           },
 "initier_paiement_keyli":
 { Args: { "p_plan": string }; Returns: {
               "devise": string,"email": string,"montant": number,"montant_depassements": number,"montant_forfait": number,"plan_code": string,"reference": string
@@ -1002,6 +1024,24 @@ isOneToOne: false
 "journaliser_keyli":
 { Args: { "p_action": string,"p_details"?: Json,"p_entity_id": string,"p_entity_type": string }; Returns: undefined
                            },
+"lancer_appel_keyli":
+{ Args: { "p_interlocuteur": string,"p_property": string }; Returns: {
+              "appelant_id": string,
+"appele_id": string,
+"canal": string,
+"created_at": string,
+"decroche_at": string | null,
+"fin_at": string | null,
+"id": string,
+"property_id": string | null,
+"statut": string
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "appels_keyli"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
 "mes_alertes_keyli":
 { Args: Record<PropertyKey, never>; Returns: {
               "actif": boolean,"commune": string,"created_at": string,"criteres": Json,"id": string,"nouvelles": number,"quartier": string
@@ -1117,6 +1157,24 @@ isOneToOne: false
 "relation_notable_keyli":
 { Args: { "p_autre": string,"p_property": string }; Returns: boolean
                            },
+"repondre_appel_keyli":
+{ Args: { "p_accepte": boolean,"p_appel": string }; Returns: {
+              "appelant_id": string,
+"appele_id": string,
+"canal": string,
+"created_at": string,
+"decroche_at": string | null,
+"fin_at": string | null,
+"id": string,
+"property_id": string | null,
+"statut": string
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "appels_keyli"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
 "repondre_reservation_keyli":
 { Args: { "p_accepter": boolean,"p_motif"?: string,"p_reservation": string }; Returns: undefined
                            },
@@ -1154,6 +1212,24 @@ isOneToOne: false
 "tableau_bord_proprietaire_keyli":
 { Args: { "p_jours"?: number }; Returns: Json
                            },
+"terminer_appel_keyli":
+{ Args: { "p_appel": string }; Returns: {
+              "appelant_id": string,
+"appele_id": string,
+"canal": string,
+"created_at": string,
+"decroche_at": string | null,
+"fin_at": string | null,
+"id": string,
+"property_id": string | null,
+"statut": string
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "appels_keyli"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
 "terminer_email_keyli":
 { Args: { "p_erreur"?: string,"p_id": string,"p_ok": boolean }; Returns: undefined
                            },
