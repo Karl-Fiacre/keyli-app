@@ -1516,3 +1516,8 @@ Décision du porteur : appels **audio** seulement par Agora, la messagerie
   quand l'application est fermée.
 - Reste : `npm run deploy` (site), compilation mobile Codemagic, premier vrai
   appel entre deux comptes réels.
+- 2026-12-14 : `APNS_CLE_PRIVEE` reposé par le porteur depuis
+  `AuthKey_647966Y3MG.p8` (clé APNs, Key ID 647966Y3MG = `APNS_KEY_ID`).
+  Vérifié : empreinte du secret en ligne identique à celle de la clé, et
+  clé lisible par la méthode de `_shared/push.ts`. Premier push iPhone réel
+  encore à constater (prochain message, rappel ou appel).
