@@ -6,6 +6,7 @@ import { creerClientRequetes } from '@/lib/clientRequetes'
 import { URL_CONSOLE_ADMIN } from '@/admin/adresses'
 import { Redirection } from '@/admin/Redirection'
 import { FournisseurSession } from '@/partage/hooks/useSession'
+import { FournisseurAppels } from '@/components/appels/FournisseurAppels'
 import { MiseEnPage } from '@/components/layout/MiseEnPage'
 import { CadreConnecte } from '@/components/layout/CadreConnecte'
 import { RouteProtegee } from '@/components/RouteProtegee'
@@ -63,6 +64,8 @@ function App() {
         {/* Animations cinématiques (docs/ANIMATIONS.md) : déplacements coupés si
             l'appareil demande de limiter les animations */}
         <MotionConfig reducedMotion="user">
+          {/* Appels audio : au-dessus des pages, un changement de page ne coupe pas l'appel */}
+          <FournisseurAppels>
           <BrowserRouter>
             <Routes>
               {Composants && (
@@ -125,6 +128,7 @@ function App() {
             {/* Cookies publicitaires : consentement d'abord (pilote national) */}
             <BandeauConsentement />
           </BrowserRouter>
+          </FournisseurAppels>
         </MotionConfig>
       </FournisseurSession>
     </QueryClientProvider>

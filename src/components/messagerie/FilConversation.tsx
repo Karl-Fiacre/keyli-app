@@ -13,6 +13,7 @@ import type { Conversation } from '@/components/messagerie/ListeConversations'
 import { PanneauVisite } from '@/components/messagerie/PanneauVisite'
 import { ActionsInterlocuteur } from '@/components/messagerie/ActionsInterlocuteur'
 import { useEstBloque } from '@/partage/hooks/useBlocages'
+import { BoutonAppel } from '@/components/messagerie/BoutonAppel'
 
 const heure = (iso: string) =>
   new Date(iso).toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })
@@ -69,7 +70,7 @@ export function FilConversation({
             <ArrowLeft className="h-5 w-5" aria-hidden />
           </Link>
         </Button>
-        <div className="min-w-0">
+        <div className="min-w-0 flex-1">
           <p className="truncate font-semibold">{resume?.nom_interlocuteur ?? 'Conversation'}</p>
           {propertyId && (
             <Link to={`/annonce/${propertyId}`} className="block truncate text-xs text-primary-glow hover:underline">
@@ -77,6 +78,13 @@ export function FilConversation({
             </Link>
           )}
         </div>
+        {!bloque && (
+          <BoutonAppel
+            interlocuteur={interlocuteur}
+            propertyId={propertyId}
+            nom={resume?.nom_interlocuteur ?? 'votre interlocuteur'}
+          />
+        )}
       </div>
 
       <ActionsInterlocuteur
