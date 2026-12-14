@@ -1504,3 +1504,15 @@ Décision du porteur : appels **audio** seulement par Agora, la messagerie
 - Règle mobile « uniquement modules Expo Go » : exception pour Agora
   (indispensable aux appels), chargé à la demande, sans plantage dans Expo
   Go — à valider par le porteur.
+- 2026-12-14, avec l'accord du porteur (secrets Agora posés par lui) :
+  migration `20261213120000_appels_keyli.sql` appliquée sur « Keyli App »,
+  `appel-agora` et `envoyer-pushs` déployées. Contrôles en ligne :
+  `appel-agora` refuse sans session (401), tâche `keyli-envoi-pushs` toujours
+  en succès.
+- **Anomalie trouvée (antérieure aux appels)** : aucun push iPhone n'a jamais
+  été livré — erreur « expected valid PKCS#8 data » sur le secret
+  `APNS_CLE_PRIVEE` (Android : 56 envoyés). À reposer par le porteur avec le
+  contenu complet du fichier `.p8` d'Apple. Sans cela, un iPhone ne sonne pas
+  quand l'application est fermée.
+- Reste : `npm run deploy` (site), compilation mobile Codemagic, premier vrai
+  appel entre deux comptes réels.
