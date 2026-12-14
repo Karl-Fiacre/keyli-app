@@ -17,6 +17,8 @@ export function destinationPush(donnees: Record<string, unknown> | null | undefi
   const type = texte('type')
   const bien = texte('property_id')
   if (texte('categorie') === 'message') return { ecran: 'Messages' }
+  // Appel audio : la messagerie s'ouvre, l'écran d'appel se pose par-dessus
+  if (texte('categorie') === 'appel') return { ecran: 'Messages' }
   if (type === 'alerte_recherche' && bien) return { ecran: 'FicheAnnonce', id: bien }
   // Réservations : écran dédié depuis le Sprint 19
   if (type.startsWith('reservation_')) return { ecran: 'Reservations' }

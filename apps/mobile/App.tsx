@@ -7,6 +7,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context'
 import { FournisseurSession, useSession } from '@/partage/hooks/useSession'
 import { Racine } from '@mobile/navigation/Racine'
 import { EcranDemarrage } from '@mobile/composants/EcranDemarrage'
+import { FournisseurAppels } from '@mobile/composants/FournisseurAppels'
 
 const client = new QueryClient({
   defaultOptions: { queries: { staleTime: 60_000, retry: 1 } },
@@ -25,7 +26,10 @@ export default function App() {
       <QueryClientProvider client={client}>
         <FournisseurSession>
           <StatusBar style="dark" />
-          <Racine />
+          {/* Appels audio : au-dessus de la navigation, un changement d'écran ne coupe pas l'appel */}
+          <FournisseurAppels>
+            <Racine />
+          </FournisseurAppels>
           <Demarrage />
         </FournisseurSession>
       </QueryClientProvider>

@@ -37,6 +37,14 @@ export async function activerPush(): Promise<void> {
       name: 'Keyli',
       importance: Notifications.AndroidImportance.HIGH,
     })
+    // Appels audio (fonction appel-agora) : priorité maximale, sonnerie
+    await Notifications.setNotificationChannelAsync('appels', {
+      name: 'Appels',
+      importance: Notifications.AndroidImportance.MAX,
+      sound: 'default',
+      vibrationPattern: [0, 400, 300, 400],
+      lockscreenVisibility: Notifications.AndroidNotificationVisibility.PUBLIC,
+    })
   }
   let { granted } = await Notifications.getPermissionsAsync()
   if (!granted) granted = (await Notifications.requestPermissionsAsync()).granted

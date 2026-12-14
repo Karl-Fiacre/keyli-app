@@ -7,6 +7,7 @@ describe('destinationPush', () => {
       ecran: 'Messages',
     })
     expect(destinationPush({ categorie: 'notification', type: 'visite_planifiee' })).toEqual({ ecran: 'Messages' })
+    expect(destinationPush({ categorie: 'appel', appel_id: 'a1', appelant: 'u1' })).toEqual({ ecran: 'Messages' })
   })
   it('ouvre les réservations pour une demande, une réponse ou une annulation', () => {
     expect(destinationPush({ categorie: 'notification', type: 'reservation_demandee' })).toEqual({

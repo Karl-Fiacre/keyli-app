@@ -24,6 +24,7 @@ import { couleurs, espaces, rayons } from '@mobile/theme/tokens'
 import type { ParamsRacine } from '@mobile/navigation/types'
 import { Signalement } from '@mobile/composants/Signalement'
 import { useBloquer, useDebloquer, useEstBloque } from '@/partage/hooks/useBlocages'
+import { useAppelsMobile } from '@mobile/composants/FournisseurAppels'
 
 // Jour/mois et heure d'un message
 function horodatage(iso: string | null): string {
@@ -47,6 +48,7 @@ export default function Conversation({ route, navigation }: NativeStackScreenPro
   const { mutate: bloquer } = useBloquer()
   const { mutate: debloquer } = useDebloquer()
   const nomAffiche = nom ?? 'cet utilisateur'
+  const { appeler, lancement, occupe } = useAppelsMobile()
 
   // Menu « … » : signaler ou bloquer l'interlocuteur (exigence des boutiques)
   useLayoutEffect(() => {
@@ -70,12 +72,28 @@ export default function Conversation({ route, navigation }: NativeStackScreenPro
     navigation.setOptions({
       title: nom ?? 'Conversation',
       headerRight: () => (
-        <Pressable onPress={ouvrirMenu} accessibilityRole="button" accessibilityLabel="Signaler ou bloquer" hitSlop={12}>
-          <Ionicons name="ellipsis-horizontal" size={22} color={couleurs.texte} />
-        </Pressable>
+        <View style={styles.actionsEntete}>
+          {/* Appel audio par Keyli (Agora), sans révéler les numéros */}
+          {!bloque && (
+            <Pressable
+              onPress={() => appeler({ interlocuteur, propertyId, nom: nom ?? 'Votre interlocuteur' })}
+              disabled={occupe || lancement}
+              accessibilityRole="button"
+              accessibilityLabel={`Appeler ${nomAffiche}`}
+              accessibilityState={{ disabled: occupe || lancement, busy: lancement }}
+              hitSlop={12}
+              style={(occupe || lancement) && styles.inactif}
+            >
+              <Ionicons name="call-outline" size={22} color={couleurs.texte} />
+            </Pressable>
+          )}
+          <Pressable onPress={ouvrirMenu} accessibilityRole="button" accessibilityLabel="Signaler ou bloquer" hitSlop={12}>
+            <Ionicons name="ellipsis-horizontal" size={22} color={couleurs.texte} />
+          </Pressable>
+        </View>
       ),
     })
-  }, [navigation, nom, nomAffiche, bloque, interlocuteur, bloquer, debloquer])
+  }, [navigation, nom, nomAffiche, bloque, interlocuteur, propertyId, bloquer, debloquer, appeler, lancement, occupe])
 
   const messages = fil.data ?? []
   // Dernier message reçu encore non lu : déclenche le marquage, une seule fois
@@ -191,6 +209,8 @@ export default function Conversation({ route, navigation }: NativeStackScreenPro
 }
 
 const styles = StyleSheet.create({
+  actionsEntete: { flexDirection: 'row', alignItems: 'center', gap: espaces.xl },
+  inactif: { opacity: 0.4 },
   ecran: { flex: 1, backgroundColor: couleurs.fond },
   plein: { flex: 1 },
   annonce: {
