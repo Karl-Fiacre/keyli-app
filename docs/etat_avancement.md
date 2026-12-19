@@ -1535,6 +1535,10 @@ Branche `feature/equipe-admin`, non poussée.
   (toutes les annonces, plafond 500) ; repères voisins réunis en
   « 17 annonces » (`src/partage/lib/regroupementCarte.ts`, web et mobile,
   mobile pas encore essayé sur téléphone).
+- **Mobile 1.2.0** : annonce des mises à jour (fenêtre à l'ouverture et
+  bouton du profil ; `docs/MODULES/mobile.md`). Keyli 1.1.0 est publique sur
+  l'App Store depuis le 2026-12-18 ; Android pas encore public. À faire :
+  compiler iOS et Android, essayer sur téléphone.
 - **Réservations** : alignée sur les autres pages de l'espace connecté ;
   Réservations et Favoris dans la barre latérale de tous les rôles.
 - Contrôles : 54 suites SQL (seul échec : `admin_keyli` n° 33, donnée

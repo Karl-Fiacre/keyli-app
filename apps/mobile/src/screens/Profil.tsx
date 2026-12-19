@@ -16,6 +16,7 @@ import { Bouton, CaseACocher, Carte, Chargement, Ecran, Message, Texte, Titre } 
 import { desactiverPush } from '@mobile/services/native/notifications'
 import { activerVerrou, authentifier, biometrieDisponible, verrouActive } from '@mobile/services/native/biometrie'
 import { InvitationConnexion } from '@mobile/composants/InvitationConnexion'
+import { RechercheMiseAJour } from '@mobile/composants/MiseAJour'
 import { couleurs, espaces } from '@mobile/theme/tokens'
 import type { ParamsOnglets, ParamsRacine } from '@mobile/navigation/types'
 
@@ -45,7 +46,9 @@ export default function Profil({ navigation }: Props) {
       <InvitationConnexion
         titre="Votre compte Keyli"
         texte="Connectez-vous pour retrouver vos favoris, vos messages, vos visites et vos annonces."
-      />
+      >
+        <RechercheMiseAJour />
+      </InvitationConnexion>
     )
   }
   if (profil.isPending) return <Chargement />
@@ -97,6 +100,7 @@ export default function Profil({ navigation }: Props) {
           </Text>
         </CaseACocher>
       ) : null}
+      <RechercheMiseAJour />
       {deconnexion.isError ? <Message>{messageErreur(deconnexion.error)}</Message> : null}
       <Bouton
         libelle="Se déconnecter"

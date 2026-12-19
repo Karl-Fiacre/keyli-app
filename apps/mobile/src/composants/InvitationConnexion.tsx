@@ -1,10 +1,11 @@
 // Invitation à se connecter, pour les onglets réservés aux comptes
+import type { ReactNode } from 'react'
 import { useNavigation } from '@react-navigation/native'
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack'
 import { Bouton, Ecran, Texte, Titre } from '@mobile/composants/base'
 import type { ParamsRacine } from '@mobile/navigation/types'
 
-export function InvitationConnexion({ titre, texte }: { titre: string; texte: string }) {
+export function InvitationConnexion({ titre, texte, children }: { titre: string; texte: string; children?: ReactNode }) {
   const navigation = useNavigation<NativeStackNavigationProp<ParamsRacine>>()
   return (
     <Ecran centre>
@@ -16,6 +17,7 @@ export function InvitationConnexion({ titre, texte }: { titre: string; texte: st
         variante="secondaire"
         onPress={() => navigation.navigate('Compte', { screen: 'Inscription' })}
       />
+      {children}
     </Ecran>
   )
 }

@@ -539,6 +539,21 @@ de l'AAB sur la piste **test interne** en brouillon.
 3. Partager le lien (WhatsApp, email). Les testeurs installent TestFlight
    puis Keyli.
 
+## Annonce des mises à jour (2026-12-19, version 1.2.0)
+- À l'ouverture (puis au retour dans l'application, toutes les 6 h au plus) :
+  fenêtre « Mise à jour disponible » si une version plus récente est publiée ;
+  « Plus tard » la masque 24 h. Profil : « Rechercher une mise à jour »
+  (`composants/MiseAJour.tsx`, `services/native/miseAJour.ts`).
+- **iPhone** : automatique, version lue sur l'App Store (Apple peut mettre
+  quelques heures à l'actualiser après une publication).
+- **Android** : une fois la version **disponible sur Google Play** (pas
+  avant), mettre son numéro dans `public/version-android.json`, puis
+  `npm run deploy`.
+- Chaque publication doit augmenter `version` (`app.json`, `package.json`,
+  `package-lock.json`) : Apple refuse un numéro déjà publié, et l'annonce
+  compare ce numéro, pas celui de la compilation.
+- Les versions 1.1.0 et antérieures n'ont pas cette fenêtre.
+
 ## Soumission stores (Sprint 20)
 - [ ] Icônes déjà prêtes (`keyli_brand_assets/keyli_app_icon_1024.png` pour
       iOS, `keyli_app_icon_adaptive_foreground_432.png` + fond navy pour

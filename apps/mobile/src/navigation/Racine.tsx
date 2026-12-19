@@ -33,6 +33,7 @@ import Inscription from '@mobile/screens/Inscription'
 import MotDePasseOublie from '@mobile/screens/MotDePasseOublie'
 import AcceptationCgu from '@mobile/screens/AcceptationCgu'
 import { Chargement } from '@mobile/composants/base'
+import { FenetreMiseAJour } from '@mobile/composants/MiseAJour'
 import { EcranVerrou, useVerrouBiometrique } from '@mobile/composants/VerrouBiometrique'
 import Verification from '@mobile/screens/Verification'
 import Abonnement from '@mobile/screens/Abonnement'
@@ -139,42 +140,45 @@ export function Racine() {
   }
 
   return (
-    <NavigationContainer ref={navigationRef} theme={THEME} onReady={push.pret}>
-      <Pile.Navigator screenOptions={{ headerTintColor: couleurs.primaire, headerBackTitle: 'Retour' }}>
-        {bienvenue ? (
-          <Pile.Screen name="Bienvenue" options={{ headerShown: false }}>
-            {() => <Bienvenue onExplorer={() => setExplorer(true)} />}
-          </Pile.Screen>
-        ) : (
-          <>
-            <Pile.Screen name="Onglets" component={NavigationOnglets} options={{ headerShown: false }} />
-            <Pile.Screen name="FicheAnnonce" component={FicheAnnonce} options={{ title: 'Annonce' }} />
-            <Pile.Screen name="Conversation" component={Conversation} options={{ title: 'Conversation' }} />
-            <Pile.Screen name="Favoris" component={Favoris} options={{ title: 'Mes favoris' }} />
-            <Pile.Screen name="Alertes" component={Alertes} options={{ title: 'Mes alertes' }} />
-            <Pile.Screen name="PublierAnnonce" component={PublierAnnonce} options={{ title: 'Nouvelle annonce' }} />
-            <Pile.Screen name="Verification" component={Verification} options={{ title: 'Vérification' }} />
-            <Pile.Screen name="Abonnement" component={Abonnement} options={{ title: 'Abonnement' }} />
-            <Pile.Screen name="Retours" component={Retours} options={{ title: 'Donner mon avis' }} />
-            <Pile.Screen name="Reservations" component={Reservations} options={{ title: 'Mes réservations' }} />
+    <>
+      <NavigationContainer ref={navigationRef} theme={THEME} onReady={push.pret}>
+        <Pile.Navigator screenOptions={{ headerTintColor: couleurs.primaire, headerBackTitle: 'Retour' }}>
+          {bienvenue ? (
+            <Pile.Screen name="Bienvenue" options={{ headerShown: false }}>
+              {() => <Bienvenue onExplorer={() => setExplorer(true)} />}
+            </Pile.Screen>
+          ) : (
+            <>
+              <Pile.Screen name="Onglets" component={NavigationOnglets} options={{ headerShown: false }} />
+              <Pile.Screen name="FicheAnnonce" component={FicheAnnonce} options={{ title: 'Annonce' }} />
+              <Pile.Screen name="Conversation" component={Conversation} options={{ title: 'Conversation' }} />
+              <Pile.Screen name="Favoris" component={Favoris} options={{ title: 'Mes favoris' }} />
+              <Pile.Screen name="Alertes" component={Alertes} options={{ title: 'Mes alertes' }} />
+              <Pile.Screen name="PublierAnnonce" component={PublierAnnonce} options={{ title: 'Nouvelle annonce' }} />
+              <Pile.Screen name="Verification" component={Verification} options={{ title: 'Vérification' }} />
+              <Pile.Screen name="Abonnement" component={Abonnement} options={{ title: 'Abonnement' }} />
+              <Pile.Screen name="Retours" component={Retours} options={{ title: 'Donner mon avis' }} />
+              <Pile.Screen name="Reservations" component={Reservations} options={{ title: 'Mes réservations' }} />
+              <Pile.Screen
+                name="UtilisateursBloques"
+                component={UtilisateursBloques}
+                options={{ title: 'Utilisateurs bloqués' }}
+              />
+              <Pile.Screen name="SupprimerCompte" component={SupprimerCompte} options={{ title: 'Supprimer mon compte' }} />
+            </>
+          )}
+          {/* Le parcours de compte se referme de lui-même quand la session change
+              (connexion depuis la bienvenue ou depuis un onglet) */}
+          <Pile.Group navigationKey={session ? 'connecte' : 'visiteur'}>
             <Pile.Screen
-              name="UtilisateursBloques"
-              component={UtilisateursBloques}
-              options={{ title: 'Utilisateurs bloqués' }}
+              name="Compte"
+              component={NavigationCompte}
+              options={{ headerShown: false, presentation: 'modal' }}
             />
-            <Pile.Screen name="SupprimerCompte" component={SupprimerCompte} options={{ title: 'Supprimer mon compte' }} />
-          </>
-        )}
-        {/* Le parcours de compte se referme de lui-même quand la session change
-            (connexion depuis la bienvenue ou depuis un onglet) */}
-        <Pile.Group navigationKey={session ? 'connecte' : 'visiteur'}>
-          <Pile.Screen
-            name="Compte"
-            component={NavigationCompte}
-            options={{ headerShown: false, presentation: 'modal' }}
-          />
-        </Pile.Group>
-      </Pile.Navigator>
-    </NavigationContainer>
+          </Pile.Group>
+        </Pile.Navigator>
+      </NavigationContainer>
+      <FenetreMiseAJour />
+    </>
   )
 }
