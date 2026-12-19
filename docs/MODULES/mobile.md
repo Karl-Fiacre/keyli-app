@@ -168,7 +168,7 @@ propre au mobile).
 | `screens/Recherche.tsx` | bouton Filtres (nombre actif), bascule liste / carte, tri, nombre de résultats, pages, alerte | `useRecherche`, `nombreFiltresActifs`, `LIBELLES_TRI`, `TAILLE_PAGE` |
 | `composants/PanneauFiltres.tsx` | mêmes filtres que le web, dans un brouillon appliqué par « Afficher » (une seule recherche) ; une arrivée sans départ ne filtre pas | `useCommunes`, `useQuartiers`, `useAvantages` |
 | `composants/CalendrierSejour.tsx` | arrivée puis départ, jours passés grisés | `grilleMois`, `choisirJourSejour`, `ajouterMois` (`sejour.ts`) |
-| `composants/CarteAnnonces.tsx` | `react-native-maps`, pastille de prix (navy si vérifiée), aperçu de l'annonce touchée, zoom limité à 16 | `usePositionsAnnonces` (positions approximatives) |
+| `composants/CarteAnnonces.tsx` | `react-native-maps`, pastille de prix (navy si vérifiée), annonces voisines réunies en « 17 annonces » (`regrouperPoints`, partagé avec le web), aperçu de l'annonce touchée, zoom limité à 16 | `usePositionsAnnonces` (positions approximatives) |
 | `composants/CarteAnnonces.web.tsx` | message à la place de la carte dans l'aperçu navigateur | — |
 | `composants/BoutonAlerte.tsx` | créer, réactiver, « alerte active » ; sans compte → connexion | `etatBoutonAlerte`, `useCreerAlerte`, `useBasculerAlerte`, `useMesAlertes` |
 | `screens/FicheAnnonce.tsx` | galerie plein écran (`GaleriePleinEcran`), badge officiel, favori, partage, annonces similaires | `useAnnoncesSimilaires`, `useVueAnnonce` |

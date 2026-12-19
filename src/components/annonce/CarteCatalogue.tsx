@@ -5,13 +5,17 @@ import { useConfigCarte } from '@/hooks/useConfigCarte'
 import { usePositionsAnnonces } from '@/partage/hooks/useRecherche'
 import { chargerGoogleMaps } from '@/lib/googleMaps'
 import { formatPrixCourt } from '@/partage/lib/format'
+import { regrouperPoints, ZOOM_MAX_CARTE } from '@/partage/lib/regroupementCarte'
+import { cn } from '@/lib/utils'
 
 const ABIDJAN = { lat: 5.36, lng: -4.0083 }
 
 // Vue carte du catalogue : un repère de prix par annonce affichée, à sa
 // position APPROXIMATIVE (calculée par la base, décision du porteur du
 // 2026-11-04 — l'adresse exacte se donne par la messagerie). Un clic sur
-// un repère ouvre la carte de l'annonce sous la carte.
+// un repère ouvre l'aperçu de l'annonce. Les repères qui se recouvriraient
+// sont réunis en « 17 annonces » : un clic zoome dessus ou, au zoom maximal,
+// les liste (demande du porteur, 2026-12-19).
 export function CarteCatalogue({ annonces, sejour }: { annonces: ResumeAnnonce[]; sejour?: string }) {
   const config = useConfigCarte()
   const positions = usePositionsAnnonces(
@@ -23,7 +27,8 @@ export function CarteCatalogue({ annonces, sejour }: { annonces: ResumeAnnonce[]
   const [carte, setCarte] = useState<google.maps.Map | null>(null)
   const reperes = useRef<google.maps.marker.AdvancedMarkerElement[]>([])
   const [indisponible, setIndisponible] = useState(false)
-  const [choisie, setChoisie] = useState<string | null>(null)
+  const [choisies, setChoisies] = useState<string[]>([])
+  const [zoom, setZoom] = useState(12)
 
   // Chargement de la carte (bibliothèque chargée seulement quand la vue est ouverte)
   useEffect(() => {
@@ -39,7 +44,7 @@ export function CarteCatalogue({ annonces, sejour }: { annonces: ResumeAnnonce[]
           center: ABIDJAN,
           zoom: 12,
           minZoom: 6,
-          maxZoom: 16, // au-delà, la position approximative n'a plus de sens
+          maxZoom: ZOOM_MAX_CARTE,
           mapId: cfg.mapId,
           disableDefaultUI: true,
           zoomControl: true,
@@ -49,7 +54,8 @@ export function CarteCatalogue({ annonces, sejour }: { annonces: ResumeAnnonce[]
           gestureHandling: 'cooperative',
           clickableIcons: false,
         })
-        c.addListener('click', () => setChoisie(null))
+        c.addListener('click', () => setChoisies([]))
+        c.addListener('idle', () => setZoom(c.getZoom() ?? 12))
         setCarte(c)
       })
       .catch(() => {
@@ -60,40 +66,75 @@ export function CarteCatalogue({ annonces, sejour }: { annonces: ResumeAnnonce[]
     }
   }, [config.data, carte])
 
-  // Repères : recréés à chaque nouveau résultat de recherche
+  // Cadrage sur toutes les annonces, à chaque nouveau résultat de recherche
+  useEffect(() => {
+    const pos = positions.data
+    if (!carte || !pos) return
+    const points = annonces.flatMap((a) => pos.get(a.id) ?? [])
+    setChoisies([])
+    if (points.length > 1) {
+      const limites = new google.maps.LatLngBounds()
+      for (const p of points) limites.extend(p)
+      carte.fitBounds(limites, 48)
+    } else if (points.length === 1) {
+      carte.setCenter(points[0])
+      carte.setZoom(14)
+    }
+  }, [carte, positions.data, annonces])
+
+  // Repères : recalculés aussi à chaque changement de zoom
   useEffect(() => {
     const c = carte
     const pos = positions.data
     if (!c || !pos) return
     for (const r of reperes.current) r.map = null
-    reperes.current = []
-    const limites = new google.maps.LatLngBounds()
-    for (const a of annonces) {
-      const p = pos.get(a.id)
-      if (!p) continue
+    const groupes = regrouperPoints(
+      annonces.flatMap((a) => {
+        const position = pos.get(a.id)
+        return position ? [{ element: a, position }] : []
+      }),
+      zoom,
+    )
+    reperes.current = groupes.map(({ position, elements }) => {
+      const [a] = elements
+      const groupe = elements.length > 1
+      const libelle = groupe ? `${elements.length} annonces` : formatPrixCourt(a.prix)
       const pastille = document.createElement('button')
       pastille.type = 'button'
-      pastille.textContent = formatPrixCourt(a.prix)
-      pastille.setAttribute('aria-label', `${a.titre}, ${formatPrixCourt(a.prix)}`)
-      pastille.className = a.verifiee
-        ? 'rounded-pill border-2 border-primary-foreground bg-primary px-2.5 py-1 text-xs font-bold text-primary-foreground shadow-md transition-transform duration-150 hover:scale-110'
-        : 'rounded-pill border-2 border-primary bg-card px-2.5 py-1 text-xs font-bold text-primary shadow-md transition-transform duration-150 hover:scale-110'
+      pastille.textContent = libelle
+      pastille.setAttribute('aria-label', groupe ? `${libelle} à cet endroit` : `${a.titre}, ${libelle}`)
+      pastille.className = cn(
+        'rounded-pill border-2 px-2.5 py-1 text-xs font-bold shadow-md transition-transform duration-150 hover:scale-110',
+        groupe
+          ? 'border-background bg-turquoise text-primary'
+          : a.verifiee
+            ? 'border-primary-foreground bg-primary text-primary-foreground'
+            : 'border-primary bg-card text-primary',
+      )
       const repere = new google.maps.marker.AdvancedMarkerElement({
         map: c,
-        position: p,
+        position,
         content: pastille,
-        title: a.titre,
+        title: groupe ? libelle : a.titre,
+        zIndex: groupe ? 1 : 0,
       })
-      repere.addListener('gmp-click', () => setChoisie(a.id))
-      reperes.current.push(repere)
-      limites.extend(p)
-    }
-    if (reperes.current.length > 1) c.fitBounds(limites, 48)
-    else if (reperes.current.length === 1) {
-      c.setCenter(limites.getCenter())
-      c.setZoom(14)
-    }
-  }, [carte, positions.data, annonces])
+      repere.addListener('gmp-click', () => {
+        if (!groupe || zoom >= ZOOM_MAX_CARTE) {
+          setChoisies(elements.map((e) => e.id))
+          return
+        }
+        // Zoom sur le groupe, d'un cran au moins (petit écran)
+        setChoisies([])
+        const limites = new google.maps.LatLngBounds()
+        for (const e of elements) limites.extend(pos.get(e.id) ?? position)
+        google.maps.event.addListenerOnce(c, 'idle', () => {
+          if ((c.getZoom() ?? 0) <= zoom) c.setZoom(Math.min(zoom + 1, ZOOM_MAX_CARTE))
+        })
+        c.fitBounds(limites, 16)
+      })
+      return repere
+    })
+  }, [carte, positions.data, annonces, zoom])
 
   // Démontage : détache les repères
   useEffect(
@@ -103,7 +144,7 @@ export function CarteCatalogue({ annonces, sejour }: { annonces: ResumeAnnonce[]
     [],
   )
 
-  const annonceChoisie = annonces.find((a) => a.id === choisie)
+  const apercus = annonces.filter((a) => choisies.includes(a.id))
 
   if ((config.isSuccess && !config.data) || indisponible) {
     return (
@@ -118,19 +159,32 @@ export function CarteCatalogue({ annonces, sejour }: { annonces: ResumeAnnonce[]
     <div className="space-y-3">
       <div className="relative overflow-hidden rounded-lg border bg-secondary">
         <div ref={conteneur} className="h-[60vh] min-h-[360px] w-full" />
-        {annonceChoisie && (
+        {apercus.length > 0 && (
           <div className="absolute inset-x-3 bottom-3 sm:left-auto sm:w-80">
             <button
               type="button"
-              onClick={() => setChoisie(null)}
+              onClick={() => setChoisies([])}
               aria-label="Fermer l’aperçu"
               className="absolute -right-2 -top-2 z-10 rounded-pill border bg-card p-1 shadow-md"
             >
               <X className="h-4 w-4" aria-hidden />
             </button>
-            <div className="kf-page shadow-lift">
-              <CarteAnnonce annonce={annonceChoisie} source="map" sejour={sejour} />
-            </div>
+            {apercus.length === 1 ? (
+              <div className="kf-page shadow-lift">
+                <CarteAnnonce annonce={apercus[0]} source="map" sejour={sejour} />
+              </div>
+            ) : (
+              <div className="kf-page max-h-80 overflow-y-auto rounded-lg border bg-card p-3 shadow-lift">
+                <p className="mb-2 text-sm font-semibold">{apercus.length} annonces à cet endroit</p>
+                <ul className="space-y-3">
+                  {apercus.map((a) => (
+                    <li key={a.id}>
+                      <CarteAnnonce annonce={a} source="map" sejour={sejour} />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
         )}
       </div>

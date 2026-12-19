@@ -1531,6 +1531,10 @@ Branche `feature/equipe-admin`, non poussée.
   donner un premier accès terrain et personnel pour l'essayer. Page Journal
   ajoutée.
 - **Recherche** : colonne des filtres en turquoise plein du logo.
+- **Carte et pages** : liste par 24 (lignes pleines) ; carte sans pages
+  (toutes les annonces, plafond 500) ; repères voisins réunis en
+  « 17 annonces » (`src/partage/lib/regroupementCarte.ts`, web et mobile,
+  mobile pas encore essayé sur téléphone).
 - **Réservations** : alignée sur les autres pages de l'espace connecté ;
   Réservations et Favoris dans la barre latérale de tous les rôles.
 - Contrôles : 54 suites SQL (seul échec : `admin_keyli` n° 33, donnée
