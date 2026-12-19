@@ -539,6 +539,12 @@ de l'AAB sur la piste **test interne** en brouillon.
 3. Partager le lien (WhatsApp, email). Les testeurs installent TestFlight
    puis Keyli.
 
+## Compilation iPhone et module d'appels (2026-12-19)
+`plugins/importAgoraIos.js` corrige, au moment de `expo prebuild`, un import
+de `react-native-agora` 4.6.4 incompatible avec React Native 0.88 précompilé
+(`"RCTBridge.h"` → `<React/RCTBridge.h>`). À retirer quand Agora publiera une
+version corrigée.
+
 ## Annonce des mises à jour (2026-12-19, version 1.2.0)
 - À l'ouverture (puis au retour dans l'application, toutes les 6 h au plus) :
   fenêtre « Mise à jour disponible » si une version plus récente est publiée ;
