@@ -7,6 +7,7 @@ import { FormulaireContact } from '@/components/annonce/FormulaireContact'
 import { BoutonFavori } from '@/components/annonce/BoutonFavori'
 import { BoutonSignaler } from '@/components/annonce/BoutonSignaler'
 import { BoutonPartager } from '@/components/annonce/BoutonPartager'
+import { DistanceAnnonce } from '@/components/annonce/DistanceAnnonce'
 import { GaleriePhotos } from '@/components/annonce/GaleriePhotos'
 import { ReservationSejour } from '@/components/reservation/ReservationSejour'
 import { Etoiles } from '@/components/avis/Etoiles'
@@ -127,6 +128,7 @@ export default function FicheAnnonce() {
                 <MapPin className="h-4 w-4 shrink-0" aria-hidden />
                 {lieu}
               </p>
+              {!estProprietaire && !a.archived_at && <DistanceAnnonce key={a.id} propertyId={a.id} />}
               <p className="text-2xl font-bold">
                 {hotelier && <span className="text-base font-normal text-muted-foreground">À partir de </span>}
                 {formatXof(Number(a.price))}

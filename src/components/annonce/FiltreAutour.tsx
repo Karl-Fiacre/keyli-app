@@ -3,6 +3,8 @@ import { LocateFixed, X } from 'lucide-react'
 import { Alert } from '@/components/ui/alert'
 import type { FiltresRecherche } from '@/partage/hooks/useRecherche'
 import { RAYONS_KM, RAYON_DEFAUT_KM } from '@/partage/lib/recherche'
+import { messageErreur } from '@/partage/lib/erreurs'
+import { positionNavigateur } from '@/lib/positionNavigateur'
 import { cn } from '@/lib/utils'
 
 // Recherche par rayon autour de la position de l'utilisateur (décisions du
@@ -21,32 +23,19 @@ export function FiltreAutour({
   const [erreur, setErreur] = useState<string | null>(null)
   const autour = filtres.autour
 
-  const activer = () => {
+  const activer = async () => {
     setErreur(null)
-    if (!('geolocation' in navigator)) {
-      setErreur('Votre navigateur ne permet pas de connaître votre position.')
-      return
-    }
     setRecherche(true)
-    navigator.geolocation.getCurrentPosition(
-      (p) => {
-        setRecherche(false)
-        onChange({
-          ...filtres,
-          autour: { lat: p.coords.latitude, lng: p.coords.longitude, rayonKm: RAYON_DEFAUT_KM },
-          page: 1,
-        })
-      },
-      (e) => {
-        setRecherche(false)
-        setErreur(
-          e.code === e.PERMISSION_DENIED
-            ? "Keyli n'a pas accès à votre position. Autorisez la localisation dans votre navigateur pour chercher autour de vous."
-            : "Votre position n'a pas pu être déterminée. Réessayez dans un instant.",
-        )
-      },
-      { enableHighAccuracy: false, timeout: 15000, maximumAge: 60000 },
-    )
+    try {
+      const p = await positionNavigateur(
+        "Keyli n'a pas accès à votre position. Autorisez la localisation dans votre navigateur pour chercher autour de vous.",
+      )
+      onChange({ ...filtres, autour: { ...p, rayonKm: RAYON_DEFAUT_KM }, page: 1 })
+    } catch (e) {
+      setErreur(messageErreur(e))
+    } finally {
+      setRecherche(false)
+    }
   }
 
   return (
@@ -54,7 +43,7 @@ export function FiltreAutour({
       <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Rechercher autour de moi">
         <button
           type="button"
-          onClick={() => (autour ? onChange({ ...filtres, autour: undefined, page: 1 }) : activer())}
+          onClick={() => (autour ? onChange({ ...filtres, autour: undefined, page: 1 }) : void activer())}
           disabled={recherche}
           aria-pressed={!!autour}
           className={cn(

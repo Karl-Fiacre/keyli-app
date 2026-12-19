@@ -31,6 +31,7 @@ import { Bouton, Carte, Chargement, Ecran, Message, Texte, Titre } from '@mobile
 import { BadgeVerifie } from '@mobile/composants/BadgeVerifie'
 import { BoutonFavori } from '@mobile/composants/BoutonFavori'
 import { ContactAnnonceur } from '@mobile/composants/ContactAnnonceur'
+import { DistanceAnnonce } from '@mobile/composants/DistanceAnnonce'
 import { ReservationSejour } from '@mobile/composants/ReservationSejour'
 import { CarteAnnonce } from '@mobile/composants/CarteAnnonce'
 import { GaleriePleinEcran } from '@mobile/composants/GaleriePleinEcran'
@@ -147,6 +148,7 @@ export default function FicheAnnonce({ route, navigation }: NativeStackScreenPro
         </View>
         <Titre>{a.title}</Titre>
         <Texte attenue>{lieu}</Texte>
+        {!estProprietaire && !a.archived_at ? <DistanceAnnonce key={a.id} propertyId={a.id} /> : null}
         <Text style={styles.prix}>
           {formatXof(Number(a.price))}
           {a.status === 'a_louer' ? (

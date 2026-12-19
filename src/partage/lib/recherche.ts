@@ -13,6 +13,20 @@ const TRIS: TriRecherche[] = ['pertinence', 'recent', 'prix_croissant', 'prix_de
 export const RAYONS_KM = [1, 3, 5, 10] as const
 export const RAYON_DEFAUT_KM = 5
 
+export interface PointGps {
+  lat: number
+  lng: number
+}
+
+// Distance en ligne droite entre deux points (formule de haversine)
+export function distanceKm(a: PointGps, b: PointGps): number {
+  const rad = (d: number) => (d * Math.PI) / 180
+  const h =
+    Math.sin(rad(b.lat - a.lat) / 2) ** 2 +
+    Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(rad(b.lng - a.lng) / 2) ** 2
+  return 2 * 6371 * Math.asin(Math.min(1, Math.sqrt(h)))
+}
+
 // Distance d'un résultat, toujours approximative : « à environ 2,5 km »
 export function libelleDistance(km: number | null | undefined): string | null {
   if (km === null || km === undefined || !Number.isFinite(Number(km))) return null

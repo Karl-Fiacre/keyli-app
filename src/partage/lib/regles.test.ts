@@ -26,6 +26,7 @@ import {
 import {
   etatBoutonAlerte,
   filtresDepuisAlerte,
+  distanceKm,
   libelleDistance,
   nombreFiltresActifs,
   rechercheDepuisAlerte,
@@ -241,6 +242,17 @@ describe('recherche par rayon', () => {
     expect(libelleDistance(0.2)).toBe('à environ 0,5 km')
     expect(libelleDistance(3.3)).toBe('à environ 3,5 km')
   })
+  it('calcule la distance en ligne droite entre deux points', () => {
+    const abidjan = { lat: 5.32, lng: -4.02 }
+    expect(distanceKm(abidjan, abidjan)).toBe(0)
+    // Un degré de latitude ≈ 111,2 km, dans les deux sens
+    expect(distanceKm(abidjan, { lat: 6.32, lng: -4.02 })).toBeCloseTo(111.2, 1)
+    expect(distanceKm({ lat: 6.32, lng: -4.02 }, abidjan)).toBeCloseTo(111.2, 1)
+    // Abidjan – Yamoussoukro : environ 213 km à vol d'oiseau
+    expect(distanceKm(abidjan, { lat: 6.82, lng: -5.28 })).toBeGreaterThan(205)
+    expect(distanceKm(abidjan, { lat: 6.82, lng: -5.28 })).toBeLessThan(225)
+  })
+
   it("n'affiche rien sans distance", () => {
     expect(libelleDistance(null)).toBeNull()
     expect(libelleDistance(undefined)).toBeNull()

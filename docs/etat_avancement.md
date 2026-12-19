@@ -1539,11 +1539,17 @@ Branche `feature/equipe-admin` (partie de `feature/appels-agora`).
 - **Prospection** : 72 établissements dans
   `prospection/Keyli_prospects_pilote.xlsx` (exclu de Git, données de
   contact). Personne n'a été contacté.
-- **Types Supabase provisoires** pour les 5 fonctions de l'équipe : le
-  générateur local a échoué (machine saturée). Les régénérer depuis le
-  projet distant dès que les migrations y sont appliquées.
+- **Migrations appliquées sur le projet distant (accord du porteur,
+  2026-12-19)** ; `types.ts` complété au format de la CI et équivalence
+  avec les types du projet distant prouvée par le compilateur.
+- **16 annonces d'exemple** ajoutées pour les captures publicitaires
+  (`docs/SEED_DATA.md`) : 24 visibles par un visiteur.
+- **Distance jusqu'au logement** sur la fiche, web et mobile
+  (`DistanceAnnonce`), sans API Google. Places (New) et Geocoding, que le
+  porteur compte activer, ne serviraient qu'à partir d'une adresse saisie
+  (travail, école) : non développé.
 - Tests : 99 unitaires ; base : tous verts sauf `admin_keyli` n° 33 (vieille
   entrée de journal dans la base locale, sans lien). Disque C: presque
   plein (3 Go) : Docker s'y bloque, faire de la place avant la suite.
-- À faire par le porteur : accord pour les deux migrations sur le projet
-  distant, puis `npm run deploy` et `npm run deploy:admin`.
+- À faire par le porteur : `npm run deploy` (distance sur la fiche) et
+  `npm run deploy:admin` (page Équipe).

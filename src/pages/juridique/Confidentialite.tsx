@@ -77,8 +77,9 @@ const SECTIONS: SectionJuridique[] = [
         <ul>
           <li>
             Position : seulement pendant que vous utilisez l’application, jamais en arrière-plan. Elle sert à
-            rechercher les annonces « Autour de moi » et à placer un bien sur la carte quand vous publiez une annonce.
-            Pour la recherche, votre position est utilisée le temps de la recherche et n’est pas enregistrée.
+            rechercher les annonces « Autour de moi », à vous indiquer la distance jusqu’à un logement et à placer un bien
+            sur la carte quand vous publiez une annonce. Pour la recherche et la distance, votre position est utilisée
+            sur le moment et n’est pas enregistrée.
           </li>
           <li>
             Appareil photo et photos : pour photographier un bien ou choisir des images dans votre galerie, et pour

@@ -26,6 +26,10 @@ résumé, pas la source primaire.
       restent cumulés ; distance arrondie affichée (« à environ 2 km »),
       calculée sur la position approximative ; web et mobile
       (migration `20261119120000_recherche_rayon_keyli.sql`)
+- [x] **Distance sur la fiche (demande du porteur, 2026-12-19)** : « À quelle
+      distance de moi ? », au toucher seulement ; en ligne droite, arrondie
+      au demi-kilomètre, depuis la position approximative ; calculée dans
+      l'app, la position du chercheur n'est ni envoyée ni enregistrée
 - [ ] Ne jamais dupliquer une colonne de coordonnées à côté de
       `geolocation`
 
