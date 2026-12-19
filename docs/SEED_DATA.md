@@ -56,6 +56,15 @@ Abonnement offert à ce compte (accord du porteur, 2026-11-26) : forfait
 paiement », valable 1 an. Les 8 démos ont été republiées via le trigger de
 contrôle de publication normal. À exclure des statistiques de revenus.
 
+**16 exemples ajoutés (2026-12-19, demande du porteur)** pour les captures
+des vidéos et visuels publicitaires : hôtels, auberge, résidences meublées,
+bureaux, commerces, terrains, et les villes de Bouaké, Yamoussoukro,
+San-Pédro, Korhogo et Daloa. Script rejouable :
+`supabase/demo/annonces_exemple.sql` (sans alerte, ni email, ni décompte de
+publication). Leur description se termine par « (Annonce d'exemple Keyli.) »
+et elles ne portent jamais le badge « Vérifié ». À retirer avec les 8
+premières après les captures, avant l'arrivée du public.
+
 ## Interactions de test (property_interactions_keyli)
 Générer un volume artificiel d'événements `view` et `search_neighborhood`
 étalés sur 30 jours pour au moins 2 quartiers différents, avec des

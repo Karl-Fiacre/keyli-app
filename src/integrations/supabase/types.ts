@@ -368,6 +368,19 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"personnel_keyli": {
+                  Row: {
+                    "categorie": string,"created_at": string,"cree_par": string | null,"date_entree": string | null,"email": string | null,"fonction": string,"id": string,"nom": string,"note": string | null,"prenom": string,"role_avant": Database["public"]['Enums']["user_role_keyli"] | null,"statut": string,"telephone": string,"updated_at": string,"user_id": string | null,"villes": (string)[]
+                  }
+                  Insert: {
+                    "categorie": string,"created_at"?: string,"cree_par"?: string | null,"date_entree"?: string | null,"email"?: string | null,"fonction": string,"id"?: string,"nom": string,"note"?: string | null,"prenom": string,"role_avant"?: Database["public"]['Enums']["user_role_keyli"] | null,"statut"?: string,"telephone": string,"updated_at"?: string,"user_id"?: string | null,"villes"?: (string)[]
+                  }
+                  Update: {
+                    "categorie"?: string,"created_at"?: string,"cree_par"?: string | null,"date_entree"?: string | null,"email"?: string | null,"fonction"?: string,"id"?: string,"nom"?: string,"note"?: string | null,"prenom"?: string,"role_avant"?: Database["public"]['Enums']["user_role_keyli"] | null,"statut"?: string,"telephone"?: string,"updated_at"?: string,"user_id"?: string | null,"villes"?: (string)[]
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"pilote_gratuite_keyli": {
                   Row: {
                     "debut": string,"fin": string,"id": boolean,"plafond": number
@@ -874,6 +887,9 @@ isOneToOne: false
 "annonce_correspond_alerte_keyli":
 { Args: { "c": Json,"p": Database["public"]['Tables']["properties_keyli"]['Row'] }; Returns: boolean
                            },
+"annonce_gratuite_en_ligne_keyli":
+{ Args: { "p_property": string }; Returns: boolean
+                           },
 "annonces_autour_keyli":
 { Args: { "p_lat": number,"p_lng": number,"p_rayon_km": number }; Returns: {
               "distance_km": number,"id": string
@@ -987,12 +1003,10 @@ isOneToOne: false
             }[]
                            },
 "equipe_keyli":
-{ Args: Record<PropertyKey, never>; Returns: { "categorie": string,"date_entree": string,"derniere_connexion": string,"double_auth": boolean,"email": string,"fonction": string,"id": string,"nom": string,"note": string,"prenom": string,"role_compte": Database["public"]["Enums"]["user_role_keyli"],"statut": string,"telephone": string,"user_id": string,"villes": (string)[] }[] },
-"super_admin_enregistrer_personnel_keyli":
-{ Args: { "p_categorie": string,"p_date_entree": string,"p_email": string,"p_fonction": string,"p_id": string,"p_nom": string,"p_note": string,"p_prenom": string,"p_telephone": string,"p_villes": (string)[] }; Returns: string },
-"super_admin_statut_personnel_keyli": { Args: { "p_id": string,"p_statut": string }; Returns: undefined },
-"super_admin_donner_acces_admin_keyli": { Args: { "p_id": string }; Returns: undefined },
-"super_admin_retirer_acces_admin_keyli": { Args: { "p_id": string }; Returns: undefined },
+{ Args: Record<PropertyKey, never>; Returns: {
+              "categorie": string,"date_entree": string,"derniere_connexion": string,"double_auth": boolean,"email": string,"fonction": string,"id": string,"nom": string,"note": string,"prenom": string,"role_compte": Database["public"]['Enums']["user_role_keyli"],"statut": string,"telephone": string,"user_id": string,"villes": (string)[]
+            }[]
+                           },
 "est_admin_keyli":
 { Args: Record<PropertyKey, never>; Returns: boolean
                            },
@@ -1196,11 +1210,23 @@ isOneToOne: false
 "super_admin_changer_role_keyli":
 { Args: { "p_role": Database["public"]['Enums']["user_role_keyli"],"p_user": string }; Returns: undefined
                            },
+"super_admin_donner_acces_admin_keyli":
+{ Args: { "p_id": string }; Returns: undefined
+                           },
+"super_admin_enregistrer_personnel_keyli":
+{ Args: { "p_categorie": string,"p_date_entree": string,"p_email": string,"p_fonction": string,"p_id": string,"p_nom": string,"p_note": string,"p_prenom": string,"p_telephone": string,"p_villes": (string)[] }; Returns: string
+                           },
 "super_admin_formule_negociee_keyli":
 { Args: { "p_conditions": string,"p_montant_depassement_negocie": number,"p_prix_depassement_negocie": number,"p_subscription": string }; Returns: undefined
                            },
 "super_admin_modifier_forfait_keyli":
 { Args: { "p_actif": boolean,"p_plan": string,"p_prix_depassement_unitaire": number,"p_prix_mensuel": number,"p_seuil_max": number,"p_seuil_min": number }; Returns: undefined
+                           },
+"super_admin_retirer_acces_admin_keyli":
+{ Args: { "p_id": string }; Returns: undefined
+                           },
+"super_admin_statut_personnel_keyli":
+{ Args: { "p_id": string,"p_statut": string }; Returns: undefined
                            },
 "supprimer_compte_keyli":
 { Args: { "p_user": string }; Returns: undefined
