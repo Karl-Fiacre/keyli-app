@@ -7,6 +7,8 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { ChampFormulaire } from '@/components/ChampFormulaire'
 import { LIBELLES_PROFIL_PILOTE, useCandidaturePilote } from '@/partage/hooks/usePilote'
+import { useProfil } from '@/partage/hooks/useProfil'
+import { useSession } from '@/partage/hooks/useSession'
 import { useCommunes } from '@/partage/hooks/useRecherche'
 import { messageErreur } from '@/partage/lib/erreurs'
 import { PROFILS_PILOTE, schemaCandidature, type DonneesCandidature } from '@/partage/lib/validation'
@@ -48,6 +50,9 @@ export default function Partenaires() {
     'Devenir partenaire',
     'Propriétaires et agences de Côte d’Ivoire : publiez des biens vérifiés sur Keyli, avec l’accompagnement de l’équipe.',
   )
+  const { session } = useSession()
+  const role = useProfil().data?.role_keyli
+  const annonceur = role === 'owner' || role === 'agency'
   const communes = useCommunes()
   const envoi = useCandidaturePilote()
   const {
@@ -96,9 +101,18 @@ export default function Partenaires() {
             </li>
           ))}
           <li className="text-sm text-muted-foreground">
-            Vous cherchez un logement, ou préférez commencer seul ?{' '}
-            <Link to="/inscription" className="font-medium text-primary-glow underline-offset-4 hover:underline">
-              Créez directement votre compte
+            {session && annonceur ? 'Vous préférez commencer seul ?' : 'Vous cherchez un logement'}
+            {session ? (annonceur ? ' ' : ' ? ') : ', ou préférez commencer seul ? '}
+            {/* Déjà connecté : jamais de lien vers la création de compte */}
+            <Link
+              to={!session ? '/inscription' : annonceur ? '/annonces/nouvelle' : '/recherche'}
+              className="font-medium text-primary-glow underline-offset-4 hover:underline"
+            >
+              {!session
+                ? 'Créez directement votre compte'
+                : annonceur
+                  ? 'Publiez directement votre annonce'
+                  : 'Voyez les biens disponibles'}
             </Link>
             .
           </li>
