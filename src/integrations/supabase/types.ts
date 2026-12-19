@@ -1002,14 +1002,14 @@ isOneToOne: false
 "envoyer_demande_support_keyli":
 { Args: { "p_email": string,"p_message": string,"p_nom": string,"p_sujet": string }; Returns: undefined
                            },
-"erreurs_recentes_keyli":
-{ Args: { "p_jours"?: number }; Returns: {
-              "code": string,"comptes": number,"derniere": string,"message": string,"occurrences": number,"page": string
-            }[]
-                           },
 "equipe_keyli":
 { Args: Record<PropertyKey, never>; Returns: {
               "categorie": string,"date_entree": string,"derniere_connexion": string,"double_auth": boolean,"email": string,"fonction": string,"id": string,"nom": string,"note": string,"prenom": string,"role_compte": Database["public"]['Enums']["user_role_keyli"],"statut": string,"telephone": string,"user_id": string,"villes": (string)[]
+            }[]
+                           },
+"erreurs_recentes_keyli":
+{ Args: { "p_jours"?: number }; Returns: {
+              "code": string,"comptes": number,"derniere": string,"message": string,"occurrences": number,"page": string
             }[]
                            },
 "est_admin_keyli":
