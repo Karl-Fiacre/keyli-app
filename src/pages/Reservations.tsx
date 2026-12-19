@@ -23,9 +23,9 @@ export default function Reservations() {
   const enAttente = (recues.data ?? []).filter((r) => r.statut === 'demandee' && r.date_arrivee >= aujourdhuiIso())
 
   return (
-    <section className="container max-w-4xl py-8 md:py-12">
-      <TexteCinema className="font-titre text-3xl font-bold" segments={[{ texte: 'Réservations' }]} />
-      <p className="mt-1 text-muted-foreground">Séjours courts : demandes, réponses des hôtes et nuits confirmées.</p>
+    <section>
+      <TexteCinema className="text-2xl font-bold tracking-tight" segments={[{ texte: 'Réservations' }]} />
+      <p className="text-sm text-muted-foreground">Séjours courts : demandes, réponses des hôtes et nuits confirmées.</p>
 
       {hote && (
         <div className="mt-6 inline-flex rounded-pill bg-secondary p-1" role="tablist">
@@ -81,7 +81,7 @@ function Liste({ sens }: { sens: 'voyageur' | 'hote' }) {
 
   if (liste.length === 0) {
     return (
-      <div className="mt-10 rounded-accueil border border-dashed p-10 text-center">
+      <div className="mt-6 rounded-lg border border-dashed p-10 text-center">
         <CalendarDays className="mx-auto h-10 w-10 text-muted-foreground" aria-hidden />
         <p className="mt-3 font-semibold">
           {sens === 'voyageur' ? 'Aucune réservation pour le moment' : 'Aucune demande reçue pour le moment'}
@@ -101,7 +101,7 @@ function Liste({ sens }: { sens: 'voyageur' | 'hote' }) {
   }
 
   return (
-    <div className="mt-8 space-y-8">
+    <div className="mt-8 max-w-4xl space-y-8">
       {aVenir.length > 0 && (
         <Bloc titre="À venir">
           {aVenir.map((r) => (
