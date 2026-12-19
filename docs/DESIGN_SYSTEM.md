@@ -125,7 +125,7 @@ Cambria `#1a1f2e` (--primary), bouton bleu nuit texte blanc, liens `#0046b8`
 ## Accueil et À propos (2026-11-04)
 Décision du porteur : l'accueil garde ce qui sert à chercher —
 `BanniereAccueil`, `CatalogueAccueil` (tous les biens publiés, vérifiés
-d'abord, 20 par page, bascule Liste | Carte), `ExplorerCommunes`. La
+d'abord, 24 par page (lignes pleines), carte sans pages, bascule Liste | Carte), `ExplorerCommunes`. La
 présentation part dans `/a-propos` (`src/pages/APropos.tsx`) : qui
 sommes-nous (fond bleu nuit + `MotifToits`), nos garanties (5 cartes),
 `ParcoursConfiance`, `EspaceAnnonceurs`, `BandeauVision`, contact.

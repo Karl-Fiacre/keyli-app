@@ -34,39 +34,58 @@ export interface FiltresRecherche {
   page: number
 }
 
-export const TAILLE_PAGE = 20
+// Multiple de 2, 3 et 4 : la dernière ligne d'une page est toujours pleine,
+// quel que soit le nombre de colonnes (demande du porteur, 2026-12-19)
+export const TAILLE_PAGE = 24
+
+// La base renvoie au plus 50 lignes par appel ; la carte, qui montre tout,
+// enchaîne les lots jusqu'à ce plafond (au-delà, elle serait illisible)
+const TAILLE_LOT = 50
+export const PLAFOND_CARTE = 500
+
+async function chercher(f: FiltresRecherche, limite: number, decalage: number) {
+  const { data, error } = await supabase.rpc('rechercher_annonces_keyli', {
+    p_statut: f.statut,
+    p_type: f.type,
+    p_commune: f.commune,
+    p_quartier: f.quartier,
+    p_prix_min: f.prixMin,
+    p_prix_max: f.prixMax,
+    p_pieces_min: f.piecesMin,
+    p_meuble: f.meuble,
+    p_avantages: f.avantages,
+    p_tri: f.tri,
+    p_limite: limite,
+    p_decalage: decalage,
+    p_sejour: f.sejour,
+    p_arrivee: f.arrivee,
+    p_depart: f.depart,
+    p_voyageurs: f.voyageurs,
+    p_lat: f.autour?.lat,
+    p_lng: f.autour?.lng,
+    p_rayon_km: f.autour?.rayonKm,
+    p_types: f.types?.length ? f.types : undefined,
+  })
+  if (error) throw error
+  return { annonces: data, total: Number(data[0]?.total ?? 0) }
+}
 
 // Recherche par filtres — la base filtre, trie et ne renvoie que les annonces
 // visibles du public (rechercher_annonces_keyli, RLS)
-export function useRecherche(f: FiltresRecherche) {
+// Vue liste : une page. Vue carte (toutes = true) : toutes les annonces des
+// filtres, sans pages.
+export function useRecherche(f: FiltresRecherche, toutes = false) {
   return useQuery({
-    queryKey: ['recherche', f],
+    queryKey: ['recherche', toutes ? { ...f, page: 1 } : f, toutes],
     placeholderData: keepPreviousData,
     queryFn: async () => {
-      const { data, error } = await supabase.rpc('rechercher_annonces_keyli', {
-        p_statut: f.statut,
-        p_type: f.type,
-        p_commune: f.commune,
-        p_quartier: f.quartier,
-        p_prix_min: f.prixMin,
-        p_prix_max: f.prixMax,
-        p_pieces_min: f.piecesMin,
-        p_meuble: f.meuble,
-        p_avantages: f.avantages,
-        p_tri: f.tri,
-        p_limite: TAILLE_PAGE,
-        p_decalage: (f.page - 1) * TAILLE_PAGE,
-        p_sejour: f.sejour,
-        p_arrivee: f.arrivee,
-        p_depart: f.depart,
-        p_voyageurs: f.voyageurs,
-        p_lat: f.autour?.lat,
-        p_lng: f.autour?.lng,
-        p_rayon_km: f.autour?.rayonKm,
-        p_types: f.types?.length ? f.types : undefined,
-      })
-      if (error) throw error
-      return { annonces: data, total: Number(data[0]?.total ?? 0) }
+      if (!toutes) return chercher(f, TAILLE_PAGE, (f.page - 1) * TAILLE_PAGE)
+      const premier = await chercher(f, TAILLE_LOT, 0)
+      const fin = Math.min(premier.total, PLAFOND_CARTE)
+      const suite = []
+      for (let d = TAILLE_LOT; d < fin; d += TAILLE_LOT) suite.push(chercher(f, TAILLE_LOT, d))
+      const lots = [premier, ...(await Promise.all(suite))]
+      return { annonces: lots.flatMap((l) => l.annonces), total: premier.total }
     },
   })
 }
@@ -198,9 +217,17 @@ export function usePositionsAnnonces(ids: string[], actif: boolean) {
     staleTime: 5 * 60_000,
     placeholderData: keepPreviousData,
     queryFn: async () => {
-      const { data, error } = await supabase.rpc('positions_annonces_keyli', { p_ids: ids })
-      if (error) throw error
-      return new Map(data.map((p) => [p.id, { lat: p.latitude, lng: p.longitude }]))
+      // 50 positions au plus par appel (règle en base)
+      const lots = []
+      for (let d = 0; d < ids.length; d += TAILLE_LOT) lots.push(ids.slice(d, d + TAILLE_LOT))
+      const reponses = await Promise.all(
+        lots.map(async (lot) => {
+          const { data, error } = await supabase.rpc('positions_annonces_keyli', { p_ids: lot })
+          if (error) throw error
+          return data
+        }),
+      )
+      return new Map(reponses.flat().map((p) => [p.id, { lat: p.latitude, lng: p.longitude }]))
     },
   })
 }

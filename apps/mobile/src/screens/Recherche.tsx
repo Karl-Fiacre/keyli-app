@@ -31,7 +31,7 @@ export default function Recherche({ navigation, route }: Props) {
   const [filtres, setFiltres] = useState<FiltresRecherche>(route.params?.filtres ?? DEPART)
   const [vue, setVue] = useState<'liste' | 'carte'>('liste')
   const [panneau, setPanneau] = useState(false)
-  const recherche = useRecherche(filtres)
+  const recherche = useRecherche(filtres, vue === 'carte')
   const total = recherche.data?.total ?? 0
   const pages = Math.max(1, Math.ceil(total / TAILLE_PAGE))
   const actifs = nombreFiltresActifs(filtres)
@@ -78,12 +78,7 @@ export default function Recherche({ navigation, route }: Props) {
 
       {vue === 'carte' ? (
         <View style={styles.plein}>
-          {/* La carte montre la page de résultats en cours (20 annonces) */}
-          {pages > 1 ? (
-            <View style={styles.pagesCarte}>
-              <Pagination page={filtres.page} pages={pages} onChange={allerPage} />
-            </View>
-          ) : null}
+          {/* La carte montre toutes les annonces trouvées, sans pages */}
           <CarteAnnonces
             annonces={recherche.data?.annonces ?? []}
             autour={filtres.autour}
@@ -178,5 +173,4 @@ const styles = StyleSheet.create({
   entete: { gap: espaces.m, marginBottom: espaces.l },
   pagination: { flexDirection: 'row', alignItems: 'center', gap: espaces.m, marginTop: espaces.l },
   numeroPage: { fontSize: 15, fontWeight: '600', color: couleurs.texte },
-  pagesCarte: { paddingHorizontal: espaces.xl, paddingBottom: espaces.m },
 })

@@ -108,7 +108,7 @@ refus d'office des demandes concurrentes, notifications),
 ### Catalogue et carte (2026-11-04)
 | Écran | Requête | Index |
 |---|---|---|
-| Accueil, catalogue (liste) | `rechercher_annonces_keyli` sans filtre, tri pertinence, 20 par page | idem Recherche |
+| Accueil, catalogue (liste) | `rechercher_annonces_keyli` sans filtre, tri pertinence, 24 par page ; vue carte : toutes les annonces par lots de 50 (plafond 500) | idem Recherche |
 | Accueil / Recherche, vue carte | `positions_annonces_keyli(ids de la page)` — 50 au plus, seulement quand la vue carte est ouverte | clé primaire `id` |
 
 ### Acceptation des CGU (2026-11-04)

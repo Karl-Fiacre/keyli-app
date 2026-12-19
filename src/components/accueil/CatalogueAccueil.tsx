@@ -22,7 +22,7 @@ import { SqueletteCartes } from '@/components/animation/Squelettes'
 export function CatalogueAccueil() {
   const [page, setPage] = useState(1)
   const [vue, setVue] = useVueCatalogue()
-  const recherche = useRecherche({ avantages: [], tri: 'pertinence', page })
+  const recherche = useRecherche({ avantages: [], tri: 'pertinence', page }, vue === 'carte')
   const annonces = recherche.data?.annonces ?? []
   const total = recherche.data?.total ?? 0
   const pages = Math.max(1, Math.ceil(total / TAILLE_PAGE))
@@ -87,7 +87,7 @@ export function CatalogueAccueil() {
         </ul>
       )}
 
-      {pages > 1 && (
+      {vue === 'liste' && pages > 1 && (
         <nav className="mt-8 flex items-center justify-center gap-3" aria-label="Pages du catalogue">
           <Button variant="outline" disabled={page <= 1} onClick={() => setPage((p) => p - 1)}>
             Précédent

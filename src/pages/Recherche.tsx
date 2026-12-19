@@ -28,9 +28,10 @@ export default function Recherche() {
   // Recherche par rayon : la position reste en mémoire, jamais dans l'URL
   const [autour, setAutour] = useState<Filtres['autour']>()
   const filtres: Filtres = { ...lireFiltres(parametres), autour }
-  const recherche = useRecherche(filtres)
   const [panneauOuvert, setPanneauOuvert] = useState(false)
   const [vue, setVue] = useVueCatalogue()
+  // La carte montre toutes les annonces des filtres, sans pages
+  const recherche = useRecherche(filtres, vue === 'carte')
   useTitrePage(
     filtres.sejour ? 'Séjours en Côte d’Ivoire' : 'Logements en Côte d’Ivoire',
     `Appartements, studios, maisons et villas à louer ou à vendre à ${listeVilles()}, annonces vérifiées par l’équipe Keyli.`,
@@ -135,7 +136,7 @@ export default function Recherche() {
             </div>
           )}
 
-          {/* Carte : les annonces de la page en cours, à leur position approximative */}
+          {/* Carte : toutes les annonces trouvées, à leur position approximative */}
           {/* Première recherche : squelettes à la place de la grille (lot 4) */}
           {recherche.isPending && vue === 'liste' && <SqueletteCartes nombre={6} />}
 
@@ -168,7 +169,7 @@ export default function Recherche() {
             </ul>
           )}
 
-          {pages > 1 && (
+          {vue === 'liste' && pages > 1 && (
             <nav className="flex items-center justify-center gap-3" aria-label="Pages de résultats">
               <Button
                 variant="outline"

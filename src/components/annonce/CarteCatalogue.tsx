@@ -60,7 +60,7 @@ export function CarteCatalogue({ annonces, sejour }: { annonces: ResumeAnnonce[]
     }
   }, [config.data, carte])
 
-  // Repères : recréés à chaque nouvelle page de résultats
+  // Repères : recréés à chaque nouveau résultat de recherche
   useEffect(() => {
     const c = carte
     const pos = positions.data
