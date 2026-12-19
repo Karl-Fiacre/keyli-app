@@ -77,7 +77,9 @@ async function chercher(f: FiltresRecherche, limite: number, decalage: number) {
 export function useRecherche(f: FiltresRecherche, toutes = false) {
   return useQuery({
     queryKey: ['recherche', toutes ? { ...f, page: 1 } : f, toutes],
-    placeholderData: keepPreviousData,
+    // Résultat précédent gardé pendant le chargement, sauf de la carte vers la
+    // liste : elle afficherait un instant toutes les annonces
+    placeholderData: (precedent, requete) => (!toutes && requete?.queryKey[2] ? undefined : precedent),
     queryFn: async () => {
       if (!toutes) return chercher(f, TAILLE_PAGE, (f.page - 1) * TAILLE_PAGE)
       const premier = await chercher(f, TAILLE_LOT, 0)
