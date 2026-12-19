@@ -1525,10 +1525,11 @@ Décision du porteur : appels **audio** seulement par Agora, la messagerie
 ## Session du 2026-12-19 (suite) — accès à la console, filtres, captures
 Branche `feature/equipe-admin`, non poussée.
 - **Accès à la console par niveau** (terrain, personnel, admin, super_admin) :
-  migration `20261220120000_acces_console_keyli.sql`, **appliquée en local
-  seulement**. À faire dans l'ordre : migration distante (accord du porteur),
-  fonction `rapprocher-paiements`, puis `npm run deploy:admin`. Console
-  déployée avant la migration = console inaccessible. Page Journal ajoutée.
+  migration `20261220120000_acces_console_keyli.sql`, **appliquée en ligne le
+  2026-12-19** avec l'accord du porteur ; fonction `rapprocher-paiements`
+  redéployée (version 14). Reste `npm run deploy:admin` (porteur), puis
+  donner un premier accès terrain et personnel pour l'essayer. Page Journal
+  ajoutée.
 - **Recherche** : colonne des filtres en turquoise transparent à 80 %.
 - **Réservations** : alignée sur les autres pages de l'espace connecté ;
   Réservations et Favoris dans la barre latérale de tous les rôles.
