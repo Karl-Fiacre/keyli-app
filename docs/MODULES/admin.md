@@ -94,13 +94,16 @@ Tables : `audit_logs_keyli`, `feedback_keyli`, `reports_keyli`,
 Page `/admin/equipe`, visible du **super_admin seul** (la base refuse les
 autres). Fiches en trois catégories : équipe de terrain (au moins une
 ville), personnel, admin (email obligatoire).
-- **Une fiche ne donne aucun droit.** Le terrain n'a pas accès à la console.
-- **Accès admin** : la personne crée son compte Keyli et confirme son email,
-  puis le super_admin touche « Donner l'accès admin ». Ensuite, ajouter son
+- **Une fiche seule ne donne aucun droit.**
+- **Accès à la console** (2026-12-19) : la catégorie fixe le niveau — terrain :
+  Vérifications de ses villes ; personnel : Support et Retours ; admin : toute
+  l'activité sauf paiements, erreurs, équipe et journal (tableau dans
+  `docs/ROLES.md`). Email obligatoire. la personne crée son compte Keyli et confirme son email,
+  puis le super_admin touche « Donner l'accès ». Ensuite, ajouter son
   email dans Cloudflare Access et lui faire activer la double
   authentification.
-- **Départ ou pause** : l'accès admin est retiré dans la même transaction et
-  le compte reprend son ancien rôle. Retirer aussi l'email de Cloudflare.
+- **Départ ou pause** : l'accès est retiré dans la même transaction ; un admin
+  reprend son ancien rôle. Retirer aussi l'email de Cloudflare.
 - Les admins nommés avant cette page apparaissent sans fiche, à compléter.
 
 ## Journal d'audit (audit_logs_keyli)

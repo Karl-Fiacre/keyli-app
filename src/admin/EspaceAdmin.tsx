@@ -15,6 +15,7 @@ const AdminPilote = lazy(() => import('@/pages/admin/AdminPilote'))
 const AdminConversion = lazy(() => import('@/pages/admin/AdminConversion'))
 const AdminPaiements = lazy(() => import('@/pages/admin/AdminPaiements'))
 const AdminEquipe = lazy(() => import('@/pages/admin/AdminEquipe'))
+const AdminJournal = lazy(() => import('@/pages/admin/AdminJournal'))
 const AdminErreurs = lazy(() => import('@/pages/admin/AdminErreurs'))
 
 export default function EspaceAdmin() {
@@ -31,6 +32,7 @@ export default function EspaceAdmin() {
           <Route path="conversion" element={<AdminConversion />} />
           <Route path="paiements" element={<AdminPaiements />} />
           <Route path="equipe" element={<AdminEquipe />} />
+          <Route path="journal" element={<AdminJournal />} />
           <Route path="erreurs" element={<AdminErreurs />} />
         </Route>
       </Routes>

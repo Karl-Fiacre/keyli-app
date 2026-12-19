@@ -908,6 +908,11 @@ isOneToOne: false
               "controle": string,"libelle": string,"nombre": number
             }[]
                            },
+"auteurs_retours_keyli":
+{ Args: { "p_ids": (string)[] }; Returns: {
+              "email": string,"nom": string,"role": Database["public"]['Enums']["user_role_keyli"],"user_id": string
+            }[]
+                           },
 "avis_recus_keyli":
 { Args: { "p_limite"?: number,"p_user": string }; Returns: {
               "auteur": string,"commentaire": string,"date_avis": string,"id": string,"note": number,"titre_bien": string
@@ -1016,6 +1021,12 @@ isOneToOne: false
 "est_super_admin_keyli":
 { Args: Record<PropertyKey, never>; Returns: boolean
                            },
+"est_support_keyli":
+{ Args: Record<PropertyKey, never>; Returns: boolean
+                           },
+"est_verificateur_keyli":
+{ Args: Record<PropertyKey, never>; Returns: boolean
+                           },
 "etapes_demarrage_keyli":
 { Args: Record<PropertyKey, never>; Returns: {
               "etape": string,"faite": boolean,"ordre": number
@@ -1037,6 +1048,11 @@ isOneToOne: false
 "initier_paiement_keyli":
 { Args: { "p_plan": string }; Returns: {
               "devise": string,"email": string,"montant": number,"montant_depassements": number,"montant_forfait": number,"plan_code": string,"reference": string
+            }[]
+                           },
+"journal_equipe_keyli":
+{ Args: { "p_limite"?: number }; Returns: {
+              "action": string,"auteur": string,"details": Json,"fait_le": string,"id": string,"objet": string,"objet_id": string
             }[]
                            },
 "journaliser_erreur_keyli":
@@ -1088,6 +1104,11 @@ isOneToOne: false
               "id": string,"interlocuteur": string,"nom": string,"property_id": string,"scheduled_at": string,"status": Database["public"]['Enums']["visit_status_keyli"],"titre": string
             }[]
                            },
+"mon_acces_console_keyli":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "niveau": string,"villes": (string)[]
+            }[]
+                           },
 "notification_par_email_keyli":
 { Args: { "p_type": string }; Returns: boolean
                            },
@@ -1119,6 +1140,12 @@ isOneToOne: false
 { Args: { "p_jours"?: number }; Returns: {
               "a_description": boolean,"a_pieces": boolean,"a_position": boolean,"a_quartier": boolean,"a_surface": boolean,"annonceur_verifie": boolean,"contacts": number,"id": string,"intentions": number,"nb_photos": number,"publiee_le": string,"titre": string,"visiteurs": number
             }[]
+                           },
+"peut_ouvrir_fichier_verification_keyli":
+{ Args: { "p_chemin": string }; Returns: boolean
+                           },
+"peut_verifier_document_keyli":
+{ Args: { "p_document": string }; Returns: boolean
                            },
 "pipeline_leads_keyli":
 { Args: Record<PropertyKey, never>; Returns: {

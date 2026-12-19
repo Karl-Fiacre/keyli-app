@@ -15,7 +15,7 @@ import {
   type ActionPersonnel,
   type MembreEquipe,
 } from '@/partage/hooks/useEquipe'
-import { useProfil } from '@/partage/hooks/useProfil'
+import { useAccesConsole } from '@/partage/hooks/useAdmin'
 import { messageErreur } from '@/partage/lib/erreurs'
 import { formatDate } from '@/partage/lib/format'
 import {
@@ -31,15 +31,21 @@ const champ =
   'flex w-full rounded-lg border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
 
 const AIDE_CATEGORIE: Record<CategoriePersonnel, string> = {
-  terrain: 'Vérifie les biens dans ses villes. N’a pas accès à la console.',
-  personnel: 'Travaille pour Keyli sans accès à la console.',
-  admin: 'Peut recevoir l’accès à la console, une fois son compte Keyli créé.',
+  terrain: 'Valide les vérifications dans ses villes, et rien d’autre.',
+  personnel: 'Traite le support, les demandes de partenariat et les retours.',
+  admin: 'Gère toute l’activité, sans les paiements, l’équipe ni la technique.',
+}
+
+const LIBELLES_ACCES: Record<CategoriePersonnel, string> = {
+  terrain: 'Accès terrain',
+  personnel: 'Accès personnel',
+  admin: 'Accès admin',
 }
 
 // Équipe Keyli : fiches du personnel, des admins et du terrain. Réservée au
 // super_admin ; chaque action passe par une fonction contrôlée et journalisée.
 export default function AdminEquipe() {
-  const superAdmin = useProfil().data?.role_keyli === 'super_admin'
+  const superAdmin = useAccesConsole().data?.niveau === 'super_admin'
   const equipe = useEquipe(superAdmin)
   const action = useActionPersonnel()
   const [categorie, setCategorie] = useState<CategoriePersonnel | null>(null)
@@ -105,11 +111,11 @@ export default function AdminEquipe() {
       </ul>
 
       <section className="rounded-lg border bg-card p-5 text-sm">
-        <h2 className="font-semibold">Donner l’accès à la console à un admin</h2>
+        <h2 className="font-semibold">Donner l’accès à la console</h2>
         <ol className="mt-2 list-decimal space-y-1 pl-5 text-muted-foreground">
-          <li>Créez sa fiche, catégorie « Admin », avec son adresse email.</li>
+          <li>Créez sa fiche dans la bonne catégorie, avec son adresse email : la catégorie fixe ses droits.</li>
           <li>La personne crée elle-même son compte sur le site Keyli avec cette adresse et la confirme.</li>
-          <li>Touchez « Donner l’accès admin » sur sa fiche.</li>
+          <li>Touchez « Donner l’accès » sur sa fiche.</li>
           <li>
             Ajoutez son adresse dans Cloudflare : Zero Trust → Access → Applications → Keyli Admin → Stratégies.
           </li>
@@ -133,8 +139,9 @@ function FicheMembre({
 }) {
   // Retrait d'accès et départ : demandés deux fois
   const [aConfirmer, setAConfirmer] = useState<ActionPersonnel | null>(null)
-  const accesAdmin = m.role_compte === 'admin' || m.role_compte === 'super_admin'
   const id = m.id
+  // Admin : rôle du compte ; terrain et personnel : compte relié à la fiche
+  const acces = m.role_compte === 'admin' || m.role_compte === 'super_admin' || (!!id && !!m.user_id)
 
   return (
     <li className="space-y-3 rounded-lg border bg-card p-4">
@@ -156,9 +163,9 @@ function FicheMembre({
           {m.statut !== 'actif' && (
             <Pastille className="bg-pending/15 text-pending-texte">{LIBELLES_STATUT_PERSONNEL[m.statut]}</Pastille>
           )}
-          {accesAdmin && (
+          {acces && (
             <Pastille className="bg-success/15 text-success-texte">
-              {m.role_compte === 'super_admin' ? 'Super admin' : 'Accès admin'}
+              {m.role_compte === 'super_admin' ? 'Super admin' : LIBELLES_ACCES[m.categorie]}
             </Pastille>
           )}
         </div>
@@ -177,7 +184,7 @@ function FicheMembre({
           </a>
         )}
       </p>
-      {accesAdmin && (
+      {acces && (
         <p className="text-xs text-muted-foreground">
           Double authentification {m.double_auth ? 'active' : 'pas encore activée'}
           {m.derniere_connexion ? ` · dernière connexion le ${formatDate(m.derniere_connexion)}` : ''}
@@ -195,8 +202,8 @@ function FicheMembre({
           <p>
             {aConfirmer.action === 'statut'
               ? `Marquer ${m.prenom} « ${LIBELLES_STATUT_PERSONNEL[aConfirmer.statut]} » ?`
-              : `Retirer l’accès admin de ${m.prenom} ?`}
-            {accesAdmin && ' L’accès à la console s’arrête aussitôt. Pensez à retirer aussi son email de Cloudflare.'}
+              : `Retirer l’accès à la console de ${m.prenom} ?`}
+            {acces && ' L’accès à la console s’arrête aussitôt. Pensez à retirer aussi son email de Cloudflare.'}
           </p>
           <div className="flex gap-2">
             <Button
@@ -219,19 +226,19 @@ function FicheMembre({
           <Button size="sm" variant="outline" onClick={modifier}>
             {id ? 'Modifier' : 'Compléter la fiche'}
           </Button>
-          {id && m.categorie === 'admin' && m.statut === 'actif' && !accesAdmin && (
+          {id && m.email && m.statut === 'actif' && !acces && (
             <Button size="sm" disabled={occupe} onClick={() => agir({ id, action: 'donner_acces' })}>
-              Donner l’accès admin
+              Donner l’accès
             </Button>
           )}
-          {id && m.role_compte === 'admin' && (
+          {id && acces && m.role_compte !== 'super_admin' && (
             <Button
               size="sm"
               variant="outline"
               disabled={occupe}
               onClick={() => setAConfirmer({ id, action: 'retirer_acces' })}
             >
-              Retirer l’accès admin
+              Retirer l’accès
             </Button>
           )}
           {id && m.statut !== 'actif' && (
@@ -347,7 +354,7 @@ function FormulaireFiche({
           {(a) => <Input {...a} type="tel" {...register('telephone')} />}
         </ChampFormulaire>
         <ChampFormulaire
-          libelle={categorie === 'admin' ? 'Email' : 'Email (facultatif)'}
+          libelle={categorie === 'admin' ? 'Email' : 'Email (pour l’accès à la console)'}
           erreur={errors.email?.message}
         >
           {(a) => <Input {...a} type="email" {...register('email')} />}

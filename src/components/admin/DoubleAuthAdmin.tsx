@@ -14,9 +14,9 @@ import {
 import { grouperSecret, nettoyerCodeTotp, schemaCodeTotp, type DonneesCodeTotp } from '@/partage/lib/doubleAuth'
 import { messageErreur } from '@/partage/lib/erreurs'
 
-// Écran affiché à un admin dont la session n'est pas encore vérifiée par
+// Écran affiché à un membre de l'équipe dont la session n'est pas encore vérifiée par
 // un second facteur (docs/MODULES/admin.md). La base refuse de toute façon
-// les pouvoirs d'admin sans session aal2 : cet écran explique et guide.
+// tout accès à la console sans session aal2 : cet écran explique et guide.
 export function DoubleAuthAdmin({ etat }: { etat: Exclude<EtatDoubleAuth, { etape: 'verifiee' }> }) {
   return (
     <section className="container flex justify-center py-12">

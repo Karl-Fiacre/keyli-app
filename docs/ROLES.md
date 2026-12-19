@@ -40,6 +40,27 @@ décision « sécurité de profiles_keyli ».
 - Gestion des templates marketing (`marketing_templates_keyli`)
 - Suivi des inscriptions pilote (`inscription_pilot_keyli`)
 
+## Accès à la console (décision du porteur, 2026-12-19)
+Quatre niveaux, contrôlés par la base (`20261220120000_acces_console_keyli.sql`) :
+
+| | terrain | personnel | admin | super_admin |
+|---|---|---|---|---|
+| Vérifications (approuver, rejeter) | ses villes | — | oui | oui |
+| Support et demandes de partenariat | — | oui | oui | oui |
+| Retours des utilisateurs | — | oui | oui | oui |
+| Centre de contrôle, pilote, conversion | — | — | oui, sans les revenus | oui |
+| Signalements, suspension, retrait de badge | — | — | oui | oui |
+| Paiements, erreurs techniques | — | — | — | oui |
+| Équipe et accès, journal complet | — | — | — | oui |
+
+- Terrain et personnel ne sont **pas** des valeurs de `user_role_keyli` : le
+  compte garde son rôle, l'accès vient de la fiche active reliée au compte.
+- Second facteur obligatoire à tous les niveaux.
+- Pièce d'un compte (identité, registre) : ouverte au terrain si l'annonceur a
+  une annonce dans ses villes ; sinon elle reste aux admins.
+- Personne ne valide ses propres documents (sauf le super_admin).
+- Les messages privés entre utilisateurs ne sont lisibles par aucun niveau.
+
 ## Modération (2026-10-21)
 Un admin retire une vérification et suspend / réactive un compte (motif
 obligatoire) ; un admin ou un super_admin n'est suspendu ou réactivé que par

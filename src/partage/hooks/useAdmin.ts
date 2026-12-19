@@ -1,23 +1,34 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { supabase } from '@/integrations/supabase/client'
-import { useProfil } from '@/partage/hooks/useProfil'
+import { useSession } from '@/partage/hooks/useSession'
+import type { NiveauConsole } from '@/partage/lib/accesConsole'
 import type { Database } from '@/integrations/supabase/types'
 
 type Enums = Database['public']['Enums']
 export type StatutDocument = Enums['document_status_keyli']
 export type StatutSignalement = Enums['report_status_keyli']
 
-// Confort d'interface uniquement : chaque lecture et action admin est
-// contrôlée en base (est_admin_keyli), la vraie protection est là.
-export function useEstAdmin() {
-  const role = useProfil().data?.role_keyli
-  return role === 'admin' || role === 'super_admin'
+// Niveau d'accès du compte connecté (null : aucun accès). Confort
+// d'interface uniquement : chaque lecture et action est contrôlée en base.
+export function useAccesConsole() {
+  const { session } = useSession()
+  const userId = session?.user.id
+  return useQuery({
+    queryKey: ['acces-console', userId],
+    enabled: !!userId,
+    queryFn: async () => {
+      const { data, error } = await supabase.rpc('mon_acces_console_keyli').maybeSingle()
+      if (error) throw error
+      return data as { niveau: NiveauConsole; villes: string[] } | null
+    },
+  })
 }
 
-// Indicateurs de base (une ligne)
-export function useIndicateurs() {
+// Indicateurs de base (une ligne), pour les admins
+export function useIndicateurs(actif = true) {
   return useQuery({
     queryKey: ['admin', 'indicateurs'],
+    enabled: actif,
     queryFn: async () => {
       const { data, error } = await supabase.rpc('admin_indicateurs_keyli').single()
       if (error) throw error

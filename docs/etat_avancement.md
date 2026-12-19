@@ -1522,6 +1522,20 @@ Décision du porteur : appels **audio** seulement par Agora, la messagerie
   clé lisible par la méthode de `_shared/push.ts`. Premier push iPhone réel
   encore à constater (prochain message, rappel ou appel).
 
+## Session du 2026-12-19 (suite) — accès à la console, filtres, captures
+Branche `feature/equipe-admin`, non poussée.
+- **Accès à la console par niveau** (terrain, personnel, admin, super_admin) :
+  migration `20261220120000_acces_console_keyli.sql`, **appliquée en local
+  seulement**. À faire dans l'ordre : migration distante (accord du porteur),
+  fonction `rapprocher-paiements`, puis `npm run deploy:admin`. Console
+  déployée avant la migration = console inaccessible. Page Journal ajoutée.
+- **Recherche** : colonne des filtres en turquoise transparent à 80 %.
+- **Réservations** : alignée sur les autres pages de l'espace connecté ;
+  Réservations et Favoris dans la barre latérale de tous les rôles.
+- Contrôles : 54 suites SQL (seul échec : `admin_keyli` n° 33, donnée
+  ancienne de la base locale), Vitest 106/106, tsc, ESLint, build, types mobile.
+- **Captures publicitaires** : `node video/scripts/captures.mjs`.
+
 ## Session du 2026-12-19 — équipe, gratuité jusqu'à fin 2027, corrections du site
 Branche `feature/equipe-admin` (partie de `feature/appels-agora`).
 - **Photos absentes du site** : les 8 annonces de démonstration (24 photos)

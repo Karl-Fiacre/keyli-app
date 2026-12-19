@@ -1,5 +1,6 @@
 import { Suspense, useEffect, useState, type ReactNode } from 'react'
-import { Outlet, useLocation } from 'react-router-dom'
+import { Navigate, Outlet, useLocation } from 'react-router-dom'
+import type { LucideIcon } from 'lucide-react'
 import {
   AlertTriangle,
   BadgeCheck,
@@ -10,35 +11,51 @@ import {
   LifeBuoy,
   MessageSquareText,
   Rocket,
+  ScrollText,
   TrendingUp,
   Users,
 } from 'lucide-react'
 import { Alert } from '@/components/ui/alert'
-import { useEstAdmin, useIndicateurs } from '@/partage/hooks/useAdmin'
-import { useProfil } from '@/partage/hooks/useProfil'
+import { useAccesConsole, useIndicateurs } from '@/partage/hooks/useAdmin'
 import { useEtatDoubleAuth } from '@/partage/hooks/useDoubleAuth'
+import {
+  cheminConsole,
+  LIBELLES_NIVEAU,
+  pageAutorisee,
+  pageDuChemin,
+  PAGES_PAR_NIVEAU,
+  type NiveauConsole,
+  type PageConsole,
+} from '@/partage/lib/accesConsole'
 import { messageErreur } from '@/partage/lib/erreurs'
 import { DoubleAuthAdmin } from '@/components/admin/DoubleAuthAdmin'
 import { DashboardSidebar, type SectionNav } from '@/components/dashboard/DashboardSidebar'
 import { ChargementPage } from '@/components/ChargementPage'
 import { TransitionPage } from '@/components/animation/TransitionPage'
 
-// Back-office (docs/MODULES/admin.md). L'accès est réservé aux admins par la
-// base (chaque lecture et action contrôle est_admin_keyli) : ce garde-fou
-// d'écran évite seulement d'afficher des pages vides aux autres comptes.
+// Back-office (docs/MODULES/admin.md), ouvert à l'équipe selon son niveau :
+// terrain, personnel, admin, super_admin (docs/ROLES.md). Chaque lecture et
+// action est contrôlée par la base : ce garde-fou d'écran évite seulement
+// d'afficher des pages vides.
 // Thème sombre néon de la console (.theme-console, choix du porteur du
 // 2026-12-11) : appliqué ici pour couvrir aussi le /admin du site public.
 export default function Admin() {
-  const profil = useProfil()
-  const estAdmin = useEstAdmin()
-  const doubleAuth = useEtatDoubleAuth(estAdmin)
+  const acces = useAccesConsole()
+  const doubleAuth = useEtatDoubleAuth(!!acces.data)
 
   const cadre = (contenu: ReactNode) => (
     <div className="theme-console console-fond min-h-[calc(100vh-3.5rem)]">{contenu}</div>
   )
 
-  if (profil.isPending) return cadre(<ChargementPage />)
-  if (!estAdmin) {
+  if (acces.isPending) return cadre(<ChargementPage />)
+  if (acces.isError) {
+    return cadre(
+      <section className="container py-12">
+        <Alert variant="erreur">{messageErreur(acces.error)}</Alert>
+      </section>,
+    )
+  }
+  if (!acces.data) {
     return cadre(
       <section className="container py-12">
         <Alert variant="erreur">Cet espace est réservé à l'équipe Keyli.</Alert>
@@ -46,7 +63,7 @@ export default function Admin() {
     )
   }
   // Second facteur obligatoire : sans session aal2, la base refuse toute
-  // donnée d'administration (est_admin_keyli)
+  // donnée de la console, quel que soit le niveau
   if (doubleAuth.isPending) return cadre(<ChargementPage />)
   if (doubleAuth.isError) {
     return cadre(
@@ -57,51 +74,59 @@ export default function Admin() {
   }
   if (doubleAuth.data.etape !== 'verifiee') return cadre(<DoubleAuthAdmin etat={doubleAuth.data} />)
 
-  return cadre(<Console />)
+  return cadre(<Console niveau={acces.data.niveau} villes={acces.data.villes} />)
 }
 
-const TITRES: Record<string, string> = {
-  '/admin': 'Centre de contrôle',
-  '/admin/verifications': 'Vérifications',
-  '/admin/signalements': 'Signalements',
-  '/admin/retours': 'Retours des utilisateurs',
-  '/admin/support': 'Support',
-  '/admin/pilote': 'Pilote',
-  '/admin/conversion': 'Conversion',
-  '/admin/paiements': 'Paiements',
-  '/admin/erreurs': 'Erreurs techniques',
-  '/admin/equipe': 'Équipe',
+const TITRES: Record<PageConsole, string> = {
+  indicateurs: 'Centre de contrôle',
+  verifications: 'Vérifications',
+  signalements: 'Signalements',
+  retours: 'Retours des utilisateurs',
+  support: 'Support et partenariats',
+  pilote: 'Pilote',
+  conversion: 'Conversion',
+  paiements: 'Paiements',
+  erreurs: 'Erreurs techniques',
+  equipe: 'Équipe',
+  journal: 'Journal des actions',
 }
 
 // Console une fois la double authentification validée : les compteurs de la
 // navigation ne sont demandés qu'à ce moment (sinon refus de la base)
-function Console() {
+function Console({ niveau, villes }: { niveau: NiveauConsole; villes: string[] }) {
   const { pathname } = useLocation()
-  const i = useIndicateurs().data
-  const superAdmin = useProfil().data?.role_keyli === 'super_admin'
-  const titre = TITRES[pathname.replace(/\/$/, '')] ?? 'Administration'
+  const admin = niveau === 'admin' || niveau === 'super_admin'
+  const i = useIndicateurs(admin).data
+  const page = pageDuChemin(pathname)
 
-  const sections: SectionNav[] = [
+  // Page d'un autre niveau (lien partagé, arrivée sur /admin) : retour à sa
+  // première page
+  if (page && !pageAutorisee(niveau, page)) {
+    return <Navigate to={cheminConsole(PAGES_PAR_NIVEAU[niveau][0])} replace />
+  }
+  const titre = page ? TITRES[page] : 'Administration'
+
+  const groupes: { titre: string; pages: { page: PageConsole; libelle: string; icone: LucideIcon; badge?: number }[] }[] = [
     {
       titre: 'Pilotage',
-      entrees: [
-        { vers: '/admin', libelle: 'Centre de contrôle', icone: Gauge, fin: true },
-        { vers: '/admin/pilote', libelle: 'Pilote', icone: Rocket },
-        { vers: '/admin/conversion', libelle: 'Conversion', icone: TrendingUp },
-        { vers: '/admin/paiements', libelle: 'Paiements', icone: CreditCard },
+      pages: [
+        { page: 'indicateurs', libelle: 'Centre de contrôle', icone: Gauge },
+        { page: 'pilote', libelle: 'Pilote', icone: Rocket },
+        { page: 'conversion', libelle: 'Conversion', icone: TrendingUp },
+        { page: 'paiements', libelle: 'Paiements', icone: CreditCard },
       ],
     },
     {
       titre: 'Confiance',
-      entrees: [
+      pages: [
         {
-          vers: '/admin/verifications',
+          page: 'verifications',
           libelle: 'Vérifications',
           icone: BadgeCheck,
           badge: Number(i?.documents_en_attente ?? 0),
         },
         {
-          vers: '/admin/signalements',
+          page: 'signalements',
           libelle: 'Signalements',
           icone: Flag,
           badge: Number(i?.signalements_en_attente ?? 0),
@@ -110,20 +135,28 @@ function Console() {
     },
     {
       titre: 'Utilisateurs',
-      entrees: [
-        { vers: '/admin/retours', libelle: 'Retours', icone: MessageSquareText },
-        { vers: '/admin/support', libelle: 'Support', icone: LifeBuoy },
+      pages: [
+        { page: 'support', libelle: 'Support', icone: LifeBuoy },
+        { page: 'retours', libelle: 'Retours', icone: MessageSquareText },
       ],
     },
-    // Fiches du personnel : réservées au super_admin (contrôlé par la base)
-    ...(superAdmin
-      ? [{ titre: 'Organisation', entrees: [{ vers: '/admin/equipe', libelle: 'Équipe', icone: Users }] }]
-      : []),
     {
-      titre: 'Technique',
-      entrees: [{ vers: '/admin/erreurs', libelle: 'Erreurs', icone: Bug }],
+      titre: 'Organisation',
+      pages: [
+        { page: 'equipe', libelle: 'Équipe', icone: Users },
+        { page: 'journal', libelle: 'Journal', icone: ScrollText },
+      ],
     },
+    { titre: 'Technique', pages: [{ page: 'erreurs', libelle: 'Erreurs', icone: Bug }] },
   ]
+  const sections: SectionNav[] = groupes
+    .map((g) => ({
+      titre: g.titre,
+      entrees: g.pages
+        .filter((p) => pageAutorisee(niveau, p.page))
+        .map(({ page: p, ...reste }) => ({ ...reste, vers: cheminConsole(p), fin: p === 'indicateurs' })),
+    }))
+    .filter((g) => g.entrees.length > 0)
   const enAttente = Number(i?.documents_en_attente ?? 0) + Number(i?.signalements_en_attente ?? 0)
 
   return (
@@ -141,7 +174,8 @@ function Console() {
           <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-4 md:px-8">
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-                Keyli · Administration
+                Keyli · {LIBELLES_NIVEAU[niveau]}
+                {villes.length > 0 && ` · ${villes.join(', ')}`}
               </p>
               <h1 className="console-texte-neon text-2xl font-bold tracking-tight md:text-3xl">{titre}</h1>
             </div>

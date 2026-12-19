@@ -39,7 +39,7 @@ select throws_ok($$ select pg_temp.fiche(null, 'terrain') $$, '23514', null, 'Vi
 select lives_ok($$ select set_config('t.terrain', pg_temp.fiche(null, 'terrain', '{Bouaké}')::text, true) $$, 'Fiche terrain créée');
 select throws_ok($$ insert into public.personnel_keyli (prenom) values ('x') $$, '42501', null, 'Aucune écriture directe');
 select throws_ok($$ select public.super_admin_donner_acces_admin_keyli(current_setting('t.terrain')::uuid) $$,
-  '23514', null, 'Le terrain ne reçoit pas les droits admin');
+  '23514', null, 'Pas d''accès à la console sans email');
 
 select lives_ok($$ select public.super_admin_donner_acces_admin_keyli(current_setting('t.admin')::uuid) $$, 'Accès admin donné');
 select is((select role_compte::text from public.equipe_keyli() where id = current_setting('t.admin')::uuid), 'admin', 'Rôle admin');

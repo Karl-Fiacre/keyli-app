@@ -68,22 +68,13 @@ export function useFileRetours(statut: StatutRetour) {
         .order('created_at', { ascending: statut === 'pending' })
         .limit(100)
       if (error) throw error
-      // Auteurs (l'admin lit tous les profils)
+      // Auteurs : fonction réservée à l'équipe (le personnel ne lit pas les profils)
       const ids = [...new Set(data.map((r) => r.user_id))]
       const auteurs = new Map<string, { nom: string; email: string | null; role: string }>()
       if (ids.length > 0) {
-        const { data: profils, error: e2 } = await supabase
-          .from('profiles_keyli')
-          .select('user_id, first_name, last_name, nom_agence, email, role_keyli')
-          .in('user_id', ids)
+        const { data: profils, error: e2 } = await supabase.rpc('auteurs_retours_keyli', { p_ids: ids })
         if (e2) throw e2
-        for (const p of profils) {
-          const nom =
-            p.role_keyli === 'agency' && p.nom_agence
-              ? p.nom_agence
-              : [p.first_name, p.last_name].filter(Boolean).join(' ') || p.email || 'Compte Keyli'
-          auteurs.set(p.user_id, { nom, email: p.email, role: p.role_keyli })
-        }
+        for (const a of profils) auteurs.set(a.user_id, { nom: a.nom, email: a.email, role: a.role })
       }
       return data.map((r) => ({ ...r, auteur: auteurs.get(r.user_id) ?? null }))
     },

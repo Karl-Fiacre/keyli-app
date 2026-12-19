@@ -1031,6 +1031,19 @@ Migration `20261120120000_pilote_national_keyli.sql`, tests
   `super_admin_statut_personnel_keyli` (pause ou départ = accès retiré).
   Toutes journalisées (`entity_type = 'personnel'`), sans coordonnées.
 
+**Accès à la console par niveau** — migration
+`20261220120000_acces_console_keyli.sql`, tests `acces_console_keyli.test.sql`
+(44). Niveaux : `docs/ROLES.md`. Aucune table nouvelle.
+- `mon_acces_console_keyli()` (niveau et villes), `est_verificateur_keyli()`,
+  `est_support_keyli()`, `peut_verifier_document_keyli(id)`,
+  `peut_ouvrir_fichier_verification_keyli(chemin)` (stockage).
+- `auteurs_retours_keyli(ids)` : auteurs des retours sans ouvrir les profils.
+- `journal_equipe_keyli(limite)` : journal complet, super_admin.
+- Paiements, tentatives, transactions et erreurs techniques : passés de admin à
+  super_admin ; `admin_indicateurs_keyli().encaisse_30j` est nul pour un admin.
+- Déclencheurs `trg_demandes_support_journal` et `trg_feedback_keyli_journal` :
+  chaque suivi est journalisé.
+
 **Gratuité** — migration `20261219130000_gratuite_pilote_2027_keyli.sql`.
 - Fin au 31 décembre 2027 inclus ; plafond porté de 30 à 500 (anti-abus).
 - **Correction** : la lecture publique exigeait un abonnement payé, donc

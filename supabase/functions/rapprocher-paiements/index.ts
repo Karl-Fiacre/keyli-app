@@ -75,11 +75,11 @@ Deno.serve(async (req) => {
     if (typeof reference !== 'string' || !/^[A-Za-z0-9.=-]{1,100}$/.test(reference)) {
       return json({ erreur: 'Référence invalide' }, 400)
     }
-    // Vérification à la demande : admin uniquement (contrôle fait par la base)
+    // Vérification à la demande : super_admin uniquement (contrôle fait par la base)
     const autorisation = req.headers.get('Authorization')
     if (!autorisation) return json({ erreur: 'Connexion requise' }, 401)
-    const { data: estAdmin } = await clientUtilisateur(autorisation).rpc('est_admin_keyli')
-    if (estAdmin !== true) return json({ erreur: 'Action réservée aux administrateurs' }, 403)
+    const { data: autorise } = await clientUtilisateur(autorisation).rpc('est_super_admin_keyli')
+    if (autorise !== true) return json({ erreur: 'Action réservée au super admin' }, 403)
   }
 
   const { data: lot, error } = await serveur.rpc('prendre_paiements_a_verifier_keyli', {

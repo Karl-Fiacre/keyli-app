@@ -12,7 +12,7 @@ select plan(25);
 insert into auth.users (id, email, raw_user_meta_data) values
   ('d9000000-0000-0000-0000-000000000001', 'proprio.paie9@test.local', '{"role_keyli": "owner"}'),
   ('d9000000-0000-0000-0000-000000000005', 'admin.paie9@test.local', '{}');
-update public.profiles_keyli set role_keyli = 'admin' where user_id = 'd9000000-0000-0000-0000-000000000005';
+update public.profiles_keyli set role_keyli = 'super_admin' where user_id = 'd9000000-0000-0000-0000-000000000005';
 
 select set_config('test.plan', (select id::text from public.plans_keyli where code = 'proprietaire'), true);
 
@@ -125,11 +125,11 @@ select ok(
   'La correction est inscrite au journal des erreurs');
 
 -- ------------------------------------------------------------
--- Back-office (admin)
+-- Back-office (super_admin, seul à voir l'argent)
 -- ------------------------------------------------------------
 set local role authenticated;
 select pg_temp.connecter('d9000000-0000-0000-0000-000000000005');
-select is((select count(*)::int from public.controles_paiements_keyli()), 7, 'L''admin lit les 7 contrôles');
+select is((select count(*)::int from public.controles_paiements_keyli()), 7, 'Le super_admin lit les 7 contrôles');
 select ok(
   (select abandonnes >= 2 and echoues >= 3 from public.synthese_paiements_keyli(current_date - 2, current_date)),
   'Synthèse : tentatives comptées par statut');

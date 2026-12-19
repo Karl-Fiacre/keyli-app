@@ -55,6 +55,18 @@ export function useEquipe(actif: boolean) {
   })
 }
 
+// Journal des actions de l'équipe (200 dernières)
+export function useJournalEquipe() {
+  return useQuery({
+    queryKey: ['admin', 'journal'],
+    queryFn: async () => {
+      const { data, error } = await supabase.rpc('journal_equipe_keyli', { p_limite: 200 })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
 // Compte introuvable (P0002) : message de la base affiché tel quel
 function verifier(error: { code?: string; message: string } | null) {
   if (!error) return

@@ -3,7 +3,7 @@ import { supabase } from '@/integrations/supabase/client'
 import type { StatutTentative } from '@/partage/lib/paiements'
 
 // Back-office des paiements (Sprint 9, docs/MODULES/paiements.md). Toutes les
-// lectures sont réservées aux admins par la base (est_admin_keyli).
+// lectures sont réservées au super_admin par la base (est_super_admin_keyli).
 
 export function useSynthesePaiements(debut: string, fin: string) {
   return useQuery({

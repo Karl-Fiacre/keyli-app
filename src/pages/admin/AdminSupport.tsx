@@ -23,6 +23,8 @@ export default function AdminSupport() {
   const file = useDemandesSupport(statut)
   const suivi = useSuiviSupport()
   const [notes, setNotes] = useState<Record<string, string>>({})
+  const [partenariats, setPartenariats] = useState(false)
+  const demandes = file.data?.filter((d) => !partenariats || d.sujet === 'partenariat')
 
   const enregistrer = (id: string, nouveauStatut: StatutSupport, noteActuelle: string | null) =>
     suivi.mutate({ id, statut: nouveauStatut, note: notes[id] ?? noteActuelle ?? '' })
@@ -43,18 +45,27 @@ export default function AdminSupport() {
           </Button>
         ))}
       </div>
+      <label className="flex w-fit items-center gap-2 text-sm">
+        <input
+          type="checkbox"
+          className="accent-primary"
+          checked={partenariats}
+          onChange={(e) => setPartenariats(e.target.checked)}
+        />
+        Demandes de partenariat seulement
+      </label>
 
       {suivi.isError && <Alert variant="erreur">{messageErreur(suivi.error)}</Alert>}
       {file.isPending && <p className="text-muted-foreground">Chargement…</p>}
       {file.isError && <Alert variant="erreur">{messageErreur(file.error)}</Alert>}
-      {file.data?.length === 0 && (
+      {demandes?.length === 0 && (
         <p className="rounded-lg border border-dashed p-8 text-center text-sm text-muted-foreground">
           Aucune demande dans cette catégorie.
         </p>
       )}
 
       <ul className="space-y-4">
-        {file.data?.map((d) => {
+        {demandes?.map((d) => {
           const id = `note-${d.id}`
           const sujet = LIBELLES_SUJET_SUPPORT[d.sujet as SujetSupport] ?? d.sujet
           const objet = encodeURIComponent(`Keyli — ${sujet}`)

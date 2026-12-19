@@ -123,13 +123,16 @@ export default function AdminIndicateurs() {
             detail={`${nombre(i.chercheurs)} chercheurs · ${nombre(i.proprietaires)} propriétaires · ${nombre(i.agences)} agences`}
           />
           <KpiCard className={verre} libelle="Abonnements en cours" nombre={Number(i.abonnements_actifs)} rang={6} />
-          <KpiCard
-            className={verre}
-            libelle="Encaissé (30 j)"
-            nombre={Number(i.encaisse_30j)}
-            formater={(n) => formatXof(Math.round(n))}
-            rang={7}
-          />
+          {/* Vide pour un admin : les revenus sont réservés au super_admin */}
+          {i.encaisse_30j !== null && (
+            <KpiCard
+              className={verre}
+              libelle="Encaissé (30 j)"
+              nombre={Number(i.encaisse_30j)}
+              formater={(n) => formatXof(Math.round(n))}
+              rang={7}
+            />
+          )}
           <KpiCard
             className={verre}
             libelle="Inscriptions (30 j)"

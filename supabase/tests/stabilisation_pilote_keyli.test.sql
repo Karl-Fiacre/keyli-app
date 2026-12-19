@@ -16,7 +16,7 @@ $$;
 
 -- A : sans pièces, inscrit il y a 4 jours ; B : sans pièces, il y a 10 jours ;
 -- C : vérifié sans annonce ; D : document refusé il y a 4 jours ;
--- E : chercheur ; X : admin
+-- E : chercheur ; X : super_admin
 insert into auth.users (id, email, raw_user_meta_data) values
   ('d7000000-0000-0000-0000-00000000000a', 'a-rel@test.local', '{"role_keyli": "owner"}'),
   ('d7000000-0000-0000-0000-00000000000b', 'b-rel@test.local', '{"role_keyli": "owner"}'),
@@ -24,7 +24,7 @@ insert into auth.users (id, email, raw_user_meta_data) values
   ('d7000000-0000-0000-0000-00000000000d', 'd-rel@test.local', '{"role_keyli": "owner"}'),
   ('d7000000-0000-0000-0000-00000000000e', 'e-rel@test.local', '{"role_keyli": "user"}'),
   ('d7000000-0000-0000-0000-0000000000ff', 'x-rel@test.local', '{"role_keyli": "user"}');
-update public.profiles_keyli set role_keyli = 'admin' where user_id = 'd7000000-0000-0000-0000-0000000000ff';
+update public.profiles_keyli set role_keyli = 'super_admin' where user_id = 'd7000000-0000-0000-0000-0000000000ff';
 update public.profiles_keyli set created_at = now() - interval '4 days'
  where user_id in ('d7000000-0000-0000-0000-00000000000a', 'd7000000-0000-0000-0000-00000000000c',
                    'd7000000-0000-0000-0000-00000000000d', 'd7000000-0000-0000-0000-00000000000e');
