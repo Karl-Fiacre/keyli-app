@@ -10,9 +10,11 @@ import {
   useDerniereTentativePaiement,
   useDernierAbonnementExpire,
 } from '@/partage/hooks/useAbonnement'
+import { usePiloteGratuite } from '@/partage/hooks/useAnnonces'
 import { useProfil } from '@/partage/hooks/useProfil'
 import { formatXof } from '@/partage/lib/format'
 import { motifRefus } from '@/partage/lib/paiements'
+import { dernierJourGratuite, gratuiteEnCours } from '@/partage/lib/publication'
 import { Carte, Chargement, Ecran, Message, Texte, Titre } from '@mobile/composants/base'
 import { espaces } from '@mobile/theme/tokens'
 
@@ -29,8 +31,9 @@ export default function Abonnement() {
   const expire = useDernierAbonnementExpire(!!actuel || abonnement.isPending).data
   const depassements = useDepassementsAPayer().data ?? []
   const derniere = useDerniereTentativePaiement().data
+  const pilote = usePiloteGratuite()
 
-  if (profil.isPending || abonnement.isPending) return <Chargement />
+  if (profil.isPending || abonnement.isPending || pilote.isPending) return <Chargement />
 
   const role = profil.data?.role_keyli
   if (role !== 'owner' && role !== 'agency') {
@@ -38,6 +41,21 @@ export default function Abonnement() {
       <Ecran>
         <Titre>Abonnement</Titre>
         <Texte>La recherche de logement est gratuite : aucun abonnement n'est nécessaire pour un compte chercheur.</Texte>
+      </Ecran>
+    )
+  }
+
+  // Gratuité du pilote : rien à payer, aucun forfait nécessaire
+  if (pilote.data && gratuiteEnCours(pilote.data)) {
+    return (
+      <Ecran>
+        <Titre>Mon abonnement</Titre>
+        <Carte style={{ gap: espaces.xs }}>
+          <Texte>Keyli est gratuit jusqu'au {dernierJourGratuite(pilote.data.fin)} inclus.</Texte>
+          <Texte attenue>
+            Vous publiez vos annonces sans rien payer. Vos annonces déjà en ligne le resteront ensuite.
+          </Texte>
+        </Carte>
       </Ecran>
     )
   }

@@ -30,7 +30,7 @@ import {
   nombreFiltresActifs,
   rechercheDepuisAlerte,
 } from '@/partage/lib/recherche'
-import { dernierJourGratuite, messageGratuitePilote, publicationPossible } from '@/partage/lib/publication'
+import { dernierJourGratuite, gratuiteEnCours, messageGratuitePilote, publicationPossible } from '@/partage/lib/publication'
 import { cheminConversation } from '@/partage/lib/messagerie'
 import { motifRefus, LIBELLES_TENTATIVE } from '@/partage/lib/paiements'
 import { erreurKeyli, messageErreur } from '@/partage/lib/erreurs'
@@ -270,6 +270,14 @@ describe('gratuité du pilote', () => {
   it('affiche le dernier jour inclus (fin exclue en base)', () => {
     expect(dernierJourGratuite('2027-03-01T00:00:00+00:00')).toBe('28 février 2027')
     expect(dernierJourGratuite('2027-01-02T00:00:00Z')).toBe('1er janvier 2027')
+  })
+  it('est en cours entre le début et la fin exclue', () => {
+    const pilote = { debut: '2026-12-01T00:00:00Z', fin: '2028-01-01T00:00:00Z' }
+    expect(dernierJourGratuite(pilote.fin)).toBe('31 décembre 2027')
+    expect(gratuiteEnCours(pilote, new Date('2027-12-31T23:59:59Z'))).toBe(true)
+    expect(gratuiteEnCours(pilote, new Date('2028-01-01T00:00:00Z'))).toBe(false)
+    expect(gratuiteEnCours(pilote, new Date('2026-11-30T23:59:59Z'))).toBe(false)
+    expect(gratuiteEnCours(null)).toBe(false)
   })
   it('compose le message du formulaire', () => {
     expect(messageGratuitePilote(3, 30, '2027-03-01T00:00:00Z')).toBe(

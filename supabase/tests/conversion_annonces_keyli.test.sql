@@ -10,6 +10,9 @@ set local search_path = "$user", public, extensions;
 
 select plan(13);
 
+-- Règles des forfaits : gratuité du pilote neutralisée pendant le test
+update public.pilote_gratuite_keyli set fin = debut;
+
 create function pg_temp.connecter(uid text) returns void
 language sql as $$
   select set_config('request.jwt.claims', json_build_object('sub', uid, 'role', 'authenticated', 'aal', 'aal2')::text, true);

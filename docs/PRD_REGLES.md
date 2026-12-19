@@ -115,6 +115,8 @@ résumé, pas la source primaire.
       national, pendant les 3 mois du pilote**. Modalités (dates, plafond,
       sortie de gratuité) : `docs/MODULES/publicite-pilote-villes.md`.
       Appliqué par la base, jamais par l'interface.
+      **Prolongé par le porteur (2026-12-19) : tout est gratuit jusqu'au
+      31 décembre 2027 inclus** ; plus aucun forfait proposé d'ici là.
 
 ## PILOTE NATIONAL (décisions du porteur, 2026-11-14)
 - [x] Écart assumé au PRD (pilote = Abidjan seul) : **vague 2 ouverte

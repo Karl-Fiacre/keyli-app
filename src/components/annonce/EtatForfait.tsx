@@ -35,7 +35,7 @@ export function EtatForfait({ etat }: { etat: EtatPublication }) {
     case 'plafond_pilote':
       return (
         <Alert variant="erreur">
-          {MESSAGE_PLAFOND_PILOTE(etat.seuil_max ?? 0)} {lien('Choisir un forfait')}
+          {MESSAGE_PLAFOND_PILOTE(etat.seuil_max ?? 0)}
         </Alert>
       )
     case 'sans_abonnement':

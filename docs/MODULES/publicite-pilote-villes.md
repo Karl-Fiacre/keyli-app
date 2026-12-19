@@ -198,7 +198,8 @@ canal**.
    lancer la publicité grand public.
 5. **Pixels Meta et TikTok** : oui (consentement du visiteur obligatoire).
 6. **Gratuité** pour tous les annonceurs, sur tout le territoire national,
-   pendant les 3 mois du pilote.
+   pendant les 3 mois du pilote. **Prolongée jusqu'au 31 décembre 2027
+   inclus (2026-12-19)**.
 7. **Pas d'agence pour l'instant** : base de communication solide préparée
    en interne ; une agence pourra la reprendre.
 8. Retirer « Abidjan » écrit en dur, ou le compléter par les autres villes.
@@ -208,8 +209,6 @@ canal**.
    inchangés.
 
 ## 8. Encore ouvert
-- Modalités de la gratuité : dates exactes, plafond d'annonces par
-  annonceur, sort des annonces à la fin des 3 mois.
 - Quartiers de Bouaké, San-Pédro, Yamoussoukro, Korhogo et Daloa (liste
   fermée, validée par l'équipe locale).
 - TikTok : reporté (section 9) ; piste possible plus tard, une agence

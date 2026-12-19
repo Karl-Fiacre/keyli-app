@@ -14,10 +14,18 @@ export function publicationPossible(statut: string | undefined) {
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre']
 
 // Dernier jour de la gratuité du pilote : la fin enregistrée par la base est
-// exclue (« 2027-03-01 00:00 » → « 28 février 2027 »). Heure d'Abidjan = UTC.
+// exclue (« 2028-01-01 00:00 » → « 31 décembre 2027 »). Heure d'Abidjan = UTC.
 export function dernierJourGratuite(finIso: string): string {
   const d = new Date(new Date(finIso).getTime() - 1)
   return `${d.getUTCDate() === 1 ? '1er' : d.getUTCDate()} ${MOIS[d.getUTCMonth()]} ${d.getUTCFullYear()}`
+}
+
+// Gratuité en cours : aucun forfait à payer (fin exclue)
+export function gratuiteEnCours(
+  pilote: { debut: string; fin: string } | null | undefined,
+  maintenant: Date = new Date(),
+): boolean {
+  return !!pilote && maintenant >= new Date(pilote.debut) && maintenant < new Date(pilote.fin)
 }
 
 // Message du formulaire pendant le pilote (valeurs calculées par la base)
@@ -27,4 +35,4 @@ export function messageGratuitePilote(enLigne: number, plafond: number, finIso: 
 }
 
 export const MESSAGE_PLAFOND_PILOTE = (plafond: number) =>
-  `Pendant le pilote, ${plafond} annonces gratuites peuvent être en ligne en même temps. Archivez-en une ou choisissez un forfait pour publier davantage.`
+  `Pendant le pilote, ${plafond} annonces gratuites peuvent être en ligne en même temps. Archivez-en une ou écrivez à l'équipe Keyli.`

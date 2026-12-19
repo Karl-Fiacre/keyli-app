@@ -17,11 +17,12 @@ import {
   useRecommandationForfait,
   type Forfait,
 } from '@/partage/hooks/useAbonnement'
-import { useEtatPublication } from '@/partage/hooks/useAnnonces'
+import { useEtatPublication, usePiloteGratuite } from '@/partage/hooks/useAnnonces'
 import { useProfil } from '@/partage/hooks/useProfil'
 import { cn } from '@/lib/utils'
 import { formatXof } from '@/partage/lib/format'
 import { motifRefus } from '@/partage/lib/paiements'
+import { dernierJourGratuite, gratuiteEnCours } from '@/partage/lib/publication'
 
 // Choix, paiement et suivi d'un forfait (docs/MODULES/pricing.md) pour les
 // 3 paliers. Montants et compteurs viennent de la base ; le paiement est
@@ -56,10 +57,11 @@ export default function Abonnement() {
   const historique = useHistoriquePaiements().data ?? []
   const recommandation = useRecommandationForfait().data
   const derniere = useDerniereTentativePaiement().data
+  const pilote = usePiloteGratuite()
   const [aConfirmer, setAConfirmer] = useState<string | null>(null)
   const totalDepassements = depassements.reduce((s, d) => s + Number(d.montant), 0)
 
-  if (profil.isPending || forfaits.isPending || abonnement.isPending) {
+  if (profil.isPending || forfaits.isPending || abonnement.isPending || pilote.isPending) {
     return <p className="py-16 text-center text-muted-foreground">Chargement…</p>
   }
 
@@ -73,6 +75,26 @@ export default function Abonnement() {
             Retour à l'accueil
           </Link>
         </Alert>
+      </section>
+    )
+  }
+
+  // Gratuité du pilote : rien à payer, aucun forfait à choisir
+  if (pilote.data && gratuiteEnCours(pilote.data)) {
+    return (
+      <section className="mx-auto max-w-2xl space-y-6 py-6">
+        <h1 className="text-2xl font-bold tracking-tight">Mon abonnement</h1>
+        <Alert variant="succes">
+          <p className="font-semibold">Keyli est gratuit jusqu'au {dernierJourGratuite(pilote.data.fin)} inclus.</p>
+          <p className="mt-1 text-sm">
+            Vous publiez vos annonces sans forfait et sans rien payer. Nous vous préviendrons avant la fin de cette
+            période ; vos annonces déjà en ligne le resteront.
+          </p>
+        </Alert>
+        <Button asChild>
+          <Link to="/annonces/nouvelle">Publier une annonce</Link>
+        </Button>
+        {historique.length > 0 && <SectionHistorique historique={historique} />}
       </section>
     )
   }
@@ -275,20 +297,26 @@ export default function Abonnement() {
           du paiement.
         </p>
 
-        <section className="space-y-3 rounded-lg border bg-card p-5">
-          <h2 className="font-semibold">Historique des paiements</h2>
-          <HistoriquePaiements
-            paiements={historique.map((t) => ({
-              id: t.id,
-              date: t.created_at ?? '',
-              forfait: t.subscriptions_keyli?.plans_keyli?.nom ?? null,
-              montant: Number(t.amount),
-              statut: t.status ?? 'pending',
-              reference: t.paystack_ref,
-            }))}
-          />
-        </section>
+        <SectionHistorique historique={historique} />
       </div>
+    </section>
+  )
+}
+
+function SectionHistorique({ historique }: { historique: NonNullable<ReturnType<typeof useHistoriquePaiements>['data']> }) {
+  return (
+    <section className="space-y-3 rounded-lg border bg-card p-5">
+      <h2 className="font-semibold">Historique des paiements</h2>
+      <HistoriquePaiements
+        paiements={historique.map((t) => ({
+          id: t.id,
+          date: t.created_at ?? '',
+          forfait: t.subscriptions_keyli?.plans_keyli?.nom ?? null,
+          montant: Number(t.amount),
+          statut: t.status ?? 'pending',
+          reference: t.paystack_ref,
+        }))}
+      />
     </section>
   )
 }

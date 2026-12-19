@@ -10,6 +10,9 @@ set local search_path = "$user", public, extensions;
 
 select plan(18);
 
+-- Règles des forfaits : gratuité du pilote neutralisée pendant le test
+update public.pilote_gratuite_keyli set fin = debut;
+
 -- ------------------------------------------------------------
 -- Comptes (propriétaires) :
 --   A  échéance dans 6 jours      → rappel J-7

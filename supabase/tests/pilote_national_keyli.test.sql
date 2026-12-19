@@ -8,7 +8,7 @@ create extension if not exists pgtap with schema extensions;
 set local role postgres;
 set local search_path = "$user", public, extensions;
 
-select plan(16);
+select plan(19);
 
 -- Gratuité active pendant le test, plafond ramené à 2 pour l'essai
 update public.pilote_gratuite_keyli
@@ -65,6 +65,14 @@ select lives_ok($q$ select pg_temp.publier('Gratuite 2') $q$, 'Deuxième annonce
 select is((select statut from public.etat_publication_keyli()), 'plafond_pilote', 'Plafond atteint');
 select throws_ok($q$ select pg_temp.publier('Gratuite 3') $q$, 'KY005', null, 'Au-delà du plafond : refus KY005');
 
+-- Un visiteur voit l'annonce gratuite sans que l'annonceur ait un forfait
+set local role anon;
+select set_config('request.jwt.claims', '{"role":"anon"}', true);
+select is((select count(*)::integer from public.properties_keyli where title like 'Gratuite %'), 2,
+          'Annonces gratuites visibles des visiteurs');
+set local role authenticated;
+select pg_temp.connecter('d1d10000-0000-0000-0000-000000000001');
+
 -- Archiver une annonce libère une place
 update public.properties_keyli set archived_at = now() where title = 'Gratuite 2';
 select is((select statut from public.etat_publication_keyli()), 'gratuite_pilote', 'Archiver libère une place');
@@ -102,6 +110,12 @@ select throws_ok($q$ select pg_temp.publier('Après pilote') $q$, 'KY001', null,
 select is((select count(*)::integer from public.properties_keyli
             where owner_id = 'd1d10000-0000-0000-0000-000000000001' and archived_at is null), 1,
           'Les annonces gratuites restent en ligne après le pilote');
+set local role anon;
+select set_config('request.jwt.claims', '{"role":"anon"}', true);
+select is((select count(*)::integer from public.properties_keyli where title = 'Gratuite 1'), 1,
+          'Annonce gratuite toujours visible des visiteurs après le pilote');
+select is((select count(*)::integer from public.properties_keyli where title = 'Gratuite 2'), 0,
+          'Annonce gratuite archivée : invisible');
 
 select * from finish();
 rollback;

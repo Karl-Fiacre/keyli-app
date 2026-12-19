@@ -53,11 +53,8 @@ const SECTIONS: SectionJuridique[] = [
     contenu: (
       <>
         <Question question="Combien coûte la publication ?">
-          Les propriétaires et les agences choisissent un forfait mensuel ; les prix sont sur la page{' '}
-          <Link to="/abonnement" className={lien}>
-            Abonnement
-          </Link>
-          .
+          Rien pendant le pilote : publier est gratuit jusqu’au 31 décembre 2027 inclus. Ensuite, les propriétaires et les
+          agences choisiront un forfait mensuel, dont le prix sera annoncé avant cette date.
         </Question>
         <Question question="J’ai plusieurs biens ou une agence : pouvez-vous m’aider ?">
           Oui. Faites une demande sur la page{' '}

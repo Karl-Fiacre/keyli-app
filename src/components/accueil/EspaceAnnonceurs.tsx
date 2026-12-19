@@ -55,7 +55,7 @@ export function EspaceAnnonceurs() {
                   asChild
                 >
                   {annonceur ? (
-                    <Link to="/abonnement">Voir les forfaits</Link>
+                    <Link to="/annonces">Voir mes annonces</Link>
                   ) : (
                     <Link to="/connexion">J’ai déjà un compte</Link>
                   )}

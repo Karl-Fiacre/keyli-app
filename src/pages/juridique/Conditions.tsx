@@ -46,7 +46,7 @@ const SECTIONS: SectionJuridique[] = [
       <ul>
         <li>
           Trois types de comptes : chercheur de logement (gratuit), propriétaire et agence (forfait payant pour
-          publier).
+          publier, offert pendant le pilote, jusqu’au 31 décembre 2027 inclus).
         </li>
         <li>Les informations fournies doivent être exactes et tenues à jour ; l’adresse email doit être confirmée.</li>
         <li>

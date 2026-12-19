@@ -10,6 +10,9 @@ set local search_path = "$user", public, extensions;
 
 select plan(16);
 
+-- Règles des forfaits : gratuité du pilote neutralisée pendant le test
+update public.pilote_gratuite_keyli set fin = debut;
+
 -- P et Q : propriétaires abonnés (Grande Agence pour ne pas buter sur le
 -- seuil) ; X : abonnement échu (annonces masquées)
 insert into auth.users (id, email, raw_user_meta_data) values

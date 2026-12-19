@@ -442,12 +442,7 @@ function EtatForfait({
         </Carte>
       )
     case 'plafond_pilote':
-      return (
-        <>
-          <Message>{MESSAGE_PLAFOND_PILOTE(etat.seuil_max ?? 0)}</Message>
-          {allerAuForfait}
-        </>
-      )
+      return <Message>{MESSAGE_PLAFOND_PILOTE(etat.seuil_max ?? 0)}</Message>
     case 'sans_abonnement':
       return (
         <>

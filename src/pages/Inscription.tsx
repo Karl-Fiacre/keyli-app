@@ -115,7 +115,7 @@ export default function Inscription() {
                 <CardTitle>{aVerifier ? 'Vérifiez votre numéro' : 'Créer un compte Keyli'}</CardTitle>
                 {!aVerifier && (
                   <CardDescription>
-                    Gratuit pour chercher un logement. Les propriétaires et agences choisissent ensuite un forfait.
+                    Gratuit pour chercher un logement et, pendant le pilote, pour publier vos annonces.
                   </CardDescription>
                 )}
               </CardHeader>
