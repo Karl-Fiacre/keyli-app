@@ -106,23 +106,17 @@
   }
 }
 
-/* Recherche : colonne des filtres teintée du turquoise du logo, transparente
-   à 80 % (demande du porteur, 2026-12-19). Les champs restent blancs et le
-   texte bleu nuit (contraste AA) ; bordures et survols suivent la teinte. */
+/* Recherche : colonne des filtres en turquoise plein du logo (choix du
+   porteur, 2026-12-19, après essai à 80 % de transparence). Champs blancs et
+   texte bleu nuit : le blanc sur turquoise n'atteint pas le contraste AA. */
 @layer components {
-  .filtres-verre {
-    --border: 174 40% 70%;
-    --input: 174 40% 66%;
+  .filtres-turquoise {
+    --border: 174 100% 24%;
+    --input: 174 100% 24%;
     --secondary: 174 50% 90%;
-    --muted-foreground: 215.4 25% 32%;
-    position: relative;
-    border: 1px solid hsl(var(--turquoise) / 0.35);
-    background:
-      radial-gradient(18rem 12rem at 100% 0%, hsl(var(--background) / 0.65), transparent 70%),
-      hsl(var(--turquoise) / 0.2);
-    box-shadow:
-      0 24px 48px -20px hsl(var(--turquoise) / 0.45),
-      inset 0 1px 0 hsl(var(--background) / 0.8);
+    border: 1px solid hsl(var(--turquoise));
+    background-color: hsl(var(--turquoise));
+    box-shadow: 0 24px 48px -20px hsl(var(--turquoise) / 0.7);
   }
 }
 

@@ -1530,7 +1530,7 @@ Branche `feature/equipe-admin`, non poussée.
   redéployée (version 14). Reste `npm run deploy:admin` (porteur), puis
   donner un premier accès terrain et personnel pour l'essayer. Page Journal
   ajoutée.
-- **Recherche** : colonne des filtres en turquoise transparent à 80 %.
+- **Recherche** : colonne des filtres en turquoise plein du logo.
 - **Réservations** : alignée sur les autres pages de l'espace connecté ;
   Réservations et Favoris dans la barre latérale de tous les rôles.
 - Contrôles : 54 suites SQL (seul échec : `admin_keyli` n° 33, donnée

@@ -38,7 +38,7 @@ const hotel = '3b69005e-47fe-42eb-8e28-5f5bd5813b61'
 const ECRANS = [
   ['01-accueil', '/'],
   ['02-recherche', '/recherche', annonces],
-  ['03-filtres', '/recherche', clic('Filtres') + ';' + montrer('.filtres-verre', 76), 'vertical'],
+  ['03-filtres', '/recherche', clic('Filtres') + ';' + montrer('.filtres-turquoise', 76), 'vertical'],
   ['04-sejours', '/recherche?sejour=1', annonces],
   ['05-carte', '/recherche', clic('Carte') + `;setTimeout(() => innerWidth < 1024 && ${montrer('main [role=group]', 76)}, 1500)`, null, 7000],
   ['06-villa', `/annonce/${villa}`],

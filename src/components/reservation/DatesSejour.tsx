@@ -20,8 +20,9 @@ export function DatesSejour({
   const [brouillon, setBrouillon] = useState<string | null>(arrivee ?? null)
 
   return (
-    <fieldset className="space-y-3 rounded-lg border p-3">
-      <legend className="px-1 text-sm font-medium">Dates du séjour</legend>
+    <fieldset className="space-y-3 rounded-lg border bg-background p-3">
+      <legend className="sr-only">Dates du séjour</legend>
+      <p aria-hidden className="text-sm font-medium">Dates du séjour</p>
       <button
         type="button"
         onClick={() => setOuvert((o) => !o)}

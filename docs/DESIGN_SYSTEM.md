@@ -133,10 +133,10 @@ sommes-nous (fond bleu nuit + `MotifToits`), nos garanties (5 cartes),
 l'en-tête (visible aussi des visiteurs) et le pied de page.
 
 ## Recherche — colonne des filtres (2026-12-19)
-Demande du porteur : classe `filtres-verre` (`src/index.css`), turquoise du
-logo transparent à 80 % (`--turquoise` / 0.2), reflet blanc en haut à droite,
-ombre turquoise. Champs blancs et texte bleu nuit (contraste AA) ; bordures et
-survols suivent la teinte par redéfinition locale des tokens.
+Choix du porteur : classe `filtres-turquoise` (`src/index.css`), turquoise
+plein du logo (une version transparente à 80 % a été essayée puis écartée).
+Champs, boutons et calendrier blancs, texte bleu nuit (jamais blanc sur
+turquoise : contraste insuffisant).
 
 ## Page d'accueil (2026-11-01) — historique, voir ci-dessus
 Refonte « référence nationale » : `src/pages/Accueil.tsx` compose des blocs

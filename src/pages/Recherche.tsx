@@ -55,10 +55,10 @@ export default function Recherche() {
       <div className="flex flex-col gap-8 lg:flex-row">
         {/* Filtres : colonne sur grand écran, panneau repliable sur mobile */}
         <aside className={cn('lg:block lg:w-80 lg:shrink-0', !panneauOuvert && 'hidden')}>
-          <div className="filtres-verre rounded-accueil p-5 lg:sticky lg:top-6">
+          <div className="filtres-turquoise rounded-accueil p-5 lg:sticky lg:top-6">
             <div className="mb-4 flex items-center justify-between">
               <h2 className="flex items-center gap-2.5 text-lg font-semibold">
-                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-turquoise text-primary">
+                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-turquoise">
                   <SlidersHorizontal className="h-4 w-4" aria-hidden />
                 </span>
                 Filtres

@@ -80,7 +80,7 @@ export function FiltresRecherche({ filtres: f, onChange }: { filtres: Filtres; o
                 }
                 className={cn(
                   'relative h-10 rounded-lg border text-sm font-medium transition-colors duration-150',
-                  actif ? 'border-primary text-primary-foreground' : 'bg-background/70 hover:bg-secondary',
+                  actif ? 'border-primary text-primary-foreground' : 'bg-background hover:bg-secondary',
                 )}
               >
                 {/* Fond de l'option active qui glisse (lot 2) */}
