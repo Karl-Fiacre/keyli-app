@@ -11,6 +11,7 @@ import {
   MessageSquareText,
   Rocket,
   TrendingUp,
+  Users,
 } from 'lucide-react'
 import { Alert } from '@/components/ui/alert'
 import { useEstAdmin, useIndicateurs } from '@/partage/hooks/useAdmin'
@@ -69,6 +70,7 @@ const TITRES: Record<string, string> = {
   '/admin/conversion': 'Conversion',
   '/admin/paiements': 'Paiements',
   '/admin/erreurs': 'Erreurs techniques',
+  '/admin/equipe': 'Équipe',
 }
 
 // Console une fois la double authentification validée : les compteurs de la
@@ -76,6 +78,7 @@ const TITRES: Record<string, string> = {
 function Console() {
   const { pathname } = useLocation()
   const i = useIndicateurs().data
+  const superAdmin = useProfil().data?.role_keyli === 'super_admin'
   const titre = TITRES[pathname.replace(/\/$/, '')] ?? 'Administration'
 
   const sections: SectionNav[] = [
@@ -112,6 +115,10 @@ function Console() {
         { vers: '/admin/support', libelle: 'Support', icone: LifeBuoy },
       ],
     },
+    // Fiches du personnel : réservées au super_admin (contrôlé par la base)
+    ...(superAdmin
+      ? [{ titre: 'Organisation', entrees: [{ vers: '/admin/equipe', libelle: 'Équipe', icone: Users }] }]
+      : []),
     {
       titre: 'Technique',
       entrees: [{ vers: '/admin/erreurs', libelle: 'Erreurs', icone: Bug }],

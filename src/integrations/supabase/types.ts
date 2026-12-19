@@ -986,6 +986,13 @@ isOneToOne: false
               "code": string,"comptes": number,"derniere": string,"message": string,"occurrences": number,"page": string
             }[]
                            },
+"equipe_keyli":
+{ Args: Record<PropertyKey, never>; Returns: { "categorie": string,"date_entree": string,"derniere_connexion": string,"double_auth": boolean,"email": string,"fonction": string,"id": string,"nom": string,"note": string,"prenom": string,"role_compte": Database["public"]["Enums"]["user_role_keyli"],"statut": string,"telephone": string,"user_id": string,"villes": (string)[] }[] },
+"super_admin_enregistrer_personnel_keyli":
+{ Args: { "p_categorie": string,"p_date_entree": string,"p_email": string,"p_fonction": string,"p_id": string,"p_nom": string,"p_note": string,"p_prenom": string,"p_telephone": string,"p_villes": (string)[] }; Returns: string },
+"super_admin_statut_personnel_keyli": { Args: { "p_id": string,"p_statut": string }; Returns: undefined },
+"super_admin_donner_acces_admin_keyli": { Args: { "p_id": string }; Returns: undefined },
+"super_admin_retirer_acces_admin_keyli": { Args: { "p_id": string }; Returns: undefined },
 "est_admin_keyli":
 { Args: Record<PropertyKey, never>; Returns: boolean
                            },

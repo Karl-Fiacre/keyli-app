@@ -268,3 +268,33 @@ export const schemaSupport = z.object({
     .max(2000, '2 000 caractères au plus.'),
 })
 export type DonneesSupport = z.infer<typeof schemaSupport>
+
+// Fiche du personnel (console, page Équipe). La base refait les contrôles.
+export const CATEGORIES_PERSONNEL = ['terrain', 'personnel', 'admin'] as const
+export type CategoriePersonnel = (typeof CATEGORIES_PERSONNEL)[number]
+
+export const schemaPersonnel = z
+  .object({
+    categorie: z.enum(CATEGORIES_PERSONNEL),
+    prenom: z.string().trim().min(1, 'Le prénom est requis.').max(80),
+    nom: z.string().trim().min(1, 'Le nom est requis.').max(80),
+    // Numéro étranger accepté : toute l'équipe n'est pas en Côte d'Ivoire
+    telephone: z
+      .string()
+      .trim()
+      .refine((v) => /^\+\d{8,15}$/.test(v.replace(/[\s.-]/g, '')), 'Format attendu : +225 suivi de 10 chiffres.'),
+    email: z.string().trim().max(254).pipe(z.union([z.literal(''), z.email('Adresse email invalide.')])),
+    fonction: z.string().trim().min(2, 'La fonction est requise.').max(120),
+    villes: z.array(z.string()),
+    dateEntree: z.string(),
+    note: z.string().trim().max(2000, '2000 caractères au maximum.'),
+  })
+  .superRefine((d, ctx) => {
+    if (d.categorie === 'admin' && !d.email) {
+      ctx.addIssue({ code: 'custom', path: ['email'], message: 'L’email est requis pour un admin.' })
+    }
+    if (d.categorie === 'terrain' && d.villes.length === 0) {
+      ctx.addIssue({ code: 'custom', path: ['villes'], message: 'Choisissez au moins une ville.' })
+    }
+  })
+export type DonneesPersonnel = z.infer<typeof schemaPersonnel>

@@ -15,7 +15,7 @@ conversation précédente, elle ne persiste pas.
   essayer sur le téléphone ; web terminé jusqu'au Sprint 11-12.
   Le détail par sprint est dans « Blocages / questions en attente » (entrées
   « Sprint N ») et dans `docs/MODULES/`.
-- **Dernière session de travail** : 2026-12-14 (appels audio Agora, branche `feature/appels-agora`)
+- **Dernière session de travail** : 2026-12-19 (équipe, gratuité 2027, photos, branche `feature/equipe-admin`)
 - **Dépôt Git** : dépôt privé
   https://github.com/Karl-Fiacre/keyli-app (`Karl-Fiacre/keyli` = ancien
   pilote, conservé comme référence, ne rien y pousser)
@@ -1521,3 +1521,29 @@ Décision du porteur : appels **audio** seulement par Agora, la messagerie
   Vérifié : empreinte du secret en ligne identique à celle de la clé, et
   clé lisible par la méthode de `_shared/push.ts`. Premier push iPhone réel
   encore à constater (prochain message, rappel ou appel).
+
+## Session du 2026-12-19 — équipe, gratuité jusqu'à fin 2027, corrections du site
+Branche `feature/equipe-admin` (partie de `feature/appels-agora`).
+- **Photos absentes du site** : les 8 annonces de démonstration (24 photos)
+  pointent vers images.pexels.com, refusé par la politique de sécurité
+  (`public/_headers`). Adresse ajoutée. À remplacer par de vraies annonces
+  avant la publicité : ces biens fictifs portent le badge « Vérifié ».
+- **Page Partenaires** : une personne connectée ne voit plus « Créez
+  directement votre compte » (publier, ou voir les biens, selon son rôle).
+- **Gratuité** jusqu'au 31 décembre 2027 inclus, plafond 500 (migration
+  `20261219130000`). Forfaits et paiement masqués pendant ce temps (web,
+  mobile). **Défaut corrigé** : une annonce publiée gratuitement était
+  invisible des visiteurs (la lecture publique exigeait un abonnement).
+- **Équipe** : page `/admin/equipe` du super_admin (migration
+  `20261219120000`, `docs/MODULES/admin.md`).
+- **Prospection** : 72 établissements dans
+  `prospection/Keyli_prospects_pilote.xlsx` (exclu de Git, données de
+  contact). Personne n'a été contacté.
+- **Types Supabase provisoires** pour les 5 fonctions de l'équipe : le
+  générateur local a échoué (machine saturée). Les régénérer depuis le
+  projet distant dès que les migrations y sont appliquées.
+- Tests : 99 unitaires ; base : tous verts sauf `admin_keyli` n° 33 (vieille
+  entrée de journal dans la base locale, sans lien). Disque C: presque
+  plein (3 Go) : Docker s'y bloque, faire de la place avant la suite.
+- À faire par le porteur : accord pour les deux migrations sur le projet
+  distant, puis `npm run deploy` et `npm run deploy:admin`.

@@ -1003,7 +1003,8 @@ Migration `20261120120000_pilote_national_keyli.sql`, tests
   (trigger `trg_properties_keyli_ville`, `ville_annonce_keyli`) ; saisie
   libre seulement sans quartier. Plus de « Abidjan » écrit en dur.
 - `pilote_gratuite_keyli` (une ligne : `debut`, `fin` exclue, `plafond`) :
-  1er décembre 2026 → 1er mars 2027, 30 annonces. Lecture publique,
+  1er décembre 2026 → 1er janvier 2028, 500 annonces (2026-12-19 ; avant :
+  1er mars 2027, 30 annonces). Lecture publique,
   aucune écriture client (RLS + droits).
 - `property_publications_keyli.gratuite_pilote` : mise en ligne gratuite,
   **jamais comptée dans un forfait** (`publications_periode_keyli`), même
@@ -1014,6 +1015,29 @@ Migration `20261120120000_pilote_national_keyli.sql`, tests
   atteint avec abonnement : règles du forfait. Registre de commerce d'une
   agence toujours exigé. Les tests de forfaits neutralisent la gratuité
   (`update pilote_gratuite_keyli set fin = debut`).
+
+## ⚠️ DÉCISIONS ACTÉES (2026-12-19) — équipe et gratuité jusqu'au 31/12/2027
+**Équipe** — migration `20261219120000_personnel_keyli.sql`, tests
+`personnel_keyli.test.sql` (24).
+- `personnel_keyli` : fiche d'une personne de l'équipe (prenom, nom,
+  telephone, email unique, categorie `terrain` | `personnel` | `admin`,
+  fonction, villes, statut `actif` | `pause` | `parti`, date_entree, note,
+  `user_id` du compte relié, `role_avant` rendu au retrait de l'accès).
+  Lecture super_admin seulement, aucune écriture directe.
+- `equipe_keyli()` : fiches + comptes admin sans fiche.
+- `super_admin_enregistrer_personnel_keyli`,
+  `super_admin_donner_acces_admin_keyli` (compte existant, email confirmé),
+  `super_admin_retirer_acces_admin_keyli`,
+  `super_admin_statut_personnel_keyli` (pause ou départ = accès retiré).
+  Toutes journalisées (`entity_type = 'personnel'`), sans coordonnées.
+
+**Gratuité** — migration `20261219130000_gratuite_pilote_2027_keyli.sql`.
+- Fin au 31 décembre 2027 inclus ; plafond porté de 30 à 500 (anti-abus).
+- **Correction** : la lecture publique exigeait un abonnement payé, donc
+  une annonce gratuite restait invisible des visiteurs.
+  `abonnement_en_cours_keyli` est vraie pour tous pendant la gratuité ;
+  `annonce_gratuite_en_ligne_keyli(property)` garde visibles ensuite les
+  annonces publiées gratuitement (option A).
 
 ## ⚠️ DÉCISIONS ACTÉES (2026-11-21) — accueil mobile par catégories
 Migration `20261123120000_terrains_categories_keyli.sql`. L'accueil des apps

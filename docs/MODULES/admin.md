@@ -90,6 +90,19 @@ Tables : `audit_logs_keyli`, `feedback_keyli`, `reports_keyli`,
 `marketing_templates_keyli`, `inscription_pilot_keyli`,
 `onboarding_checklists_keyli`.
 
+## Équipe (personnel_keyli) — 2026-12-19
+Page `/admin/equipe`, visible du **super_admin seul** (la base refuse les
+autres). Fiches en trois catégories : équipe de terrain (au moins une
+ville), personnel, admin (email obligatoire).
+- **Une fiche ne donne aucun droit.** Le terrain n'a pas accès à la console.
+- **Accès admin** : la personne crée son compte Keyli et confirme son email,
+  puis le super_admin touche « Donner l'accès admin ». Ensuite, ajouter son
+  email dans Cloudflare Access et lui faire activer la double
+  authentification.
+- **Départ ou pause** : l'accès admin est retiré dans la même transaction et
+  le compte reprend son ancien rôle. Retirer aussi l'email de Cloudflare.
+- Les admins nommés avant cette page apparaissent sans fiche, à compléter.
+
 ## Journal d'audit (audit_logs_keyli)
 - [x] Toute action admin sensible passe par une fonction SQL
       (`admin_reviser_document_keyli`, `admin_traiter_signalement_keyli`,
