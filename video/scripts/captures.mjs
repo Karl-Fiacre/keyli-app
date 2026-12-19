@@ -136,5 +136,9 @@ try {
 } finally {
   navigateur.kill()
   await pause(500)
-  rmSync(profil, { recursive: true, force: true, maxRetries: 5 })
+  try {
+    rmSync(profil, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 })
+  } catch {
+    // Dossier temporaire encore tenu par le navigateur : sans conséquence
+  }
 }
