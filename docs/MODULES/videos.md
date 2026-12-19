@@ -47,6 +47,19 @@ npm run render:all    # rendu dans video/out/
   est visible, pas de préchargement, pas de lecture automatique si
   l'utilisateur limite les animations).
 
+## Captures du site (2026-12-19)
+25 images JPEG dans `video/public/captures/` (non versionnées, à refaire avec
+le script) : `vertical/` 1080 × 1920 et `horizontal/` 1920 × 1080. Visiteur
+non connecté, position simulée à Cocody. Dans Remotion :
+`staticFile('captures/vertical/01-accueil.jpg')`.
+```bash
+npm run build && npx vite preview --host 127.0.0.1 --port 5173
+node video/scripts/captures.mjs http://localhost:5173 "" vertical
+node video/scripts/captures.mjs http://localhost:5173 "" horizontal
+```
+Les biens affichés sont les annonces d'exemple : le dire dans la publicité
+(« images d'illustration »).
+
 ## Remplacer la voix
 Les voix Windows sont synthétiques. Pour une voix professionnelle
 (comédien ou service payant), déposer un fichier par phrase sous le même
