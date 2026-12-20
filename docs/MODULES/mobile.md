@@ -545,6 +545,13 @@ de `react-native-agora` 4.6.4 incompatible avec React Native 0.88 précompilé
 (`"RCTBridge.h"` → `<React/RCTBridge.h>`). À retirer quand Agora publiera une
 version corrigée.
 
+### Android : pas de partage d'écran (2026-12-20)
+`plugins/sansPartageEcranAndroid.js` exclut le module `full-screen-sharing`
+d'Agora : il ajoutait `FOREGROUND_SERVICE_MEDIA_PROJECTION`, qui a bloqué la
+version 15 (1.2.0) sur Google Play. Ne jamais déclarer un usage de partage
+d'écran. `scripts/verifier-autorisations-android.sh` contrôle le manifeste
+final, sur GitHub et dans Codemagic avant la compilation.
+
 ## Annonce des mises à jour (2026-12-19, version 1.2.0)
 - À l'ouverture (puis au retour dans l'application, toutes les 6 h au plus) :
   fenêtre « Mise à jour disponible » si une version plus récente est publiée ;

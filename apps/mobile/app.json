@@ -80,7 +80,8 @@
       ],
       "./plugins/ecranPortraitFacultatif",
       "./plugins/sansReductionCodeAndroid",
-      "./plugins/importAgoraIos"
+      "./plugins/importAgoraIos",
+      "./plugins/sansPartageEcranAndroid"
     ],
     "experiments": {
       "tsconfigPaths": false

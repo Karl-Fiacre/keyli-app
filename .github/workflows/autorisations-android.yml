@@ -1,0 +1,36 @@
+# Autorisations Android réellement demandées par l'application, contrôlées
+# quand une dépendance ou un réglage natif change (apps/mobile).
+name: Autorisations Android
+
+on:
+  push:
+    branches: ['feature/**']
+    paths:
+      - apps/mobile/app.json
+      - apps/mobile/package-lock.json
+      - apps/mobile/plugins/**
+      - apps/mobile/scripts/verifier-autorisations-android.sh
+      - .github/workflows/autorisations-android.yml
+
+jobs:
+  manifeste:
+    name: Manifeste Android final
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: apps/mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/mobile/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - run: npm ci
+      - run: npx expo prebuild --platform android --no-install
+      - run: bash scripts/verifier-autorisations-android.sh

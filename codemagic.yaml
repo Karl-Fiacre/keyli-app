@@ -159,6 +159,8 @@ workflows:
           DERNIER=$(google-play get-latest-build-number --package-name "$PACKAGE_NAME" 2>/dev/null || echo 0)
           VERSION_CODE=$(( DERNIER > BUILD_NUMBER ? DERNIER + 1 : BUILD_NUMBER ))
           node scripts/signature-android.js "$VERSION_CODE"
+      - name: Contrôler les autorisations
+        script: bash scripts/verifier-autorisations-android.sh
       - name: Compiler l'AAB
         script: cd android && ./gradlew bundleRelease
     artifacts:
