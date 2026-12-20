@@ -1535,15 +1535,18 @@ Décision du porteur : appels **audio** seulement par Agora, la messagerie
   lui-même la 1.2.0 sur l'App Store.
 - Tout est sur `main` (`cf01254`).
 - **Acceptée et disponible pour les testeurs le 2026-12-20 à 16 h 43** ;
-  `public/version-android.json` passé à `1.2.0` (à publier par
-  `npm run deploy`).
+  `public/version-android.json` passé à `1.2.0`, en ligne (vérifié).
 - **« Sécurité des données »** : envoyée à Google le 2026-12-20. Ajouts :
   enregistrements audio (son des appels : éphémère, facultatif), journaux
   de plantage (SDK Google Maps), diagnostics (qualité des appels Agora,
   version du système jointe aux avis), inscription par SMS et par
   Google/Apple. Chiffrement « Oui » : Agora chiffre le transport d'office.
-- À faire : déclaration Google Play « Autorisations d'accéder à la
-  position » AVANT le 2027-01-28 (sinon mises à jour bloquées) ; un vrai
+- **Déclaration « Autorisations d'accéder à la position »** envoyée le
+  2026-12-20 (échéance de Google : 2027-01-28) : recherche à proximité et
+  ajout de lieu par l'utilisateur. En cas de refus, l'usage « Autour de
+  moi » est le plus exposé. Au passage à l'API 37, le bouton de
+  localisation Android devient obligatoire pour ces lectures ponctuelles.
+- À faire : suivre la réponse de Google sur ces deux fiches ; un vrai
   appel sur Android ; au prochain iOS, compléter le texte de demande de
   position (`app.json`), qui ne cite que la publication d'une annonce.
 
