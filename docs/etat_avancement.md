@@ -15,7 +15,7 @@ conversation précédente, elle ne persiste pas.
   essayer sur le téléphone ; web terminé jusqu'au Sprint 11-12.
   Le détail par sprint est dans « Blocages / questions en attente » (entrées
   « Sprint N ») et dans `docs/MODULES/`.
-- **Dernière session de travail** : 2026-12-20 (mobile 1.2.0 envoyée à Google Play, branche `feature/equipe-admin`)
+- **Dernière session de travail** : 2026-12-20 (mobile 1.2.0 sur Google Play (test fermé), branche `feature/equipe-admin`)
 - **Dépôt Git** : dépôt privé
   https://github.com/Karl-Fiacre/keyli-app (`Karl-Fiacre/keyli` = ancien
   pilote, conservé comme référence, ne rien y pousser)
@@ -1522,11 +1522,11 @@ Décision du porteur : appels **audio** seulement par Agora, la messagerie
   clé lisible par la méthode de `_shared/push.ts`. Premier push iPhone réel
   encore à constater (prochain message, rappel ou appel).
 
-## Session du 2026-12-20 — mobile 1.2.0 envoyée à Google Play
+## Session du 2026-12-20 — mobile 1.2.0 sur Google Play (test fermé)
 
 - **Android 1.2.0 (code 16)** envoyée à l'examen de Google dans le test
   fermé Alpha, à 100 % des testeurs (elle remplace la 12). Publication
-  gérée désactivée : elle arrive toute seule une fois acceptée.
+  gérée désactivée.
 - La compilation 15 avait été refusée (services de premier plan) : le
   module de partage d'écran d'Agora est retiré (`docs/MODULES/mobile.md`).
 - Trois avertissements acceptés : 17 appareils de moins, taille de 41,6 à
@@ -1534,10 +1534,17 @@ Décision du porteur : appels **audio** seulement par Agora, la messagerie
 - **iOS** : correctif de compilation d'Agora livré ; le porteur publie
   lui-même la 1.2.0 sur l'App Store.
 - Tout est sur `main` (`cf01254`).
-- À faire : « Sécurité des données » de Google Play (son des appels,
-  numéro de téléphone) ; essai d'un vrai appel sur Android ; passer
-  `public/version-android.json` à `1.2.0` seulement quand la version est
-  disponible, puis `npm run deploy`.
+- **Acceptée et disponible pour les testeurs le 2026-12-20 à 16 h 43** ;
+  `public/version-android.json` passé à `1.2.0` (à publier par
+  `npm run deploy`).
+- **« Sécurité des données »** : brouillon enregistré, PAS envoyé. Ajouts :
+  enregistrements audio (son des appels : éphémère, facultatif), journaux
+  de plantage (SDK Google Maps), diagnostics (qualité des appels Agora,
+  version du système jointe aux avis), inscription par SMS et par
+  Google/Apple. Chiffrement « Oui » : Agora chiffre le transport d'office.
+- À faire : accord du porteur pour envoyer cette fiche ; essai d'un vrai
+  appel sur Android ; au prochain iOS, compléter le texte de demande de
+  position (`app.json`), qui ne cite que la publication d'une annonce.
 
 ## Session du 2026-12-19 (suite) — accès à la console, filtres, captures
 Branche `feature/equipe-admin`, non poussée.
