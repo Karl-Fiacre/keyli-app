@@ -59,7 +59,7 @@
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "Keyli utilise votre position pour placer votre bien sur la carte quand vous publiez une annonce."
+          "locationWhenInUsePermission": "Keyli utilise votre position pour chercher les logements autour de vous, vous indiquer la distance jusqu'à un logement et placer votre bien sur la carte quand vous publiez une annonce."
         }
       ],
       "expo-web-browser",

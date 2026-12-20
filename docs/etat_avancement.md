@@ -1546,9 +1546,11 @@ Décision du porteur : appels **audio** seulement par Agora, la messagerie
   ajout de lieu par l'utilisateur. En cas de refus, l'usage « Autour de
   moi » est le plus exposé. Au passage à l'API 37, le bouton de
   localisation Android devient obligatoire pour ces lectures ponctuelles.
+- **Demande de position sur iPhone** : le texte cite maintenant les trois
+  usages (autour de moi, distance, publication). Pris en compte à la
+  prochaine compilation `ios-testflight`.
 - À faire : suivre la réponse de Google sur ces deux fiches ; un vrai
-  appel sur Android ; au prochain iOS, compléter le texte de demande de
-  position (`app.json`), qui ne cite que la publication d'une annonce.
+  appel sur Android ; App Store 1.2.0 (porteur).
 
 ## Session du 2026-12-19 (suite) — accès à la console, filtres, captures
 Branche `feature/equipe-admin`, non poussée.
