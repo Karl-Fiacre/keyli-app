@@ -28,6 +28,7 @@ import Bienvenue from '@mobile/screens/Bienvenue'
 import Favoris from '@mobile/screens/Favoris'
 import Alertes from '@mobile/screens/Alertes'
 import PublierAnnonce from '@mobile/screens/PublierAnnonce'
+import MesAnnonces from '@mobile/screens/MesAnnonces'
 import Connexion from '@mobile/screens/Connexion'
 import Inscription from '@mobile/screens/Inscription'
 import MotDePasseOublie from '@mobile/screens/MotDePasseOublie'
@@ -155,6 +156,7 @@ export function Racine() {
               <Pile.Screen name="Favoris" component={Favoris} options={{ title: 'Mes favoris' }} />
               <Pile.Screen name="Alertes" component={Alertes} options={{ title: 'Mes alertes' }} />
               <Pile.Screen name="PublierAnnonce" component={PublierAnnonce} options={{ title: 'Nouvelle annonce' }} />
+              <Pile.Screen name="MesAnnonces" component={MesAnnonces} options={{ title: 'Mes annonces' }} />
               <Pile.Screen name="Verification" component={Verification} options={{ title: 'Vérification' }} />
               <Pile.Screen name="Abonnement" component={Abonnement} options={{ title: 'Abonnement' }} />
               <Pile.Screen name="Retours" component={Retours} options={{ title: 'Donner mon avis' }} />

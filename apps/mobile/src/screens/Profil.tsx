@@ -71,6 +71,11 @@ export default function Profil({ navigation }: Props) {
         <>
           <Bouton libelle="Publier une annonce" onPress={() => navigation.navigate('PublierAnnonce')} />
           <Bouton
+            libelle="Mes annonces et disponibilités"
+            variante="secondaire"
+            onPress={() => navigation.navigate('MesAnnonces')}
+          />
+          <Bouton
             libelle={p.verified ? 'Vérification du compte ✓' : 'Faire vérifier mon compte'}
             variante="secondaire"
             onPress={() => navigation.navigate('Verification')}

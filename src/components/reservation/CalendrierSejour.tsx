@@ -25,12 +25,14 @@ interface Props {
   // les nuits complètes de la bonne fenêtre
   onMoisChange?: (premierMois: string) => void
   deuxMois?: boolean
+  // Consignes affichées (nuits fermées par l'hôte)
+  libelles?: { arrivee: string; depart: string }
 }
 
 // Calendrier de séjour : 1er clic = arrivée, 2e clic = départ. Les jours
 // passés et les nuits complètes sont grisés ; un séjour ne peut pas
 // enjamber une nuit complète. Navigation au clavier par les boutons natifs.
-export function CalendrierSejour({ arrivee, depart, onChange, completes, onMoisChange, deuxMois = true }: Props) {
+export function CalendrierSejour({ arrivee, depart, onChange, completes, onMoisChange, deuxMois = true, libelles }: Props) {
   const aujourdhui = aujourdhuiIso()
   const [mois, setMois] = useState(() => premierDuMois(arrivee ?? aujourdhui))
   const [survol, setSurvol] = useState<string | null>(null)
@@ -67,7 +69,11 @@ export function CalendrierSejour({ arrivee, depart, onChange, completes, onMoisC
           <ChevronLeft className="h-4 w-4" aria-hidden />
         </Button>
         <p className="text-sm text-muted-foreground" aria-live="polite">
-          {!arrivee ? 'Choisissez la date d’arrivée' : !depart ? 'Choisissez la date de départ' : 'Dates choisies'}
+          {!arrivee
+            ? (libelles?.arrivee ?? 'Choisissez la date d’arrivée')
+            : !depart
+              ? (libelles?.depart ?? 'Choisissez la date de départ')
+              : 'Dates choisies'}
         </p>
         <Button type="button" variant="ghost" size="sm" aria-label="Mois suivant" onClick={() => changerMois(1)}>
           <ChevronRight className="h-4 w-4" aria-hidden />

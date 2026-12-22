@@ -66,6 +66,8 @@ atteint son volume cible (500 biens).
 | Recherche par rayon (« Autour de moi », 2026-11-14) | `rechercher_annonces_keyli(p_lat, p_lng, p_rayon_km)` → `annonces_autour_keyli` : `ST_DWithin` sur `geolocation` (présélection, + 700 m) puis filtre et distance sur la position approximative | `idx_properties_geolocation` (GiST) — créé |
 | Accueil mobile par catégories (2026-11-21) | `rechercher_annonces_keyli(p_types => {hotel,auberge})` (« Hôtels & auberges »), `p_type => terrain, p_statut => a_vendre` (« Terrains »), et les autres cartes sur `p_statut`/`p_type`/`p_sejour` | idem Recherche (`p.type = any(p_types)` sur les mêmes lignes filtrées) |
 | Recherche par dates | `rechercher_annonces_keyli(p_arrivee, p_depart, p_voyageurs)` — disponibilité via `occupation_sejour_keyli` (voit toutes les réservations acceptées, renvoie des nombres ; 2026-11-08) | `idx_properties_sejour`, `idx_reservations_occupation`, `idx_types_chambres_property` |
+| Disponibilité | `changer_disponibilite_keyli(p_property, p_disponibilite, p_accepte_depassement)` ; recherche, similaires, suggestions et alertes filtrent `disponibilite = 'disponible'` et `chambres_ouvertes_keyli` | clé primaire |
+| Dates prises | `fermetures_sejour_keyli` où `property_id`, `date_fin > aujourd'hui`, tri début | `idx_fermetures_sejour` |
 | Mes séjours | `reservations_keyli` où `voyageur_id = moi`, tri arrivée | `idx_reservations_voyageur` |
 | Demandes reçues | `reservations_keyli` où `owner_id = moi` | `idx_reservations_hote` |
 Écritures atomiques : `demander_reservation_keyli` (réservation + message +

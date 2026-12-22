@@ -235,6 +235,31 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"fermetures_sejour_keyli": {
+                  Row: {
+                    "chambre_id": string | null,"created_at": string,"date_debut": string,"date_fin": string,"id": string,"nb_chambres": number,"property_id": string
+                  }
+                  Insert: {
+                    "chambre_id"?: string | null,"created_at"?: string,"date_debut": string,"date_fin": string,"id"?: string,"nb_chambres"?: number,"property_id": string
+                  }
+                  Update: {
+                    "chambre_id"?: string | null,"created_at"?: string,"date_debut"?: string,"date_fin"?: string,"id"?: string,"nb_chambres"?: number,"property_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "fermetures_sejour_keyli_chambre_id_fkey"
+      columns: ["chambre_id"]
+isOneToOne: false
+      referencedRelation: "types_chambres_keyli"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "fermetures_sejour_keyli_property_id_fkey"
+      columns: ["property_id"]
+isOneToOne: false
+      referencedRelation: "properties_keyli"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"inscription_pilot_keyli": {
                   Row: {
                     "budget": number | null,"city": string | null,"commune": string | null,"created_at": string | null,"email": string,"first_name": string | null,"id": string,"last_name": string | null,"message": string | null,"nb_biens": number | null,"nom_agence": string | null,"note_admin": string | null,"phone": string | null,"priority_level": Database["public"]['Enums']["priority_level_keyli"] | null,"profil": string | null,"property_type": Database["public"]['Enums']["property_type_keyli"] | null,"source": string | null,"status": Database["public"]['Enums']["inscription_status_keyli"] | null,"updated_at": string | null
@@ -422,13 +447,13 @@ isOneToOne: false
                   ]
                 },"properties_keyli": {
                   Row: {
-                    "accepte_depassement": boolean,"agent_id": string | null,"archived_at": string | null,"area_m2": number | null,"bathrooms": number | null,"city": string,"contacts_count": number | null,"created_at": string | null,"description": string | null,"furnished": boolean | null,"geolocation": unknown,"id": string,"is_verified": boolean | null,"main_image_url": string | null,"nuits_min": number,"owner_id": string,"price": number,"quartier_id": string | null,"rooms": number | null,"sejour_court": boolean,"status": Database["public"]['Enums']["property_status_keyli"],"title": string,"type": Database["public"]['Enums']["property_type_keyli"],"updated_at": string | null,"video_url": string | null,"views_count": number | null,"voyageurs_max": number | null
+                    "accepte_depassement": boolean,"agent_id": string | null,"archived_at": string | null,"area_m2": number | null,"bathrooms": number | null,"city": string,"contacts_count": number | null,"created_at": string | null,"description": string | null,"disponibilite": Database["public"]['Enums']["disponibilite_bien_keyli"],"disponibilite_depuis": string | null,"furnished": boolean | null,"geolocation": unknown,"id": string,"is_verified": boolean | null,"main_image_url": string | null,"nuits_min": number,"owner_id": string,"price": number,"quartier_id": string | null,"rooms": number | null,"sejour_court": boolean,"status": Database["public"]['Enums']["property_status_keyli"],"title": string,"type": Database["public"]['Enums']["property_type_keyli"],"updated_at": string | null,"video_url": string | null,"views_count": number | null,"voyageurs_max": number | null
                   }
                   Insert: {
-                    "accepte_depassement"?: boolean,"agent_id"?: string | null,"archived_at"?: string | null,"area_m2"?: number | null,"bathrooms"?: number | null,"city": string,"contacts_count"?: number | null,"created_at"?: string | null,"description"?: string | null,"furnished"?: boolean | null,"geolocation": unknown,"id"?: string,"is_verified"?: boolean | null,"main_image_url"?: string | null,"nuits_min"?: number,"owner_id": string,"price": number,"quartier_id"?: string | null,"rooms"?: number | null,"sejour_court"?: boolean,"status": Database["public"]['Enums']["property_status_keyli"],"title": string,"type": Database["public"]['Enums']["property_type_keyli"],"updated_at"?: string | null,"video_url"?: string | null,"views_count"?: number | null,"voyageurs_max"?: number | null
+                    "accepte_depassement"?: boolean,"agent_id"?: string | null,"archived_at"?: string | null,"area_m2"?: number | null,"bathrooms"?: number | null,"city": string,"contacts_count"?: number | null,"created_at"?: string | null,"description"?: string | null,"disponibilite"?: Database["public"]['Enums']["disponibilite_bien_keyli"],"disponibilite_depuis"?: string | null,"furnished"?: boolean | null,"geolocation": unknown,"id"?: string,"is_verified"?: boolean | null,"main_image_url"?: string | null,"nuits_min"?: number,"owner_id": string,"price": number,"quartier_id"?: string | null,"rooms"?: number | null,"sejour_court"?: boolean,"status": Database["public"]['Enums']["property_status_keyli"],"title": string,"type": Database["public"]['Enums']["property_type_keyli"],"updated_at"?: string | null,"video_url"?: string | null,"views_count"?: number | null,"voyageurs_max"?: number | null
                   }
                   Update: {
-                    "accepte_depassement"?: boolean,"agent_id"?: string | null,"archived_at"?: string | null,"area_m2"?: number | null,"bathrooms"?: number | null,"city"?: string,"contacts_count"?: number | null,"created_at"?: string | null,"description"?: string | null,"furnished"?: boolean | null,"geolocation"?: unknown,"id"?: string,"is_verified"?: boolean | null,"main_image_url"?: string | null,"nuits_min"?: number,"owner_id"?: string,"price"?: number,"quartier_id"?: string | null,"rooms"?: number | null,"sejour_court"?: boolean,"status"?: Database["public"]['Enums']["property_status_keyli"],"title"?: string,"type"?: Database["public"]['Enums']["property_type_keyli"],"updated_at"?: string | null,"video_url"?: string | null,"views_count"?: number | null,"voyageurs_max"?: number | null
+                    "accepte_depassement"?: boolean,"agent_id"?: string | null,"archived_at"?: string | null,"area_m2"?: number | null,"bathrooms"?: number | null,"city"?: string,"contacts_count"?: number | null,"created_at"?: string | null,"description"?: string | null,"disponibilite"?: Database["public"]['Enums']["disponibilite_bien_keyli"],"disponibilite_depuis"?: string | null,"furnished"?: boolean | null,"geolocation"?: unknown,"id"?: string,"is_verified"?: boolean | null,"main_image_url"?: string | null,"nuits_min"?: number,"owner_id"?: string,"price"?: number,"quartier_id"?: string | null,"rooms"?: number | null,"sejour_court"?: boolean,"status"?: Database["public"]['Enums']["property_status_keyli"],"title"?: string,"type"?: Database["public"]['Enums']["property_type_keyli"],"updated_at"?: string | null,"video_url"?: string | null,"views_count"?: number | null,"voyageurs_max"?: number | null
                   }
                   Relationships: [
                     {
@@ -932,6 +957,12 @@ isOneToOne: false
               "commune": string,"compte_cree": boolean,"created_at": string,"email": string,"id": string,"message": string,"nb_biens": number,"nom": string,"nom_agence": string,"note_admin": string,"prenom": string,"priorite": Database["public"]['Enums']["priority_level_keyli"],"profil": string,"statut": Database["public"]['Enums']["inscription_status_keyli"],"telephone": string
             }[]
                            },
+"chambres_ouvertes_keyli":
+{ Args: { "p_property": string,"p_type": Database["public"]['Enums']["property_type_keyli"] }; Returns: boolean
+                           },
+"changer_disponibilite_keyli":
+{ Args: { "p_accepte_depassement"?: boolean,"p_disponibilite": Database["public"]['Enums']["disponibilite_bien_keyli"],"p_property": string }; Returns: undefined
+                           },
 "cloturer_cycles_keyli":
 { Args: Record<PropertyKey, never>; Returns: number
                            },
@@ -1309,7 +1340,7 @@ isOneToOne: false
                            }
           }
           Enums: {
-            "document_status_keyli": "pending"|"approved"|"rejected","document_type_keyli": "acd"|"registre"|"extrait_naissance"|"cert_residence","inscription_status_keyli": "en_attente"|"contacte"|"converti"|"rejete","interaction_type_keyli": "view"|"click_contact"|"click_phone"|"click_whatsapp"|"click_favorite"|"click_gallery"|"click_map"|"search_neighborhood","lead_stage_keyli": "nouveau"|"visite_planifiee"|"negociation"|"conclu","priority_level_keyli": "haute"|"moyenne"|"basse","property_status_keyli": "a_louer"|"a_vendre","property_type_keyli": "maison"|"duplex"|"villa"|"appartement"|"studio"|"residence_meublee"|"auberge"|"hotel"|"bureau"|"magasin"|"terrain","report_status_keyli": "pending"|"reviewed"|"resolved","reservation_status_keyli": "demandee"|"acceptee"|"refusee"|"annulee","subscription_status_keyli": "active"|"expired"|"canceled","transaction_status_keyli": "pending"|"completed"|"failed","user_role_keyli": "user"|"owner"|"agency"|"admin"|"super_admin","visit_status_keyli": "planifiee"|"effectuee"|"annulee"
+            "disponibilite_bien_keyli": "disponible"|"indisponible"|"vendu","document_status_keyli": "pending"|"approved"|"rejected","document_type_keyli": "acd"|"registre"|"extrait_naissance"|"cert_residence","inscription_status_keyli": "en_attente"|"contacte"|"converti"|"rejete","interaction_type_keyli": "view"|"click_contact"|"click_phone"|"click_whatsapp"|"click_favorite"|"click_gallery"|"click_map"|"search_neighborhood","lead_stage_keyli": "nouveau"|"visite_planifiee"|"negociation"|"conclu","priority_level_keyli": "haute"|"moyenne"|"basse","property_status_keyli": "a_louer"|"a_vendre","property_type_keyli": "maison"|"duplex"|"villa"|"appartement"|"studio"|"residence_meublee"|"auberge"|"hotel"|"bureau"|"magasin"|"terrain","report_status_keyli": "pending"|"reviewed"|"resolved","reservation_status_keyli": "demandee"|"acceptee"|"refusee"|"annulee","subscription_status_keyli": "active"|"expired"|"canceled","transaction_status_keyli": "pending"|"completed"|"failed","user_role_keyli": "user"|"owner"|"agency"|"admin"|"super_admin","visit_status_keyli": "planifiee"|"effectuee"|"annulee"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -1425,7 +1456,7 @@ export type CompositeTypes<
 export const Constants = {
   "public": {
           Enums: {
-            "document_status_keyli": ["pending", "approved", "rejected"],"document_type_keyli": ["acd", "registre", "extrait_naissance", "cert_residence"],"inscription_status_keyli": ["en_attente", "contacte", "converti", "rejete"],"interaction_type_keyli": ["view", "click_contact", "click_phone", "click_whatsapp", "click_favorite", "click_gallery", "click_map", "search_neighborhood"],"lead_stage_keyli": ["nouveau", "visite_planifiee", "negociation", "conclu"],"priority_level_keyli": ["haute", "moyenne", "basse"],"property_status_keyli": ["a_louer", "a_vendre"],"property_type_keyli": ["maison", "duplex", "villa", "appartement", "studio", "residence_meublee", "auberge", "hotel", "bureau", "magasin", "terrain"],"report_status_keyli": ["pending", "reviewed", "resolved"],"reservation_status_keyli": ["demandee", "acceptee", "refusee", "annulee"],"subscription_status_keyli": ["active", "expired", "canceled"],"transaction_status_keyli": ["pending", "completed", "failed"],"user_role_keyli": ["user", "owner", "agency", "admin", "super_admin"],"visit_status_keyli": ["planifiee", "effectuee", "annulee"]
+            "disponibilite_bien_keyli": ["disponible", "indisponible", "vendu"],"document_status_keyli": ["pending", "approved", "rejected"],"document_type_keyli": ["acd", "registre", "extrait_naissance", "cert_residence"],"inscription_status_keyli": ["en_attente", "contacte", "converti", "rejete"],"interaction_type_keyli": ["view", "click_contact", "click_phone", "click_whatsapp", "click_favorite", "click_gallery", "click_map", "search_neighborhood"],"lead_stage_keyli": ["nouveau", "visite_planifiee", "negociation", "conclu"],"priority_level_keyli": ["haute", "moyenne", "basse"],"property_status_keyli": ["a_louer", "a_vendre"],"property_type_keyli": ["maison", "duplex", "villa", "appartement", "studio", "residence_meublee", "auberge", "hotel", "bureau", "magasin", "terrain"],"report_status_keyli": ["pending", "reviewed", "resolved"],"reservation_status_keyli": ["demandee", "acceptee", "refusee", "annulee"],"subscription_status_keyli": ["active", "expired", "canceled"],"transaction_status_keyli": ["pending", "completed", "failed"],"user_role_keyli": ["user", "owner", "agency", "admin", "super_admin"],"visit_status_keyli": ["planifiee", "effectuee", "annulee"]
           }
         }
 } as const

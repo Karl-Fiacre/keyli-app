@@ -78,7 +78,7 @@ function Liste({ sens, navigation }: { sens: Sens; navigation: Props['navigation
         <Texte attenue>
           {sens === 'voyageur'
             ? 'Hôtels, auberges, résidences meublées : choisissez vos dates dans la recherche (« Séjour court ») et réservez en quelques gestes.'
-            : 'Les demandes de vos séjours courts arriveront ici. Pour un hôtel, ajoutez vos chambres sur le site, dans « Mes annonces ».'}
+            : 'Les demandes de vos séjours courts arriveront ici. Indiquez vos dates déjà prises dans « Mes annonces ». Pour un hôtel, ajoutez vos chambres sur le site, dans « Mes annonces ».'}
         </Texte>
         {sens === 'voyageur' ? (
           <Bouton

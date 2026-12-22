@@ -43,7 +43,7 @@ export function GestionChambres({ propertyId }: { propertyId: string }) {
           >
             <div className="min-w-0">
               <p className="font-semibold">
-                {c.nom} {!c.actif && <span className="text-xs font-normal text-muted-foreground">(désactivée)</span>}
+                {c.nom} {!c.actif && <span className="text-xs font-normal text-muted-foreground">(indisponible)</span>}
               </p>
               <p className="flex items-center gap-3 text-sm text-muted-foreground">
                 <span>{formatXof(Number(c.prix_nuit))} / nuit</span>
@@ -82,7 +82,7 @@ export function GestionChambres({ propertyId }: { propertyId: string }) {
                 disabled={activer.isPending}
                 onClick={() => activer.mutate({ id: c.id, actif: !c.actif })}
               >
-                {c.actif ? 'Désactiver' : 'Réactiver'}
+                {c.actif ? 'Rendre indisponible' : 'Remettre disponible'}
               </Button>
             </div>
           </li>

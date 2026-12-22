@@ -89,7 +89,7 @@ export function CarteAnnonce({
               </div>
             )}
             <span className="absolute left-3 top-3 rounded-pill bg-background/90 px-3 py-1 text-xs font-semibold">
-              {a.sejour_court ? 'Séjour court' : a.statut === 'a_louer' ? 'À louer' : 'À vendre'}
+              {a.indisponible ? 'Indisponible' : a.sejour_court ? 'Séjour court' : a.statut === 'a_louer' ? 'À louer' : 'À vendre'}
             </span>
           </div>
           <div className="space-y-1.5 p-4">

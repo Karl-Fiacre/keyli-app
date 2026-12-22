@@ -61,7 +61,7 @@ export function useMesFavoris() {
       const { data, error } = await supabase
         .from('favorites_keyli')
         .select(
-          'property_id, created_at, properties_keyli(id, title, type, status, price, city, rooms, main_image_url, is_verified, quartiers_keyli(nom, communes_keyli(nom)))',
+          'property_id, created_at, properties_keyli(id, title, type, status, price, city, rooms, main_image_url, is_verified, disponibilite, quartiers_keyli(nom, communes_keyli(nom)))',
         )
         .order('created_at', { ascending: false })
       if (error) throw error
@@ -83,6 +83,7 @@ export function useMesFavoris() {
                 pieces: p.rooms,
                 image: p.main_image_url,
                 verifiee: !!p.is_verified,
+                indisponible: p.disponibilite === 'indisponible',
               }
             : null,
         }

@@ -65,6 +65,7 @@ select set_eq(
        ('annonce_gratuite_en_ligne_keyli'), -- règle de lecture publique des annonces
        ('positions_annonces_keyli'),    -- carte publique (positions arrondies)
        ('annonces_autour_keyli'),       -- recherche par rayon (identifiants et distances seulement)
+       ('chambres_ouvertes_keyli'),     -- catalogue : hôtel avec au moins une chambre ouverte (oui / non)
        ('devis_sejour_keyli'),          -- prix d'un séjour sur la fiche
        ('occupation_sejour_keyli'),     -- disponibilités sur la fiche
        ('candidater_pilote_keyli'),     -- candidature au pilote (débit limité)

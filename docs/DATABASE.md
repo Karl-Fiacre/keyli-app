@@ -1492,3 +1492,23 @@ nom du canal Agora), `statut` (`sonne`, `en_cours`, `termine`, `refuse`,
 - Compte supprimé : ses appels sont effacés (`on_compte_supprime_appels_keyli`).
 - Le son n'est jamais stocké : la table ne garde que la trace.
 Tests : `supabase/tests/appels_keyli.test.sql` (18).
+
+## Disponibilité des biens (2026-12-22)
+Migration `20261222120000_disponibilite_biens_keyli.sql`, détail
+`docs/MODULES/disponibilite.md`.
+- Enum **`disponibilite_bien_keyli`** (`disponible`, `indisponible`, `vendu`).
+- **`properties_keyli`** : `disponibilite` (NOT NULL, défaut `disponible`),
+  `disponibilite_depuis TIMESTAMPTZ`. CHECK `properties_keyli_vendu` : vendu
+  ⇒ `a_vendre` et `archived_at` renseigné. Lecture accordée (droits par
+  colonne), aucune écriture directe.
+- **`fermetures_sejour_keyli`** (nouvelle) : id, property_id (cascade),
+  chambre_id (cascade, NULL = logement entier), date_debut (première nuit
+  fermée), date_fin (jour de réouverture), nb_chambres (1-500), created_at.
+  RLS : l'hôte lit, ajoute, supprime ; personne d'autre. Contrôles par
+  `controler_fermeture_sejour_keyli`. Index `idx_fermetures_sejour`.
+- Fonctions nouvelles : `changer_disponibilite_keyli`,
+  `chambres_ouvertes_keyli`. Reprises : `occupation_sejour_keyli` (+ nuits
+  fermées), `devis_sejour_keyli`, `rechercher_annonces_keyli`,
+  `annonces_similaires_keyli`, `recommandations_keyli`, `mes_alertes_keyli`
+  (biens au catalogue seulement).
+Tests : `supabase/tests/disponibilite_biens_keyli.test.sql` (41).

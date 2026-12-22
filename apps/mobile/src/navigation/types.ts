@@ -25,6 +25,8 @@ export type ParamsRacine = {
   Alertes: undefined
   // Réservé aux propriétaires et aux agences (Sprint 15)
   PublierAnnonce: undefined
+  // Disponibilité des biens et nuits prises (2026-12-22)
+  MesAnnonces: undefined
   // Documents de vérification du compte et ACD des biens (Sprint 16)
   Verification: undefined
   // Forfait et échéance, lecture seule : paiement sur le site (2026-11-20)

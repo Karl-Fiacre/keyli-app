@@ -81,7 +81,8 @@ export default function FicheAnnonce({ route, navigation }: NativeStackScreenPro
   const estProprietaire = session?.user.id === a.owner_id
   const hotelier = a.type === 'hotel' || a.type === 'auberge'
   // Même condition que le web : séjour court à louer, annonce en ligne
-  const reservable = a.sejour_court && a.status === 'a_louer' && !a.archived_at
+  const reservable =
+    a.sejour_court && a.status === 'a_louer' && !a.archived_at && a.disponibilite === 'disponible'
   const lieu = [a.quartiers_keyli?.nom, a.quartiers_keyli?.communes_keyli?.nom ?? a.city].filter(Boolean).join(', ')
   const caracteristiques = [
     LIBELLES_TYPE[a.type],
@@ -147,6 +148,13 @@ export default function FicheAnnonce({ route, navigation }: NativeStackScreenPro
           </View>
         </View>
         <Titre>{a.title}</Titre>
+        {a.disponibilite !== 'disponible' ? (
+          <Text style={styles.indisponible}>
+            {a.disponibilite === 'vendu'
+              ? 'Ce bien est vendu : les chercheurs ne voient plus cette annonce.'
+              : "Ce bien est indisponible pour le moment. Il reviendra dans les recherches dès qu'il sera de nouveau libre."}
+          </Text>
+        ) : null}
         <Texte attenue>{lieu}</Texte>
         {!estProprietaire && !a.archived_at ? <DistanceAnnonce key={a.id} propertyId={a.id} /> : null}
         <Text style={styles.prix}>
@@ -294,6 +302,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     ...ombreCarte,
   },
+  // En attente : orange, jamais rouge (docs/DESIGN_SYSTEM.md)
+  indisponible: { fontSize: 15, lineHeight: 22, fontWeight: '600', color: couleurs.attenteTexte },
   annonceur: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: espaces.xs },
   // Les annonces similaires défilent jusqu'au bord de l'écran
   similaires: { marginHorizontal: -espaces.xl },

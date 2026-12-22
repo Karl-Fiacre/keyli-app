@@ -59,6 +59,7 @@ export function CarteAnnonce({
           <Text style={styles.titre} numberOfLines={compacte ? 1 : 2}>
             {annonce.titre}
           </Text>
+          {annonce.indisponible ? <Text style={styles.indisponible}>Indisponible pour le moment</Text> : null}
           {distance ? (
             <View style={styles.distance}>
               <Ionicons name="navigate-outline" size={13} color={couleurs.turquoise} />
@@ -116,6 +117,7 @@ const styles = StyleSheet.create({
   texteVerifiee: { fontSize: 12, fontWeight: '700', color: couleurs.succesTexte },
   titre: { fontSize: 17, fontWeight: '600', color: couleurs.texte },
   attenue: { fontSize: 14, color: couleurs.attenue },
+  indisponible: { fontSize: 13, fontWeight: '700', color: couleurs.attenteTexte },
   prix: { fontSize: 17, fontWeight: '700', color: couleurs.primaire, marginTop: espaces.xs },
   favori: { position: 'absolute', top: espaces.s, right: espaces.s },
   distance: { flexDirection: 'row', alignItems: 'center', gap: 4 },

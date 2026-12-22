@@ -58,9 +58,8 @@ forme volontairement limitée :
 
 ## Limites connues / suite
 - Pas de paiement en ligne ni d'acompte (décision du porteur).
-- Pas de blocage manuel de dates par l'hôte (réservations prises hors
-  Keyli) : il refuse les demandes concernées. À ajouter si le besoin se
-  confirme (table de blocages comptée dans `occupation_sejour_keyli`).
+- ~~Pas de blocage manuel de dates par l'hôte~~ : fait le 2026-12-22, voir
+  `disponibilite.md`.
 - Prix identique toutes les nuits (pas de tarif week-end / saison).
 - Pas d'expiration automatique des demandes sans réponse (pg_cron possible).
 - Mobile : la carte de réservation est sous la description ; une barre

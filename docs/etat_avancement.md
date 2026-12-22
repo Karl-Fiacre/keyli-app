@@ -15,7 +15,7 @@ conversation précédente, elle ne persiste pas.
   essayer sur le téléphone ; web terminé jusqu'au Sprint 11-12.
   Le détail par sprint est dans « Blocages / questions en attente » (entrées
   « Sprint N ») et dans `docs/MODULES/`.
-- **Dernière session de travail** : 2026-12-20 (mobile 1.2.0 sur Google Play (test fermé), branche `feature/equipe-admin`)
+- **Dernière session de travail** : 2026-12-22 (disponibilité des biens, branche `feature/equipe-admin`)
 - **Dépôt Git** : dépôt privé
   https://github.com/Karl-Fiacre/keyli-app (`Karl-Fiacre/keyli` = ancien
   pilote, conservé comme référence, ne rien y pousser)
@@ -1521,6 +1521,21 @@ Décision du porteur : appels **audio** seulement par Agora, la messagerie
   Vérifié : empreinte du secret en ligne identique à celle de la clé, et
   clé lisible par la méthode de `_shared/push.ts`. Premier push iPhone réel
   encore à constater (prochain message, rappel ou appel).
+
+## Session du 2026-12-22 — disponibilité des biens
+Demande du porteur. Détail : `docs/MODULES/disponibilite.md`.
+- **Tout bien** : l'annonceur le rend indisponible (hors catalogue) puis de
+  nouveau disponible ; il compte toujours dans le forfait.
+- **Vendu** (biens à vendre) : invisible des chercheurs, fiche comprise ;
+  une vente annulée compte comme une nouvelle annonce.
+- **Séjours** : nuits déjà prises hors de Keyli (logement entier ou nombre de
+  chambres d'un type) ; hôtel sans chambre ouverte = hors catalogue.
+- Web (`Mes annonces`) et mobile (nouvel écran `MesAnnonces`, depuis le
+  profil). Le mobile n'aura cet écran qu'à la prochaine version : ni la 1.2.0
+  Android ni la version envoyée à Apple ne le contiennent.
+- Migration `20261222120000_disponibilite_biens_keyli.sql` : appliquée en
+  local ; **distant à appliquer AVANT `npm run deploy`** (le site lit la
+  nouvelle colonne).
 
 ## Session du 2026-12-20 — mobile 1.2.0 sur Google Play (test fermé)
 

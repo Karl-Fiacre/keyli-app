@@ -441,8 +441,9 @@ Périmètre :
       complète, départ au-delà de la première nuit complète) déplacée dans
       `src/partage/lib/sejour.ts`, testée, utilisée par le web et le mobile.
 
-Hors périmètre (reste sur le site) : gestion des types de chambres d'un
-hôtel (`GestionChambres`), paiement en ligne des séjours.
+Hors périmètre (reste sur le site) : ajout et modification des types de
+chambres d'un hôtel (`GestionChambres` ; leur disponibilité et les dates
+prises se gèrent sur mobile depuis le 2026-12-22, `disponibilite.md`), paiement en ligne des séjours.
 
 Ensuite : textes de la fiche Google Play (« Réserver un séjour »),
 nouvelles compilations iOS et Android.

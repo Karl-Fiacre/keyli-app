@@ -70,7 +70,8 @@ export default function FicheAnnonce() {
   const { annonce: a, annonceur } = fiche.data
   const estProprietaire = session?.user.id === a.owner_id
   const hotelier = a.type === 'hotel' || a.type === 'auberge'
-  const reservable = a.sejour_court && a.status === 'a_louer' && !a.archived_at
+  const auCatalogue = !a.archived_at && a.disponibilite === 'disponible'
+  const reservable = a.sejour_court && a.status === 'a_louer' && auCatalogue
   const quartier = a.quartiers_keyli
   const lieu = [quartier?.nom, quartier?.communes_keyli?.nom, a.city].filter(Boolean).join(', ')
   const avantages = a.property_avantages_keyli
@@ -89,7 +90,7 @@ export default function FicheAnnonce() {
   ].filter((c): c is { icone: typeof Home; texte: string } => !!c)
 
   // Bandeau de contact toujours visible sur mobile (Sprint 8)
-  const bandeauContact = !estProprietaire && !a.archived_at
+  const bandeauContact = !estProprietaire && auCatalogue
 
   return (
     <>
@@ -105,7 +106,16 @@ export default function FicheAnnonce() {
         </Link>
 
         {a.archived_at && (
-          <Alert className="mb-5">Cette annonce est archivée : elle n'apparaît plus dans les recherches.</Alert>
+          <Alert className="mb-5">
+            {a.disponibilite === 'vendu'
+              ? 'Ce bien est vendu : les chercheurs ne voient plus cette annonce.'
+              : "Cette annonce est archivée : elle n'apparaît plus dans les recherches."}
+          </Alert>
+        )}
+        {!a.archived_at && a.disponibilite === 'indisponible' && (
+          <Alert className="mb-5">
+            Ce bien est indisponible pour le moment. Il reviendra dans les recherches dès qu'il sera de nouveau libre.
+          </Alert>
         )}
 
         <div className="grid gap-8 lg:grid-cols-[1fr_22rem]">

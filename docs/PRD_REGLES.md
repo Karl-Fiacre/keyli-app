@@ -59,6 +59,10 @@ résumé, pas la source primaire.
 - [x] Compte agence (registre de commerce vérifié) ne peut PAS s'inscrire au
       forfait Propriétaire, même à faible volume — trigger
       `validate_subscription_keyli`, testé
+- [x] Disponibilité (demande du porteur du 2026-12-22) : un bien
+      « indisponible » sort du catalogue mais compte toujours dans le
+      forfait ; un bien « vendu » est invisible des chercheurs, fiche
+      comprise. Détail : `docs/MODULES/disponibilite.md`
 - [x] Annonce archivée puis republiée = compte comme nouvelle annonce du
       mois (anti-contournement du seuil) — journal des mises en ligne, testé
 - [x] Dépassement de seuil facturé au même cycle que l'abonnement, pas en

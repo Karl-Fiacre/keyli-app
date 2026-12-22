@@ -157,7 +157,7 @@ export function useMesAnnonces() {
       const { data, error } = await supabase
         .from('properties_keyli')
         .select(
-          'id, title, type, status, price, sejour_court, city, archived_at, is_verified, created_at, agent_id, main_image_url, quartiers_keyli(nom)',
+          'id, title, type, status, price, sejour_court, city, archived_at, disponibilite, is_verified, created_at, agent_id, main_image_url, quartiers_keyli(nom)',
         )
         .eq('owner_id', userId as string)
         .order('created_at', { ascending: false })

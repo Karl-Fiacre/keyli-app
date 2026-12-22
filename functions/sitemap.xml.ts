@@ -8,7 +8,7 @@ export async function onRequestGet(contexte: Contexte): Promise<Response> {
   const origine = new URL(contexte.request.url).origin
   const annonces =
     (await lirePublic<Array<{ id: string; updated_at: string | null; created_at: string }>>(
-      'properties_keyli?archived_at=is.null&select=id,updated_at,created_at&order=created_at.desc&limit=5000',
+      'properties_keyli?archived_at=is.null&disponibilite=eq.disponible&select=id,updated_at,created_at&order=created_at.desc&limit=5000',
     )) ?? []
 
   const url = (chemin: string, maj?: string | null) =>

@@ -15,6 +15,8 @@ export interface ResumeAnnonce {
   image: string | null
   verifiee: boolean
   sejour_court?: boolean
+  // Retirée du catalogue pour le moment (favoris)
+  indisponible?: boolean
   // Recherche par rayon : distance arrondie au demi-kilomètre, calculée par
   // la base sur la position approximative
   distance_km?: number | null

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { BedDouble, Home, Images, Plus } from 'lucide-react'
+import { BedDouble, CalendarDays, Home, Images, Plus } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Alert } from '@/components/ui/alert'
 import { Card, CardContent } from '@/components/ui/card'
@@ -12,10 +12,13 @@ import { useAttribuerAgentAnnonce, useMesAgents } from '@/partage/hooks/useAgenc
 import { dernierDocument, useMesDocuments } from '@/partage/hooks/useVerification'
 import { EmplacementDocument } from '@/components/verification/EmplacementDocument'
 import { GestionPhotos } from '@/components/annonce/GestionPhotos'
+import { ActionsDisponibilite } from '@/components/annonce/ActionsDisponibilite'
+import { FermeturesSejour } from '@/components/reservation/FermeturesSejour'
 import { GestionChambres } from '@/components/reservation/GestionChambres'
 import { urlPhoto } from '@/lib/cloudinary'
 import { messageErreur } from '@/partage/lib/erreurs'
 import { LIBELLES_TYPE } from '@/partage/lib/validation'
+import { etatAnnonce, LIBELLES_ETAT } from '@/partage/lib/disponibilite'
 import { formatXof } from '@/partage/lib/format'
 import { TexteCinema } from '@/components/animation/TexteCinema'
 import { SqueletteLignes } from '@/components/animation/Squelettes'
@@ -39,6 +42,7 @@ export default function MesAnnonces() {
   // Annonce dont le panneau Photos est ouvert
   const [photosOuvertes, setPhotosOuvertes] = useState<string | null>(null)
   const [chambresOuvertes, setChambresOuvertes] = useState<string | null>(null)
+  const [datesOuvertes, setDatesOuvertes] = useState<string | null>(null)
 
   return (
     <section>
@@ -104,39 +108,57 @@ export default function MesAnnonces() {
                     {a.is_verified && <VerifiedBadge />}
                     <span
                       className={
-                        a.archived_at || masquees
-                          ? 'rounded-pill bg-muted px-3 py-1 text-xs font-semibold text-muted-foreground'
-                          : 'rounded-pill bg-success/15 px-3 py-1 text-xs font-semibold text-success-texte'
+                        etatAnnonce(a, masquees) === 'en_ligne'
+                          ? 'rounded-pill bg-success/15 px-3 py-1 text-xs font-semibold text-success-texte'
+                          : 'rounded-pill bg-muted px-3 py-1 text-xs font-semibold text-muted-foreground'
                       }
                     >
-                      {a.archived_at ? 'Archivée' : masquees ? 'Masquée' : 'En ligne'}
+                      {LIBELLES_ETAT[etatAnnonce(a, masquees)]}
                     </span>
                   </div>
+                  {(!a.archived_at || a.disponibilite === 'vendu') && (
+                    <div className="w-full border-t pt-3">
+                      <ActionsDisponibilite annonce={a} />
+                    </div>
+                  )}
                   {!a.archived_at && (
                     <div className="w-full border-t pt-3">
-                      <Button
-                        type="button"
-                        variant="outline"
-                        size="sm"
-                        aria-expanded={photosOuvertes === a.id}
-                        onClick={() => setPhotosOuvertes((id) => (id === a.id ? null : a.id))}
-                      >
-                        <Images className="mr-2 h-4 w-4" aria-hidden />
-                        {photosOuvertes === a.id ? 'Fermer les photos' : 'Photos'}
-                      </Button>
-                      {a.sejour_court && (a.type === 'hotel' || a.type === 'auberge') && (
+                      <div className="flex flex-wrap gap-2">
                         <Button
                           type="button"
                           variant="outline"
                           size="sm"
-                          className="ml-2"
-                          aria-expanded={chambresOuvertes === a.id}
-                          onClick={() => setChambresOuvertes((id) => (id === a.id ? null : a.id))}
+                          aria-expanded={photosOuvertes === a.id}
+                          onClick={() => setPhotosOuvertes((id) => (id === a.id ? null : a.id))}
                         >
-                          <BedDouble className="mr-2 h-4 w-4" aria-hidden />
-                          {chambresOuvertes === a.id ? 'Fermer les chambres' : 'Chambres'}
+                          <Images className="mr-2 h-4 w-4" aria-hidden />
+                          {photosOuvertes === a.id ? 'Fermer les photos' : 'Photos'}
                         </Button>
-                      )}
+                        {a.sejour_court && (a.type === 'hotel' || a.type === 'auberge') && (
+                          <Button
+                            type="button"
+                            variant="outline"
+                            size="sm"
+                            aria-expanded={chambresOuvertes === a.id}
+                            onClick={() => setChambresOuvertes((id) => (id === a.id ? null : a.id))}
+                          >
+                            <BedDouble className="mr-2 h-4 w-4" aria-hidden />
+                            {chambresOuvertes === a.id ? 'Fermer les chambres' : 'Chambres'}
+                          </Button>
+                        )}
+                        {a.sejour_court && (
+                          <Button
+                            type="button"
+                            variant="outline"
+                            size="sm"
+                            aria-expanded={datesOuvertes === a.id}
+                            onClick={() => setDatesOuvertes((id) => (id === a.id ? null : a.id))}
+                          >
+                            <CalendarDays className="mr-2 h-4 w-4" aria-hidden />
+                            {datesOuvertes === a.id ? 'Masquer les dates' : 'Dates prises'}
+                          </Button>
+                        )}
+                      </div>
                       {photosOuvertes === a.id && (
                         <div className="mt-3">
                           <GestionPhotos propertyId={a.id} />
@@ -145,6 +167,11 @@ export default function MesAnnonces() {
                       {chambresOuvertes === a.id && (
                         <div className="mt-3">
                           <GestionChambres propertyId={a.id} />
+                        </div>
+                      )}
+                      {datesOuvertes === a.id && (
+                        <div className="mt-3">
+                          <FermeturesSejour propertyId={a.id} hotelier={a.type === 'hotel' || a.type === 'auberge'} />
                         </div>
                       )}
                     </div>

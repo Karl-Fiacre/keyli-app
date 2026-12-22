@@ -113,7 +113,7 @@ async function chargerFiche(id: string) {
     .from('properties_keyli')
     // Chaîne unique : le client Supabase en déduit le type du résultat
     .select(
-      'id, owner_id, title, type, status, price, sejour_court, nuits_min, voyageurs_max, description, city, area_m2, rooms, bathrooms, furnished, main_image_url, is_verified, archived_at, created_at, quartiers_keyli(nom, communes_keyli(nom)), property_avantages_keyli(avantages_keyli(id, libelle, categorie, ordre)), property_media_keyli(id, url, media_type, order_index)',
+      'id, owner_id, title, type, status, price, sejour_court, nuits_min, voyageurs_max, description, city, area_m2, rooms, bathrooms, furnished, main_image_url, is_verified, archived_at, disponibilite, created_at, quartiers_keyli(nom, communes_keyli(nom)), property_avantages_keyli(avantages_keyli(id, libelle, categorie, ordre)), property_media_keyli(id, url, media_type, order_index)',
     )
     .eq('id', id)
     .maybeSingle()

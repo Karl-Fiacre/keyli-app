@@ -27,6 +27,7 @@ export function CalendrierSejour({
   onChange,
   completes,
   onMoisChange,
+  libelles,
 }: {
   arrivee: string | null
   depart: string | null
@@ -35,6 +36,8 @@ export function CalendrierSejour({
   completes?: Set<string>
   // Mois affiché (AAAA-MM-01), pour charger les nuits complètes de ce mois
   onMoisChange?: (mois: string) => void
+  // Consignes affichées (nuits fermées par l'hôte)
+  libelles?: { arrivee: string; depart: string }
 }) {
   const aujourdhui = aujourdhuiIso()
   const [mois, setMoisAffiche] = useState(() => premierDuMois(arrivee ?? aujourdhui))
@@ -71,7 +74,11 @@ export function CalendrierSejour({
         </Pressable>
       </View>
       <Text style={styles.aide} accessibilityLiveRegion="polite">
-        {!arrivee ? "Choisissez la date d'arrivée" : !depart ? 'Choisissez la date de départ' : 'Dates choisies'}
+        {!arrivee
+          ? (libelles?.arrivee ?? "Choisissez la date d'arrivée")
+          : !depart
+            ? (libelles?.depart ?? 'Choisissez la date de départ')
+            : 'Dates choisies'}
       </Text>
 
       <View style={styles.grille}>

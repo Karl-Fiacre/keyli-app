@@ -137,6 +137,8 @@ Keyli ne cherche pas à être la plateforme avec le plus d'annonces, mais celle 
 
     **Amendement du 2026-11-01 (décision du porteur)** : une première forme entre dans la v1 — *demande* de réservation par dates pour les séjours courts (hôtels, auberges par types de chambres, logements marqués « séjour court »), acceptée ou refusée par l'hôte, **sans paiement en ligne**. Le paiement en ligne des séjours reste hors v1. Détail : `docs/MODULES/reservations.md`.
 
+    **Amendement du 2026-12-22 (demande du porteur)** : l'annonceur indique la disponibilité de ses biens, chambres et dates ; un bien indisponible sort du catalogue, un bien vendu est invisible des chercheurs. Détail : `docs/MODULES/disponibilite.md`.
+
 ### 5.3 Spécificités par plateforme
 
   ———————————————- ———————-- ————————————
