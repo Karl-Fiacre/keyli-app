@@ -1534,8 +1534,8 @@ Demande du porteur. Détail : `docs/MODULES/disponibilite.md`.
   profil). Le mobile n'aura cet écran qu'à la prochaine version : ni la 1.2.0
   Android ni la version envoyée à Apple ne le contiennent.
 - Migration `20261222120000_disponibilite_biens_keyli.sql` : appliquée en
-  local ; **distant à appliquer AVANT `npm run deploy`** (le site lit la
-  nouvelle colonne).
+  local et sur le projet distant (accord du porteur, 2026-12-23). À faire par
+  le porteur : `npm run deploy`, puis essayer l'écran mobile sur téléphone.
 
 ## Session du 2026-12-20 — mobile 1.2.0 sur Google Play (test fermé)
 
