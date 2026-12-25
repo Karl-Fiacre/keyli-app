@@ -9,6 +9,9 @@ const RENDUS = {
   PubHomme: { sortie: 'keyli-pub-voix-homme-16x9.mp4', crf: 20 },
   PubFemmeVertical: { sortie: 'keyli-pub-voix-femme-9x16.mp4', crf: 20 },
   PubHommeVertical: { sortie: 'keyli-pub-voix-homme-9x16.mp4', crf: 20 },
+  // Grande publicité (53 s) : qualité maximale
+  GrandePub: { sortie: 'keyli-grande-pub-16x9.mp4', crf: 16 },
+  GrandePubVerticale: { sortie: 'keyli-grande-pub-9x16.mp4', crf: 16 },
   // Vidéo du site : 720p, sans piste son, compressée pour les connexions mobiles
   Accueil: { sortie: 'keyli-accueil.mp4', crf: 28, echelle: 2 / 3, muet: true },
 }
@@ -28,8 +31,10 @@ for (const id of ids) {
     muted: r.muet ?? false,
     concurrency: 2, // machine à 8 Go de mémoire
     imageFormat: 'jpeg',
-    jpegQuality: 92,
+    jpegQuality: 97,
     pixelFormat: 'yuv420p',
+    colorSpace: 'bt709',
+    audioBitrate: '256k',
     outputLocation: path.join('out', r.sortie),
     onProgress: ({ progress }) => {
       if (Math.round(progress * 100) % 25 === 0) process.stdout.write(`\r${id} ${Math.round(progress * 100)} %`)

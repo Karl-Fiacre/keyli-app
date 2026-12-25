@@ -47,6 +47,35 @@ npm run render:all    # rendu dans video/out/
   est visible, pas de préchargement, pas de lecture automatique si
   l'utilisateur limite les animations).
 
+## Grande publicité (2026-12-25)
+Demande du porteur du 2026-12-24 : les innovations de Keyli pour la Côte
+d'Ivoire, transitions de niveau After Effects, captures impeccables. 53 s,
+versions 16:9 et 9:16, musique calculée, sans voix off (les voix Windows
+sonnent trop synthétiques pour ce format).
+
+| Fichier (`video/`) | Rôle |
+|---|---|
+| `src/grande-pub/reperes.json` | Coupes et frappes, partagées par l'image et la musique (120 à la minute : un temps = 15 images) |
+| `src/grande-pub/Transitions.tsx` | Passages maison : secousse, trou de serrure, fouet, plongée, volets, cube, fuite de lumière |
+| `src/grande-pub/elements.tsx` | Ordinateur, téléphone, morceaux de capture, titres numérotés |
+| `src/grande-pub/scenes.tsx`, `GrandePub.tsx` | Dix scènes et montage |
+| `scripts/captures-hd.mjs` | Captures du site en ligne : 3840 × 2400 et 1560 × 3376 |
+| `scripts/musique-grande-pub.py` | Bande-son calculée (aucun droit d'auteur) |
+
+```bash
+node video/scripts/captures-hd.mjs          # captures (un mot en 2e argument filtre)
+python video/scripts/musique-grande-pub.py
+cd video && node scripts/rendre.mjs GrandePub GrandePubVerticale
+```
+Changer une coupe : modifier `reperes.json`, puis refaire la musique **et**
+le rendu. Règles tenues : le badge est présenté comme le contrôle de
+l'annonceur, jamais comme une garantie sur le bien ; attribution Google
+lisible sur la carte ; l'annonce réelle d'un particulier est masquée ; la
+conversation et l'appel sont recréés (la messagerie demande un compte) ;
+mention d'illustration à la fin. Pas d'adresse de site tant que le nom de
+domaine n'est pas branché, ni d'Android tant que l'application n'est pas
+publique.
+
 ## Captures du site (2026-12-19)
 25 images JPEG dans `video/public/captures/` (non versionnées, à refaire avec
 le script) : `vertical/` 1080 × 1920 et `horizontal/` 1920 × 1080. Visiteur

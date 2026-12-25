@@ -93,7 +93,7 @@ try {
   // Bandeau de cookies déjà refusé ; position simulée à Cocody (Abidjan)
   await cdp('Page.enable')
   await cdp('Page.addScriptToEvaluateOnNewDocument', {
-    source: `localStorage.setItem('keyli.consentement-suivi', JSON.stringify({ choix: 'refuse', version: 1, le: new Date().toISOString() })); localStorage.removeItem('keyli_vue_catalogue')`,
+    source: `localStorage.setItem('keyli.consentement-suivi', JSON.stringify({ choix: 'refuse', version: 1, le: new Date().toISOString() })); localStorage.setItem('keyli.guide', '1'); localStorage.removeItem('keyli_vue_catalogue')`,
   })
   await cdp('Browser.grantPermissions', { origin: new URL(base).origin, permissions: ['geolocation'] })
   await cdp('Emulation.setGeolocationOverride', { latitude: 5.345, longitude: -4.01, accuracy: 20 })
