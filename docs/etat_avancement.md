@@ -1530,6 +1530,8 @@ Demande du porteur du 2026-12-24.
   ordinateur et téléphone. Détail : `docs/MODULES/guide-visite.md`.
 - **Grande publicité** de 53 s en 16:9 et 9:16 (`video/out/`, non versionnée).
   Détail : `docs/MODULES/videos.md`.
+- **Carte en panne** (clé refusée, service Google coupé) : le message « carte
+  indisponible » s'affiche ; avant, toute la page devenait blanche.
 - À faire par le porteur : `npm run deploy` (disponibilité + guide). Avant de
   diffuser la publicité : retirer les annonces d'exemple du site et, si
   possible, brancher le nom de domaine pour l'afficher à la fin.

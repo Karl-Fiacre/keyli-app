@@ -98,7 +98,11 @@ export function SelecteurPointGps({
   // Démontage : détache le repère
   useEffect(
     () => () => {
-      if (marqueur.current) marqueur.current.map = null
+      try {
+        if (marqueur.current) marqueur.current.map = null
+      } catch {
+        // Google Maps en défaut : le retrait du repère échoue aussi
+      }
       carte.current = null
     },
     [],

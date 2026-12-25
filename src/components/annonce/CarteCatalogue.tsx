@@ -10,6 +10,15 @@ import { cn } from '@/lib/utils'
 
 const ABIDJAN = { lat: 5.36, lng: -4.0083 }
 
+// Quand Google Maps est en défaut, retirer un repère lève aussi une erreur
+function detacher(reperes: google.maps.marker.AdvancedMarkerElement[]) {
+  try {
+    for (const r of reperes) r.map = null
+  } catch {
+    // La carte disparaît de toute façon avec ses repères
+  }
+}
+
 // Vue carte du catalogue : un repère de prix par annonce affichée, à sa
 // position APPROXIMATIVE (calculée par la base, décision du porteur du
 // 2026-11-04 — l'adresse exacte se donne par la messagerie). Un clic sur
@@ -87,7 +96,7 @@ export function CarteCatalogue({ annonces, sejour }: { annonces: ResumeAnnonce[]
     const c = carte
     const pos = positions.data
     if (!c || !pos) return
-    for (const r of reperes.current) r.map = null
+    detacher(reperes.current)
     const groupes = regrouperPoints(
       annonces.flatMap((a) => {
         const position = pos.get(a.id)
@@ -95,7 +104,7 @@ export function CarteCatalogue({ annonces, sejour }: { annonces: ResumeAnnonce[]
       }),
       zoom,
     )
-    reperes.current = groupes.map(({ position, elements }) => {
+    const poserRepere = ({ position, elements }: (typeof groupes)[number]) => {
       const [a] = elements
       const groupe = elements.length > 1
       const libelle = groupe ? `${elements.length} annonces` : formatPrixCourt(a.prix)
@@ -133,13 +142,21 @@ export function CarteCatalogue({ annonces, sejour }: { annonces: ResumeAnnonce[]
         c.fitBounds(limites, 16)
       })
       return repere
-    })
+    }
+    // Google refuse les repères si sa clé ou son service est en défaut :
+    // sans ce filet, l'erreur effacerait toute la page
+    try {
+      reperes.current = groupes.map(poserRepere)
+    } catch {
+      reperes.current = []
+      setIndisponible(true)
+    }
   }, [carte, positions.data, annonces, zoom])
 
   // Démontage : détache les repères
   useEffect(
     () => () => {
-      for (const r of reperes.current) r.map = null
+      detacher(reperes.current)
     },
     [],
   )
