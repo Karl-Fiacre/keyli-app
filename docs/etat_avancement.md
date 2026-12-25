@@ -15,7 +15,7 @@ conversation précédente, elle ne persiste pas.
   essayer sur le téléphone ; web terminé jusqu'au Sprint 11-12.
   Le détail par sprint est dans « Blocages / questions en attente » (entrées
   « Sprint N ») et dans `docs/MODULES/`.
-- **Dernière session de travail** : 2026-12-25 (guide de visite du site et grande publicité, branche `feature/equipe-admin`)
+- **Dernière session de travail** : 2026-12-25 (guide de visite du site, grande publicité et publicité « La recherche », branche `feature/equipe-admin`)
 - **Dépôt Git** : dépôt privé
   https://github.com/Karl-Fiacre/keyli-app (`Karl-Fiacre/keyli` = ancien
   pilote, conservé comme référence, ne rien y pousser)
@@ -1521,6 +1521,17 @@ Décision du porteur : appels **audio** seulement par Agora, la messagerie
   Vérifié : empreinte du secret en ligne identique à celle de la clé, et
   clé lisible par la méthode de `_shared/push.ts`. Premier push iPhone réel
   encore à constater (prochain message, rappel ou appel).
+
+## Session du 2026-12-25 — publicité « La recherche »
+Demande du porteur : une publicité sur le modèle de sa vidéo SGE PME.
+- 75 s, huit scènes, 16:9 et 9:16 (`video/out/keyli-recherche-*.mp4`, non
+  versionnées), musique calculée, sans voix. Scénario et texte à lire :
+  `docs/MODULES/videos.md`.
+- Rendu par morceaux (`video/scripts/rendre-morceaux.mjs`) : reprend après
+  une coupure, avec son propre dossier temporaire (celui de Windows avait
+  perdu des fichiers pendant un rendu).
+- À faire par le porteur : avis sur le texte, le rythme et la musique ;
+  fournir les voix (comédiens ou service payant).
 
 ## Session du 2026-12-25 — guide de visite et grande publicité
 Demande du porteur du 2026-12-24.

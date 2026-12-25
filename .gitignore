@@ -35,6 +35,7 @@ video/out
 # Musique régénérée par video/scripts/musique.py (8 Mo)
 video/public/musique.wav
 video/public/grande-pub.wav
+video/public/recherche.wav
 # Captures refaites par video/scripts/captures.mjs
 video/public/captures
 

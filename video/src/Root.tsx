@@ -3,6 +3,7 @@ import { Composition, Folder } from 'remotion'
 import { Pub, dureePub, FPS } from './Pub'
 import { Accueil, DUREE_ACCUEIL } from './Accueil'
 import { GrandePub } from './grande-pub/GrandePub'
+import { DUREE_RECHERCHE, Recherche } from './recherche/Recherche'
 import reperes from './grande-pub/reperes.json'
 
 // Trois vidéos Keyli : deux publicités (voix femme, voix homme), en 16:9
@@ -50,6 +51,10 @@ export const RemotionRoot: React.FC = () => (
     <Folder name="Grande-publicite">
       <Composition id="GrandePub" component={GrandePub} durationInFrames={reperes.duree} fps={reperes.fps} width={1920} height={1080} />
       <Composition id="GrandePubVerticale" component={GrandePub} durationInFrames={reperes.duree} fps={reperes.fps} width={1080} height={1920} />
+    </Folder>
+    <Folder name="Publicite-recherche">
+      <Composition id="Recherche" component={Recherche} durationInFrames={DUREE_RECHERCHE} fps={30} width={1920} height={1080} />
+      <Composition id="RechercheVerticale" component={Recherche} durationInFrames={DUREE_RECHERCHE} fps={30} width={1080} height={1920} />
     </Folder>
     <Composition id="Accueil" component={Accueil} durationInFrames={DUREE_ACCUEIL} fps={30} width={1920} height={1080} />
   </>

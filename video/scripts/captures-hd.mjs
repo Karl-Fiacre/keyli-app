@@ -35,6 +35,10 @@ const jour = (n) => `[...document.querySelectorAll('main button:not([disabled])'
 // Repère de la carte (éléments Google Maps, cliqués à leur centre)
 const repere = (texte) =>
   `{ const e = [...document.querySelectorAll('main *')].filter(e => e.textContent.trim() === ${JSON.stringify(texte)}).at(-1); e?.closest('gmp-advanced-marker')?.click(); e?.click() }`
+const masquer = `document.querySelectorAll('main li').forEach(e => { if (/Nguessan/i.test(e.textContent)) e.style.display = 'none' })`
+// Dernier bouton « Suivant » de la page : les autres sont ceux de la pagination
+const suivantGuide = `[...document.querySelectorAll('button')].filter(b => b.textContent.trim() === 'Suivant').at(-1)?.click()`
+const guide = (pas) => [clic('Guide du site'), clic('Je cherche'), ...Array(pas).fill(`${masquer}; ${suivantGuide}`)]
 const villa = '/annonce/b8d2d049-4b5d-4678-bdc3-32c6bc7ec72d'
 const hotel = '/annonce/3b69005e-47fe-42eb-8e28-5f5bd5813b61'
 
@@ -61,6 +65,10 @@ const ECRANS = [
   ['tel-distance', TELEPHONE, villa, [clic('À quelle distance'), texteVisible('/ km de vous|en ligne droite/', 420)], 5000],
   ['tel-hotel', TELEPHONE, hotel],
   ['tel-chambres', TELEPHONE, hotel, [suite, jour(15), jour(19), texteVisible('/^Type de chambre/', 90)]],
+  // Guide de visite, ouvert depuis le pied de page (vidéo « La recherche »)
+  ['guide-bureau-2', BUREAU, '/', guide(1), 3200],
+  ['guide-tel-1', TELEPHONE, '/', guide(0), 3200],
+  ['guide-tel-4', TELEPHONE, '/', guide(3), 3200],
 ].filter(([nom]) => nom.includes(filtre))
 
 const profil = mkdtempSync(join(tmpdir(), 'keyli-hd-'))
@@ -117,7 +125,7 @@ try {
     // La publicité ne montre que les annonces d'exemple, jamais un vrai bien
     // En-tête opaque : sinon le contenu défilé dessous y laisse une ombre
     await js(`document.head.insertAdjacentHTML('beforeend', '<style>header, header * { backdrop-filter: none !important } header { background: #fff !important }</style>')`)
-    await js(`document.querySelectorAll('main li').forEach(e => { if (/Nguessan/i.test(e.textContent)) e.style.display = 'none' })`)
+    await js(masquer)
     for (const action of actions) {
       await js(action)
       await pause(delai)

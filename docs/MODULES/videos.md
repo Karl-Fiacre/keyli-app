@@ -76,6 +76,44 @@ mention d'illustration à la fin. Pas d'adresse de site tant que le nom de
 domaine n'est pas branché, ni d'Android tant que l'application n'est pas
 publique.
 
+## Publicité « La recherche » (2026-12-25)
+Demande du porteur : une autre publicité sur le modèle de sa vidéo SGE PME
+(même récit en huit scènes, mêmes durées, mêmes passages), aux couleurs de
+Keyli. 75 s, 16:9 et 9:16, musique calculée, **sans voix pour l'instant** :
+la place des deux voix (homme grave, femme douce) est prévue.
+
+| Temps | À l'image | Texte à lire |
+|---|---|---|
+| 0 à 7 s | Carnet, reçus de visite et messages s'accumulent, puis sont aspirés dans le logo | « Des numéros dans un carnet. Des photos sur WhatsApp. Des visites pour rien. Et votre maison, elle est où ? » |
+| 7 à 14 s | Le logo s'ouvre sur l'accueil, puis la recherche | « Voici Keyli. Toute votre recherche, sur un seul écran. Pensée ici, en Côte d'Ivoire. » |
+| 14 à 25 s | Un point de la carte est touché ; la carte se retourne et devient l'annonce | « Un quartier vous plaît ? Touchez un prix sur la carte : photos, prix, distance, tout est là. » |
+| 25 à 35 s | Annonce sur téléphone, badge, contrôle des documents | « Et la confiance ? L'annonceur montre ses pièces, et l'équipe Keyli les contrôle. » |
+| 35 à 46 s | Chambre, dates et prix se réunissent en un total | « Un séjour, un hôtel ? La chambre, les dates, le prix : vous voyez le total avant de réserver. » |
+| 46 à 56 s | Un calendrier tourne jusqu'au 31 décembre 2027, puis la carte du pays | « Vous avez un bien ? Publier est gratuit jusqu'au 31 décembre 2027. D'Abidjan à Korhogo. » |
+| 56 à 66 s | Ordinateur puis téléphone, guide numéroté | « Au bureau comme au téléphone. Et un guide vous montre tout, pas à pas. » |
+| 66 à 75 s | Logo, signature Nguessan-IT SARL | « Keyli. Votre maison mérite la confiance. Cherchez et publiez, sur le web et sur iPhone. » |
+
+| Fichier (`video/`) | Rôle |
+|---|---|
+| `src/recherche/elements.tsx` | Fenêtre avec caméra, contour, curseur, téléphone, titres, passages |
+| `src/recherche/scenes.tsx`, `Recherche.tsx` | Huit scènes, coupes et montage |
+| `scripts/musique-recherche.py` | Bande-son de 75 s (aucun droit d'auteur) |
+| `scripts/rendre-morceaux.mjs` | Rendu par morceaux, reprend après une coupure |
+
+```bash
+node video/scripts/captures-hd.mjs "" guide      # captures du guide
+python video/scripts/musique-recherche.py
+cd video
+node scripts/rendre-morceaux.mjs Recherche keyli-recherche-16x9.mp4 recherche.wav
+node scripts/rendre-morceaux.mjs RechercheVerticale keyli-recherche-9x16.mp4 recherche.wav
+```
+Avec une voix : déposer une piste de 75 s calée sur le tableau dans
+`public/voix/`, puis ajouter `voix/nom.wav` à la fin de la commande (l'image
+n'est pas refaite). Mêmes règles que la grande publicité ; carnet, reçus et
+messages sont inventés, les annonces portent la mention « Annonces
+d'exemple ». Pour une version Android : changer la dernière phrase quand
+l'application sera publique.
+
 ## Captures du site (2026-12-19)
 25 images JPEG dans `video/public/captures/` (non versionnées, à refaire avec
 le script) : `vertical/` 1080 × 1920 et `horizontal/` 1920 × 1080. Visiteur
