@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { Mail } from 'lucide-react'
+import { Lightbulb, Mail } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { ouvrirGuide } from '@/lib/guideVisite'
 import { FormulaireSupport } from '@/components/aide/FormulaireSupport'
 import { PageJuridique, type SectionJuridique } from '@/components/juridique/PageJuridique'
 import { EMAIL_CONTACT } from '@/partage/lib/juridique'
@@ -24,6 +26,10 @@ const SECTIONS: SectionJuridique[] = [
     titre: 'Chercher un logement',
     contenu: (
       <>
+        <Button variant="outline" onClick={ouvrirGuide}>
+          <Lightbulb className="h-4 w-4 text-turquoise" aria-hidden />
+          Suivre le guide du site
+        </Button>
         <Question question="Keyli est-il gratuit pour chercher ?">
           Oui. Chercher, enregistrer des favoris, contacter un annonceur et demander une visite sont gratuits.
         </Question>

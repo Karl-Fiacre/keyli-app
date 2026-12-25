@@ -312,6 +312,22 @@ select[aria-invalid='true'] {
   animation: kf-pulsation 2s var(--kf-ease-out) infinite;
 }
 
+/* Guide de visite (2026-12-24) — bulbe numéroté : un anneau part du numéro ;
+   contour de l'élément désigné : la lueur respire lentement */
+.kf-guide-lumiere {
+  box-shadow: 0 0 0 200vmax hsl(var(--primary) / 0.62);
+}
+.kf-guide-onde {
+  animation: kf-pulsation 2.2s var(--kf-ease-out) infinite;
+}
+@keyframes kf-guide-lueur {
+  from { box-shadow: 0 0 0 0 hsl(var(--turquoise) / 0.5); }
+  to { box-shadow: 0 0 28px 6px hsl(var(--turquoise) / 0.55); }
+}
+.kf-guide-contour {
+  animation: kf-guide-lueur 1.4s ease-in-out infinite alternate;
+}
+
 /* Jauge circulaire : l'arc se remplit jusqu'à sa valeur (le cercle porte
    pathLength="100" et --kf-arc = longueur à masquer en fin d'animation) */
 @keyframes kf-jauge {
@@ -353,6 +369,8 @@ select[aria-invalid='true'] {
   .kf-squelette::after,
   .kf-onde,
   .kf-pulsation,
+  .kf-guide-onde,
+  .kf-guide-contour,
   .kf-jauge,
   .kf-balayage,
   input[aria-invalid='true'],

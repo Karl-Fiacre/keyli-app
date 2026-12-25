@@ -105,6 +105,14 @@ Branche `feature/animations-expressives`. Tout reste sur Motion et sur
   tressaillement neutralisés dans `dashboard-animations.css` ; Motion coupe
   les déplacements (`MotionConfig reducedMotion="user"`).
 
+## Guide de visite (porteur, 2026-12-24)
+Bulles numérotées (`docs/MODULES/guide-visite.md`) : la lumière et la bulle
+glissent d'un élément à l'autre par un ressort Motion, le bulbe bat
+(`kf-guide-onde`), le contour respire (`kf-guide-contour`). Mouvements
+réduits : tout est posé directement. Sur petit écran, le contenu de la
+bannière ne s'efface plus au défilement : la carte des garanties
+disparaissait avant d'être lue.
+
 ## Constantes globales
 ```css
 --kf-fast: 150ms;

@@ -203,8 +203,8 @@ const SECTIONS: SectionJuridique[] = [
     contenu: (
       <>
         <p>
-          Le navigateur conserve ce qui est nécessaire au service : la session de connexion et un identifiant anonyme
-          de statistiques. Les cartes Google Maps peuvent déposer leurs propres éléments techniques.
+          Le navigateur conserve ce qui est nécessaire au service : la session de connexion, un identifiant anonyme de
+          statistiques et vos préférences d’affichage (liste ou carte, guide de visite déjà vu). Les cartes Google Maps peuvent déposer leurs propres éléments techniques.
         </p>
         <p>
           Dans l’application mobile, la session de connexion est gardée dans le coffre sécurisé du téléphone

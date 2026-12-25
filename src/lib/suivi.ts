@@ -13,6 +13,9 @@
 
 type Choix = 'accepte' | 'refuse'
 
+// Prévient que le visiteur a répondu au bandeau (le guide de visite attend ce choix)
+export const EVENEMENT_CHOIX_CONSENTEMENT = 'keyli:consentement-choisi'
+
 const CLE = 'keyli.consentement-suivi'
 const VERSION = 1 // à augmenter si la liste des outils change : le bandeau réapparaît
 
@@ -80,6 +83,7 @@ export function enregistrerConsentement(choix: Choix) {
   } catch {
     // Stockage indisponible (navigation privée) : le choix vaut pour la visite
   }
+  window.dispatchEvent(new Event(EVENEMENT_CHOIX_CONSENTEMENT))
   if (choix === 'accepte') chargerOutils()
   else if (outilsCharges) {
     // Retrait du consentement : on recharge la page pour décharger les outils

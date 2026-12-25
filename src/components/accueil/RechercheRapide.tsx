@@ -70,6 +70,7 @@ export function RechercheRapide() {
       onSubmit={rechercher}
       role="search"
       aria-label="Rechercher un logement"
+      data-guide="recherche-rapide"
       className="relative rounded-accueil bg-background p-3 text-foreground shadow-lift sm:p-4"
     >
       <div className="mb-3 inline-flex rounded-pill bg-secondary p-1" role="radiogroup" aria-label="Je souhaite">

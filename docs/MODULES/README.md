@@ -18,6 +18,7 @@ sont maintenant livrés.**
 - [x] demarrage-retours.md — Sprint 4 : parcours de démarrage, retours (2026-11-06)
 - [x] lancement-pilote.md — Sprint 5 : candidature, suivi du pilote, partage, vitesse (2026-11-06)
 - [x] videos.md — publicités (voix femme, voix homme) et vidéo de l'accueil, Remotion (2026-11-06)
+- [x] guide-visite.md — bulles numérotées à la première visite du site (2026-12-25)
 - [x] stabilisation.md — Sprint 6 : relances, délais de vérification, journal des erreurs, CSP (2026-11-07)
 - [x] paiements.md — Sprint 9 : rattrapage des paiements, refus notifiés, onglet admin Paiements, surveillance des échéances (2026-11-08)
 - [x] stabilisation-pre-mobile.md — Sprint 11-12 : audit de sécurité de la base, fonctions et site, email du profil, dette technique (2026-11-08)

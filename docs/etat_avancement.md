@@ -15,7 +15,7 @@ conversation précédente, elle ne persiste pas.
   essayer sur le téléphone ; web terminé jusqu'au Sprint 11-12.
   Le détail par sprint est dans « Blocages / questions en attente » (entrées
   « Sprint N ») et dans `docs/MODULES/`.
-- **Dernière session de travail** : 2026-12-22 (disponibilité des biens, branche `feature/equipe-admin`)
+- **Dernière session de travail** : 2026-12-25 (guide de visite du site et grande publicité, branche `feature/equipe-admin`)
 - **Dépôt Git** : dépôt privé
   https://github.com/Karl-Fiacre/keyli-app (`Karl-Fiacre/keyli` = ancien
   pilote, conservé comme référence, ne rien y pousser)
@@ -1521,6 +1521,18 @@ Décision du porteur : appels **audio** seulement par Agora, la messagerie
   Vérifié : empreinte du secret en ligne identique à celle de la clé, et
   clé lisible par la méthode de `_shared/push.ts`. Premier push iPhone réel
   encore à constater (prochain message, rappel ou appel).
+
+## Session du 2026-12-25 — guide de visite et grande publicité
+Demande du porteur du 2026-12-24.
+- **Guide du site** : à la première visite, bulles numérotées animées, deux
+  parcours (chercher : 8 étapes ; proposer un bien : 4 étapes), rouvrable
+  depuis l'accueil, le pied de page et l'Aide. Essayé au navigateur sur
+  ordinateur et téléphone. Détail : `docs/MODULES/guide-visite.md`.
+- **Grande publicité** de 53 s en 16:9 et 9:16 (`video/out/`, non versionnée).
+  Détail : `docs/MODULES/videos.md`.
+- À faire par le porteur : `npm run deploy` (disponibilité + guide). Avant de
+  diffuser la publicité : retirer les annonces d'exemple du site et, si
+  possible, brancher le nom de domaine pour l'afficher à la fin.
 
 ## Session du 2026-12-22 — disponibilité des biens
 Demande du porteur. Détail : `docs/MODULES/disponibilite.md`.

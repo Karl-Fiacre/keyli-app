@@ -13,7 +13,12 @@ const VUES: Array<{ valeur: VueCatalogue; libelle: string; icone: typeof LayoutG
 export function BasculeVue({ vue, onChange }: { vue: VueCatalogue; onChange: (v: VueCatalogue) => void }) {
   const groupe = useId()
   return (
-    <div role="group" aria-label="Affichage des annonces" className="inline-flex rounded-lg border bg-card p-1">
+    <div
+      role="group"
+      aria-label="Affichage des annonces"
+      data-guide="vue"
+      className="inline-flex rounded-lg border bg-card p-1"
+    >
       {VUES.map(({ valeur, libelle, icone: Icone }) => (
         <button
           key={valeur}

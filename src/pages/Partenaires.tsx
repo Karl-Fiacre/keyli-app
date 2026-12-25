@@ -135,6 +135,7 @@ export default function Partenaires() {
             noValidate
             className="space-y-4 rounded-lg border bg-card p-5 shadow-sm md:p-6"
             aria-labelledby="titre-formulaire-partenaire"
+            data-guide="partenaire"
           >
             <h2 id="titre-formulaire-partenaire" className="text-lg font-semibold">
               Demande d’accompagnement

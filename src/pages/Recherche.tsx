@@ -56,7 +56,7 @@ export default function Recherche() {
       <div className="flex flex-col gap-8 lg:flex-row">
         {/* Filtres : colonne sur grand écran, panneau repliable sur mobile */}
         <aside className={cn('lg:block lg:w-80 lg:shrink-0', !panneauOuvert && 'hidden')}>
-          <div className="filtres-turquoise rounded-accueil p-5 lg:sticky lg:top-6">
+          <div data-guide="filtres" className="filtres-turquoise rounded-accueil p-5 lg:sticky lg:top-6">
             <div className="mb-4 flex items-center justify-between">
               <h2 className="flex items-center gap-2.5 text-lg font-semibold">
                 <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-turquoise">
@@ -96,6 +96,7 @@ export default function Recherche() {
               <Button
                 variant="outline"
                 className="lg:hidden"
+                data-guide="filtres"
                 aria-expanded={panneauOuvert}
                 onClick={() => setPanneauOuvert((o) => !o)}
               >
@@ -120,10 +121,16 @@ export default function Recherche() {
             </div>
           </div>
 
-          <FiltreAutour filtres={filtres} onChange={appliquer} />
+          <div data-guide="autour" className="w-fit">
+            <FiltreAutour filtres={filtres} onChange={appliquer} />
+          </div>
 
           {/* Les alertes ne portent pas encore de rayon autour de soi */}
-          {!autour && <BoutonAlerte filtres={filtres} />}
+          {!autour && (
+            <div data-guide="alerte" className="w-fit">
+              <BoutonAlerte filtres={filtres} />
+            </div>
+          )}
 
           {recherche.isError && <Alert variant="erreur">{messageErreur(recherche.error)}</Alert>}
 

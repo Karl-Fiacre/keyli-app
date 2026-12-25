@@ -14,6 +14,8 @@ import { PorteCgu } from '@/components/juridique/PorteCgu'
 import { ChargementPage } from '@/components/ChargementPage'
 import { retirerChoix, suiviConfigure } from '@/lib/suivi'
 import { Apparition } from '@/components/animation/Apparition'
+import { DeclencheurGuide } from '@/components/guide/DeclencheurGuide'
+import { ouvrirGuide } from '@/lib/guideVisite'
 
 // Mise en page commune : en-tête avec le logotype officiel
 // (public/keyli-logo-*.png, déclinés par docs/keyli_brand_assets/generer-raster.cjs
@@ -99,7 +101,7 @@ export function MiseEnPage() {
                   <Button variant="ghost" asChild>
                     <Link to="/connexion">Se connecter</Link>
                   </Button>
-                  <Button asChild>
+                  <Button asChild data-guide="compte">
                     <Link to="/inscription">Créer un compte</Link>
                   </Button>
                 </>
@@ -112,6 +114,7 @@ export function MiseEnPage() {
               aria-label={menuOuvert ? 'Fermer le menu' : 'Ouvrir le menu'}
               aria-expanded={menuOuvert}
               aria-controls="menu-principal"
+              data-guide={session ? undefined : 'compte'}
               onClick={() => setMenuOuvert((o) => !o)}
             >
               {menuOuvert ? <X className="h-5 w-5" aria-hidden /> : <Menu className="h-5 w-5" aria-hidden />}
@@ -163,6 +166,9 @@ export function MiseEnPage() {
           <Link to="/partenaires" className="hover:text-foreground hover:underline">
             Devenir partenaire
           </Link>
+          <button type="button" onClick={ouvrirGuide} className="hover:text-foreground hover:underline">
+            Guide du site
+          </button>
           <Link to="/aide" className="hover:text-foreground hover:underline">
             Aide
           </Link>
@@ -183,6 +189,8 @@ export function MiseEnPage() {
         </nav>
         © {new Date().getFullYear()} Keyli — Nguessan-IT, Abidjan
       </footer>
+      {/* Bulles numérotées : première visite, ou à la demande */}
+      <DeclencheurGuide />
     </div>
   )
 }

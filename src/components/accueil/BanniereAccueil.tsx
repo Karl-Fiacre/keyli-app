@@ -1,7 +1,7 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useScroll, useTransform } from 'motion/react'
-import { BadgeCheck, FileCheck2, MessageSquareQuote, ShieldCheck } from 'lucide-react'
+import { BadgeCheck, FileCheck2, Lightbulb, MessageSquareQuote, ShieldCheck } from 'lucide-react'
 import { FondScene } from '@/components/animation/FondScene'
 import { RechercheRapide } from '@/components/accueil/RechercheRapide'
 import { useCommunes } from '@/partage/hooks/useRecherche'
@@ -9,6 +9,7 @@ import { TexteCinema } from '@/components/animation/TexteCinema'
 import { CarteInclinee } from '@/components/animation/CarteInclinee'
 import { DUREE, EASE_CINEMA, transitionCinema } from '@/lib/cinema'
 import { VILLES_PILOTE } from '@/partage/lib/villes'
+import { ouvrirGuide } from '@/lib/guideVisite'
 
 // Communes mises en avant sous la recherche (raccourcis), si elles existent
 const COMMUNES_PHARES = ['Cocody', 'Marcory', 'Plateau', 'Yopougon', 'Koumassi', 'Treichville']
@@ -43,6 +44,10 @@ export function BanniereAccueil() {
   const contenuOpacite = useTransform(scrollYProgress, [0, 0.75], [1, 0])
   const contenuEchelle = useTransform(scrollYProgress, [0, 1], [1, 0.94])
 
+  // Petit écran : la bannière est plus haute que l'écran, l'effacer au
+  // défilement cacherait la carte des garanties avant qu'on la lise
+  const [grandEcran] = useState(() => window.matchMedia('(min-width: 1024px)').matches)
+
   const communes = useCommunes().data ?? []
   const phares = COMMUNES_PHARES.map((n) => communes.find((c) => c.nom === n)).filter(
     (c): c is { id: string; nom: string } => !!c,
@@ -54,7 +59,7 @@ export function BanniereAccueil() {
 
       <motion.div
         className="container grid gap-12 py-14 md:py-20 lg:grid-cols-[1.35fr_1fr] lg:items-center lg:gap-16"
-        style={{ y: contenuY, opacity: contenuOpacite, scale: contenuEchelle }}
+        style={grandEcran ? { y: contenuY, opacity: contenuOpacite, scale: contenuEchelle } : undefined}
       >
         <div>
           <motion.p
@@ -111,6 +116,16 @@ export function BanniereAccueil() {
               ))}
             </div>
           )}
+
+          <motion.button
+            type="button"
+            {...entree(1.5)}
+            onClick={ouvrirGuide}
+            className="mt-6 inline-flex items-center gap-2 rounded-md text-sm font-semibold text-primary-foreground underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-turquoise"
+          >
+            <Lightbulb className="h-4 w-4 text-turquoise" aria-hidden />
+            Découvrir Keyli en une minute
+          </motion.button>
         </div>
 
         {/* Carte « garanties » : ce que le badge Vérifié veut dire. Elle
@@ -122,7 +137,10 @@ export function BanniereAccueil() {
           transition={{ duration: DUREE.scene, ease: EASE_CINEMA, delay: 0.55 }}
         >
           <CarteInclinee intensite={7}>
-            <div className="rounded-accueil border border-primary-foreground/15 bg-primary-foreground/[0.06] p-6 backdrop-blur-sm md:p-8">
+            <div
+              data-guide="garanties"
+              className="rounded-accueil border border-primary-foreground/15 bg-primary-foreground/[0.06] p-6 backdrop-blur-sm md:p-8"
+            >
               <div className="flex items-center gap-3">
                 <span className="flex h-11 w-11 items-center justify-center rounded-full bg-success/15">
                   <BadgeCheck className="h-6 w-6 text-success" aria-hidden />

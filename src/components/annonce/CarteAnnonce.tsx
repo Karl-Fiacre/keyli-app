@@ -57,7 +57,7 @@ export function CarteAnnonce({
   const retourIci = estRetourAnnonce(state) && state.retourAnnonce === a.id
   return (
     <CarteInclinee intensite={5} arrondi="rounded-lg" className="h-full">
-      <div className="relative">
+      <div className="relative" data-guide="annonce">
         <Link
           to={lien}
           state={etat}
